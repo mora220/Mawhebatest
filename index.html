@@ -6351,7 +6351,7 @@ button.opt:hover:not([disabled]),.opts button:hover:not([disabled]){transform:tr
 @keyframes trShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /*end-tr*//*arena-css*/
-.g-match{background:#0b1530;--gc:#16a34a}.g-race{background:#9fc7ee;--gc:#e10600}
+.g-match{background:#0b1530;--gc:#16a34a}.g-castle .ar-load{background:radial-gradient(circle at 50% 40%,#7cc4ff,#1e3a5f)}.g-castle .gm-mission{max-height:32%}.g-castle .gm-sheet{max-height:48%}.g-race{background:#9fc7ee;--gc:#e10600}
 .ar3d{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .ar3d canvas{display:block;width:100%!important;height:100%!important}
 .ar-load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#fff;font:800 20px var(--f-body);background:radial-gradient(circle at 50% 40%,#1f3b6e,#0b1530);transition:opacity .4s}
@@ -7527,13 +7527,13 @@ const GM_TX = {
       dribble: { n: "مراوغة الأبطال", d: "راوغ المدافعين بالكرة واجمع النجوم، ثم سدّد في مرمى الإجابة الصحيحة… لا تدعهم يخطفون الكرة!", tag: "كرة قدم", task: "⚽ راوغ وادخل مرمى الإجابة الصحيحة", tip: "اضغط أو اسحب ليجري اللاعب • أو الأسهم" },
       runner: { n: "عدّاء الغابة", d: "اجرِ في الغابة، اقفز فوق الجذوع وتفادَ الصخور واجمع العملات، ثم ادخل باب الإجابة الصحيحة!", tag: "جري", task: "🏃 اجرِ إلى باب الإجابة الصحيحة", tip: "اسحب يمينًا ويسارًا لتغيير المسار • اسحب لأعلى للقفز" },
       shooter: { n: "غزو الفضاء", d: "أطباق فضائية تهبط وكل طبق يحمل إجابة. حرّك مركبتك وأطلق الليزر على طبق الإجابة الصحيحة، وفجّر النيازك!", tag: "فضاء", task: "🛸 أطلق الليزر على طبق الإجابة الصحيحة", tip: "اسحب لتحريك المركبة • زر الإطلاق أو اضغط على الطبق" },
-      castle: { n: "حارس القلعة", d: "وحوش تزحف نحو قلعتك وكل وحش يحمل إجابة. صوّب المدفع على الوحش الصحيح قبل أن يصل إلى الأسوار!", tag: "دفاع", task: "🏰 أطلق المدفع على وحش الإجابة الصحيحة", tip: "اضغط على الوحش لتطلق المدفع" },
+      castle: { n: "حارس القلعة", d: "قلعة ثلاثية الأبعاد ووحوش تزحف نحوها! كل إجابتين صحيحتين متتاليتين = طلقة مدفع تدمّر وحشًا، وكل خطأين متتاليين = وحش يضرب الأسوار.", tag: "دفاع", task: "🏰 إجابتان صحيحتان متتاليتان = طلقة مدفع", tip: "اختر الإجابة الصحيحة" },
       maze: { n: "متاهة الكنز", d: "تجوّل في المتاهة، اجمع العملات واهرب من الشبح، ثم ادخل غرفة الكنز التي فيها الإجابة الصحيحة!", tag: "استكشاف", task: "🗺️ ادخل غرفة الإجابة الصحيحة", tip: "اسحب للجري • اضغط على أي مكان للذهاب إليه • أو استخدم الأسهم" }
     },
     dribble: { goal: "جوووول! ⚽", miss: "مرمى خطأ! 🙈", steal: "خطف المدافع الكرة! -10", star: "+10 ⭐", total: n => `سجّلت ${n} أهداف` },
     runner: { open: "الباب الصحيح! 🎉", locked: "باب مغلق! 🔒", trip: "تعثّرت! -10", coin: "+5", jump: "⬆ قفز", dash: "⚡ انطلق", total: n => `فتحت ${n} أبواب` },
     shooter: { fire: "🔥 إطلاق", hit: "إصابة! 💥", wrong: "طبق خطأ! ⚡", meteor: "+5", crash: "نيزك! -10", total: n => `أسقطت ${n} أطباق صحيحة` },
-    castle: { hit: "إصابة مباشرة! 🎯", wrong: "وحش خاطئ! الوحش الحقيقي هاجم الأسوار", wall: "الوحوش عند الأسوار! اختر بسرعة", hp: "القلعة", win: "حميت القلعة! 🏰", hold: "صمدت القلعة 🛡️", lose: "سقطت الأسوار… حاول مجددًا" },
+    castle: { you: "🎯 أنت", them: "الوحوش 👾", load: "يجهّز القلعة…", rule: "✅✅ = طلقة مدفع • ❌❌ = وحش يضرب الأسوار", one: "إجابة صحيحة أخرى = طلقة مدفع! 💥", danger: "انتبه! خطأ آخر = وحش يضرب الأسوار", hit: "إصابة مباشرة! 💥", wall: "الوحش ضرب الأسوار! 🧱", win: (a, b) => `حميت القلعة! دمّرت ${a} وحوش مقابل ${b} ضربات 🏰`, hold: (a, b) => `تعادل ${a} - ${b}… صمدت القلعة 🛡️`, lose: (a, b) => `الوحوش ضربت الأسوار ${b} مرات ودمّرت ${a} فقط… حاول مجددًا`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
     maze: { treasure: "كنز! 💰", locked: "باب مغلق! 🔒", ghost: "👻 بووو! -10", coin: "+10", total: n => `وجدت ${n} كنوز` },
     match: { you: "أنت", them: "الخصم", load: "يجهّز الاستاد…", rule: "✅✅ = هدف لك • ❌❌ = هدف للخصم", one: "إجابة صحيحة أخرى = هدف! ⚽", danger: "انتبه! خطأ آخر = هدف للخصم", goal: "هـــدف! ⚽", og: "هدف للخصم 😬", win: (a, b) => `فزت بالمباراة ${a} - ${b} 🏆`, draw: (a, b) => `تعادل ${a} - ${b} 🤝`, lose: (a, b) => `خسرت ${a} - ${b}… المباراة الجاية لك!`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
     race: { you: "أنت", them: "الخصم", load: "يجهّز الحلبة…", rule: "✅✅ = نيترو لك • ❌❌ = الخصم يتقدّم", one: "إجابة صحيحة أخرى = نيترو! ⚡", danger: "انتبه! خطأ آخر = الخصم يتقدّم", boost: "⚡ نيترو! تتقدّم", spin: "🌀 انزلقت! الخصم يتقدّم", win: (a, b) => `فزت بالسباق ${a} - ${b} 🏁`, draw: (a, b) => `تعادل ${a} - ${b} 🤝`, lose: (a, b) => `الخصم سبقك ${b} - ${a}… السباق الجاي لك!`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
@@ -7552,13 +7552,13 @@ const GM_TX = {
       dribble: { n: "Dribble Stars", d: "Dribble past the defenders, collect stars, then score in the goal with the right answer — don't let them steal the ball!", tag: "Football", task: "⚽ Dribble into the correct answer's goal", tip: "Tap or drag to run • or use the arrows" },
       runner: { n: "Jungle Runner", d: "Run through the jungle, jump the logs, dodge the rocks, grab coins, then run through the door with the right answer!", tag: "Run", task: "🏃 Run to the correct answer's door", tip: "Swipe left/right to change lane • swipe up to jump" },
       shooter: { n: "Space Invaders", d: "Saucers are landing, each carrying an answer. Move your ship and laser the right saucer — and blast the meteors!", tag: "Space", task: "🛸 Laser the saucer with the correct answer", tip: "Drag to move the ship • Fire button or tap a saucer" },
-      castle: { n: "Castle Guard", d: "Monsters march on your castle, each carrying an answer. Fire the cannon at the right monster before it reaches the walls!", tag: "Defence", task: "🏰 Fire at the monster with the correct answer", tip: "Tap a monster to fire the cannon" },
+      castle: { n: "Castle Guard", d: "A 3D castle with monsters marching on it! Every two right answers in a row = a cannon shot that destroys a monster; every two wrong answers in a row = a monster hits the walls.", tag: "Defence", task: "🏰 Two right answers in a row = a cannon shot", tip: "Choose the right answer" },
       maze: { n: "Treasure Maze", d: "Explore the maze, collect coins, escape the ghost, then enter the treasure room with the right answer!", tag: "Explore", task: "🗺️ Enter the room with the correct answer", tip: "Swipe to run • tap anywhere to walk there • or use the arrows" }
     },
     dribble: { goal: "GOAL! ⚽", miss: "Wrong goal! 🙈", steal: "Ball stolen! -10", star: "+10 ⭐", total: n => `You scored ${n} goals` },
     runner: { open: "Right door! 🎉", locked: "Locked door! 🔒", trip: "Tripped! -10", coin: "+5", jump: "⬆ Jump", dash: "⚡ Dash", total: n => `You opened ${n} doors` },
     shooter: { fire: "🔥 Fire", hit: "Hit! 💥", wrong: "Wrong saucer! ⚡", meteor: "+5", crash: "Meteor! -10", total: n => `You downed ${n} correct saucers` },
-    castle: { hit: "Direct hit! 🎯", wrong: "Wrong monster! The real one hit the walls", wall: "Monsters at the walls! Choose fast", hp: "Castle", win: "You defended the castle! 🏰", hold: "The castle held 🛡️", lose: "The walls fell… try again" },
+    castle: { you: "🎯 You", them: "Monsters 👾", load: "Getting the castle ready…", rule: "✅✅ = cannon shot • ❌❌ = a monster hits the wall", one: "One more right answer = cannon shot! 💥", danger: "Careful! One more mistake = a monster hits the wall", hit: "Direct hit! 💥", wall: "The monster hit the wall! 🧱", win: (a, b) => `Castle saved! ${a} monsters destroyed, ${b} hits taken 🏰`, hold: (a, b) => `Draw ${a} - ${b}… the castle held 🛡️`, lose: (a, b) => `The monsters hit the wall ${b} times and you destroyed only ${a}… try again`, off: "3D view isn't available on this device; the game goes on with the score" },
     maze: { treasure: "Treasure! 💰", locked: "Locked door! 🔒", ghost: "👻 Boo! -10", coin: "+10", total: n => `You found ${n} treasures` },
     match: { you: "You", them: "Rivals", load: "Getting the stadium ready…", rule: "✅✅ = your goal • ❌❌ = rivals' goal", one: "One more right answer = GOAL! ⚽", danger: "Careful! One more mistake = rivals' goal", goal: "GOAL! ⚽", og: "Rivals score 😬", win: (a, b) => `You won the match ${a} - ${b} 🏆`, draw: (a, b) => `Draw ${a} - ${b} 🤝`, lose: (a, b) => `You lost ${a} - ${b}… the next match is yours!`, off: "3D view isn't available on this device; the game goes on with the score" },
     race: { you: "You", them: "Rival", load: "Getting the track ready…", rule: "✅✅ = your nitro • ❌❌ = rival pulls ahead", one: "One more right answer = NITRO! ⚡", danger: "Careful! One more mistake = rival pulls ahead", boost: "⚡ Nitro! You pull ahead", spin: "🌀 You spun! The rival pulls ahead", win: (a, b) => `You won the race ${a} - ${b} 🏁`, draw: (a, b) => `Draw ${a} - ${b} 🤝`, lose: (a, b) => `The rival beat you ${b} - ${a}… the next race is yours!`, off: "3D view isn't available on this device; the game goes on with the score" },
@@ -7703,10 +7703,11 @@ function gmArenaInit(s, kind) {
   const d = s.d; if (d.init) return; d.init = 1; d.me = 0; d.op = 0; d.cc = 0; d.wc = 0; d.done = 0;
   gmArenaLoad().then(ok => {
     const host = gm$("#ar3d"); if (GM.st !== s || !host) return;
-    if (!ok) { host.classList.add("off"); host.innerHTML = `<div class="ar-load off">${gt((kind === "foot" ? "match" : "race") + ".off")}</div>`; return; }
+    if (!ok) { host.classList.add("off"); host.innerHTML = `<div class="ar-load off">${gt((kind === "foot" ? "match" : kind) + ".off")}</div>`; return; }
     try {
       window.ARENA_MUTE = !!GM.mute; ARENA.lang(LANGUI); ARENA.com(null); gmArenaStop();
       if (kind === "foot") d.eng = ARENA.foot(host, { lite: gmLite(), me: { t: "r", name: gt("match.you") } });
+      else if (kind === "castle") d.eng = ARENA.castle(host, { lite: gmLite() });
       else { d.nQ = s.qs.length + Math.ceil(s.qs.length / 2); d.eng = ARENA.car(host, { n: d.nQ }, { lite: gmLite() }); gmRaceSync(s, false); }
       GM.eng = d.eng; const l = host.querySelector(".ar-load"); if (l) setTimeout(() => l.remove(), 400);
     } catch (e) { console.warn(e); host.classList.add("off"); }
@@ -8125,46 +8126,21 @@ const GMG = {
 
   /* 🏰 monsters march on the castle carrying the answers — blast the right one */
   castle: {
-    bg: () => `<div class="cs-sun"></div><svg class="cs-hills" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L50 30 L90 62 L140 14 L196 66 L250 26 L300 60 L350 22 L400 56 V160 H0Z" fill="#a5b4fc" opacity=".55"/><path d="M140 14 L156 29 L146 27 L140 34 L132 26 L126 27Z M250 26 L264 39 L256 37 L250 42 L243 36 L237 37Z" fill="#fff" opacity=".85"/><path d="M0 104 Q70 68 150 98 Q230 70 310 94 Q360 82 400 92 V160 H0Z" fill="#86efac"/><path d="M0 126 Q90 104 190 124 Q280 106 400 120 V160 H0Z" fill="#4ade80"/></svg><div class="cs-cloud" style="top:8%;animation-delay:-6s"></div><div class="cs-cloud" style="top:30%;animation-delay:-22s;transform:scale(.7)"></div>`,
-    round(ar, s, q) {
-      const d = s.d; if (d.hp == null) d.hp = 100; d.n = d.n || 0; d.banged = false;
-      ar.innerHTML = `<div class="cs-wall">${gmCastle}</div><div class="cs-hp"><span>🏰</span><b><i style="width:${d.hp}%"></i></b></div>
-      <div class="cs-field">${q.o.map((o, i) => `<div class="cs-lane"><div class="cs-mob" data-mob="${i}">${gmOpt(q, i, "cs-card")}<span class="cs-mon"><span class="gm-lot" data-lot="monster" data-rnd="1" style="--hue:${GM_HUE[i]}deg">${gmMonster(GM_COLS[i])}</span></span></div></div>`).join("")}</div><div class="gm-tip">${gt("games.castle.tip")}</div>`;
-      ar.querySelectorAll(".cs-mob").forEach(m => m.onclick = () => gmChoose(+m.dataset.mob));
-      const wall = gmPos(ar.querySelector(".cs-wall"), ar);
-      d.cx = gmRTL() ? wall.x - wall.w / 2 + 8 : wall.x + wall.w / 2 - 8; d.cy = ar.clientHeight / 2;
-      d.cannon = gmActor(ar, "cs-cannon", gmCannon, d.cx, d.cy);
-      const field = ar.querySelector(".cs-field"), FW = field.clientWidth, T = gmReadT(q);
-      d.mobs = [...ar.querySelectorAll(".cs-mob")].map((m, i) => ({ el: m, x: FW - m.offsetWidth, v: (FW - m.offsetWidth) / (T * (.92 + .16 * Math.random())) }));
-      d.mobs.forEach(m => m.el.style.insetInlineStart = m.x + "px");
-      gmLoop(dt => {
-        let atWall = 0;
-        d.mobs.forEach(m => { if (m.x > 0) { m.x = Math.max(0, m.x - m.v * dt); m.el.style.insetInlineStart = m.x + "px"; } else { atWall++; m.el.classList.add("bang"); } });
-        if (atWall && !d.banged) { d.banged = true; d.hp = Math.max(0, d.hp - 5); this.hpPaint(ar, d); gmSnd("hit"); gmShake(ar.querySelector(".cs-wall")); gmBanner(ar, gt("castle.wall")); }
-      });
-    },
-    hpPaint(ar, d) { const i = ar.querySelector(".cs-hp i"); if (i) { i.style.width = d.hp + "%"; i.parentElement.className = d.hp < 35 ? "low" : d.hp < 65 ? "mid" : ""; } },
-    aim(d, x, y) { const a = Math.atan2(y - d.cy, x - d.cx) * 180 / Math.PI; d.cannon.querySelector(".cs-barrel").style.transform = `rotate(${a}deg)`; },
+    bg: () => `<div class="ar3d" id="ar3d"><div class="ar-load">🏰 ${gt("castle.load")}</div></div>`,
+    round(ar, s, q) { gmArenaInit(s, "castle"); gmArenaUI(ar, s, q, "castle"); },
     async resolve(ar, s, k, ok, q) {
-      const d = s.d; gmStop();
-      const tgt = d.mobs[k], mon = tgt.el.querySelector(".cs-mon"), p = gmPos(mon, ar);
-      this.aim(d, p.x, p.y); await gmWait(180);
-      gmSnd("cannon"); const ball = gmActor(ar, "cs-ball", "", d.cx, d.cy);
-      await gmFly(ball, p.x, p.y, 420, { arc: 50 }); ball.remove();
-      gmBurst(ar, p.x, p.y, ["#f97316", "#facc15", "#ef4444", "#78716c"], 18, 36);
-      if (ok) {
-        d.n++; gmSnd("boom"); tgt.el.classList.add("poof"); gmBanner(ar, gt("castle.hit")); gmFloat(ar, p.x, p.y - 20, `+${s.gain}`, "#fde047");
-        await gmWait(300);
-        d.mobs.forEach((m, i) => { if (i !== k) { m.el.classList.add("flee"); m.el.style.insetInlineStart = (ar.querySelector(".cs-field").clientWidth + 40) + "px"; } });
-        gmSnd("win");
-      } else {
-        gmSnd("boom"); tgt.el.classList.add("dizzy"); gmFloat(ar, p.x, p.y - 30, "😵", "#fff"); await gmWait(350);
-        const real = d.mobs[q.a]; real.el.classList.add("charge"); real.el.style.insetInlineStart = "0px";
-        await gmWait(520); gmSnd("hit"); gmShake(ar.querySelector(".cs-wall")); d.hp = Math.max(0, d.hp - 20); this.hpPaint(ar, d); gmBanner(ar, gt("castle.wrong"));
-      }
-      await gmWait(650);
+      const d = s.d, e = d.eng; let ev = null;
+      if (ok) { d.cc++; d.wc = 0; if (d.cc >= 2) { d.cc = 0; d.me++; ev = "fire"; } } else { d.wc++; d.cc = 0; if (d.wc >= 2) { d.wc = 0; d.op++; ev = "attack"; } }
+      if (e) { try { e.answer(ok); } catch (x) { } }
+      if (ev) {
+        if (e) { try { ev === "fire" ? e.fire() : e.attack(); } catch (x) { } const t0 = Date.now(), key = ev === "fire" ? "me" : "op", want = d[key]; while (GM.st === s && Date.now() - t0 < 6000) { let sh = null; try { sh = e.shown(); } catch (x) { } if (!sh || sh[key] >= want) break; await gmWait(150); } await gmWait(700); }
+        else { gmBanner(ar, ev === "fire" ? gt("castle.hit") : gt("castle.wall")); await gmWait(900); }
+        gmSnd(ev === "fire" ? "win" : "lose");
+      } else await gmWait(350);
+      gmArenaPaint(ar, s, "castle");
+      if (s.i + 1 >= s.qs.length && e) { try { e.final(d.me > d.op ? "w" : d.me < d.op ? "l" : "d"); } catch (x) { } await gmWait(2400); }
     },
-    final(s) { const d = s.d, r = (d.n || 0) / s.qs.length; return d.hp > 0 && r >= .7 ? { win: true, medal: "🏰", title: gt("castle.win") } : d.hp > 0 ? { win: false, medal: "🛡️", title: gt("castle.hold") } : { win: false, medal: "🧌", title: gt("castle.lose") }; }
+    final(s) { const d = s.d; gmArenaStop(); return d.me > d.op ? { win: true, medal: "🏰", title: gt("castle.win", d.me, d.op) } : d.me === d.op ? { win: false, medal: "🛡️", title: gt("castle.hold", d.me, d.op) } : { win: false, medal: "👾", title: gt("castle.lose", d.me, d.op) }; }
   },
 
   /* 🗺️ walk through the maze into the room with the answer */
@@ -9554,7 +9530,7 @@ button.opt:hover:not([disabled]),.opts button:hover:not([disabled]){transform:tr
 @keyframes trShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /*end-tr*//*arena-css*/
-.g-match{background:#0b1530;--gc:#16a34a}.g-race{background:#9fc7ee;--gc:#e10600}
+.g-match{background:#0b1530;--gc:#16a34a}.g-castle .ar-load{background:radial-gradient(circle at 50% 40%,#7cc4ff,#1e3a5f)}.g-castle .gm-mission{max-height:32%}.g-castle .gm-sheet{max-height:48%}.g-race{background:#9fc7ee;--gc:#e10600}
 .ar3d{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .ar3d canvas{display:block;width:100%!important;height:100%!important}
 .ar-load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#fff;font:800 20px var(--f-body);background:radial-gradient(circle at 50% 40%,#1f3b6e,#0b1530);transition:opacity .4s}
@@ -10294,13 +10270,13 @@ const GM_TX = {
       dribble: { n: "مراوغة الأبطال", d: "راوغ المدافعين بالكرة واجمع النجوم، ثم سدّد في مرمى الإجابة الصحيحة… لا تدعهم يخطفون الكرة!", tag: "كرة قدم", task: "⚽ راوغ وادخل مرمى الإجابة الصحيحة", tip: "اضغط أو اسحب ليجري اللاعب • أو الأسهم" },
       runner: { n: "عدّاء الغابة", d: "اجرِ في الغابة، اقفز فوق الجذوع وتفادَ الصخور واجمع العملات، ثم ادخل باب الإجابة الصحيحة!", tag: "جري", task: "🏃 اجرِ إلى باب الإجابة الصحيحة", tip: "اسحب يمينًا ويسارًا لتغيير المسار • اسحب لأعلى للقفز" },
       shooter: { n: "غزو الفضاء", d: "أطباق فضائية تهبط وكل طبق يحمل إجابة. حرّك مركبتك وأطلق الليزر على طبق الإجابة الصحيحة، وفجّر النيازك!", tag: "فضاء", task: "🛸 أطلق الليزر على طبق الإجابة الصحيحة", tip: "اسحب لتحريك المركبة • زر الإطلاق أو اضغط على الطبق" },
-      castle: { n: "حارس القلعة", d: "وحوش تزحف نحو قلعتك وكل وحش يحمل إجابة. صوّب المدفع على الوحش الصحيح قبل أن يصل إلى الأسوار!", tag: "دفاع", task: "🏰 أطلق المدفع على وحش الإجابة الصحيحة", tip: "اضغط على الوحش لتطلق المدفع" },
+      castle: { n: "حارس القلعة", d: "قلعة ثلاثية الأبعاد ووحوش تزحف نحوها! كل إجابتين صحيحتين متتاليتين = طلقة مدفع تدمّر وحشًا، وكل خطأين متتاليين = وحش يضرب الأسوار.", tag: "دفاع", task: "🏰 إجابتان صحيحتان متتاليتان = طلقة مدفع", tip: "اختر الإجابة الصحيحة" },
       maze: { n: "متاهة الكنز", d: "تجوّل في المتاهة، اجمع العملات واهرب من الشبح، ثم ادخل غرفة الكنز التي فيها الإجابة الصحيحة!", tag: "استكشاف", task: "🗺️ ادخل غرفة الإجابة الصحيحة", tip: "اسحب للجري • اضغط على أي مكان للذهاب إليه • أو استخدم الأسهم" }
     },
     dribble: { goal: "جوووول! ⚽", miss: "مرمى خطأ! 🙈", steal: "خطف المدافع الكرة! -10", star: "+10 ⭐", total: n => `سجّلت ${n} أهداف` },
     runner: { open: "الباب الصحيح! 🎉", locked: "باب مغلق! 🔒", trip: "تعثّرت! -10", coin: "+5", jump: "⬆ قفز", dash: "⚡ انطلق", total: n => `فتحت ${n} أبواب` },
     shooter: { fire: "🔥 إطلاق", hit: "إصابة! 💥", wrong: "طبق خطأ! ⚡", meteor: "+5", crash: "نيزك! -10", total: n => `أسقطت ${n} أطباق صحيحة` },
-    castle: { hit: "إصابة مباشرة! 🎯", wrong: "وحش خاطئ! الوحش الحقيقي هاجم الأسوار", wall: "الوحوش عند الأسوار! اختر بسرعة", hp: "القلعة", win: "حميت القلعة! 🏰", hold: "صمدت القلعة 🛡️", lose: "سقطت الأسوار… حاول مجددًا" },
+    castle: { you: "🎯 أنت", them: "الوحوش 👾", load: "يجهّز القلعة…", rule: "✅✅ = طلقة مدفع • ❌❌ = وحش يضرب الأسوار", one: "إجابة صحيحة أخرى = طلقة مدفع! 💥", danger: "انتبه! خطأ آخر = وحش يضرب الأسوار", hit: "إصابة مباشرة! 💥", wall: "الوحش ضرب الأسوار! 🧱", win: (a, b) => `حميت القلعة! دمّرت ${a} وحوش مقابل ${b} ضربات 🏰`, hold: (a, b) => `تعادل ${a} - ${b}… صمدت القلعة 🛡️`, lose: (a, b) => `الوحوش ضربت الأسوار ${b} مرات ودمّرت ${a} فقط… حاول مجددًا`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
     maze: { treasure: "كنز! 💰", locked: "باب مغلق! 🔒", ghost: "👻 بووو! -10", coin: "+10", total: n => `وجدت ${n} كنوز` },
     match: { you: "أنت", them: "الخصم", load: "يجهّز الاستاد…", rule: "✅✅ = هدف لك • ❌❌ = هدف للخصم", one: "إجابة صحيحة أخرى = هدف! ⚽", danger: "انتبه! خطأ آخر = هدف للخصم", goal: "هـــدف! ⚽", og: "هدف للخصم 😬", win: (a, b) => `فزت بالمباراة ${a} - ${b} 🏆`, draw: (a, b) => `تعادل ${a} - ${b} 🤝`, lose: (a, b) => `خسرت ${a} - ${b}… المباراة الجاية لك!`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
     race: { you: "أنت", them: "الخصم", load: "يجهّز الحلبة…", rule: "✅✅ = نيترو لك • ❌❌ = الخصم يتقدّم", one: "إجابة صحيحة أخرى = نيترو! ⚡", danger: "انتبه! خطأ آخر = الخصم يتقدّم", boost: "⚡ نيترو! تتقدّم", spin: "🌀 انزلقت! الخصم يتقدّم", win: (a, b) => `فزت بالسباق ${a} - ${b} 🏁`, draw: (a, b) => `تعادل ${a} - ${b} 🤝`, lose: (a, b) => `الخصم سبقك ${b} - ${a}… السباق الجاي لك!`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
@@ -10319,13 +10295,13 @@ const GM_TX = {
       dribble: { n: "Dribble Stars", d: "Dribble past the defenders, collect stars, then score in the goal with the right answer — don't let them steal the ball!", tag: "Football", task: "⚽ Dribble into the correct answer's goal", tip: "Tap or drag to run • or use the arrows" },
       runner: { n: "Jungle Runner", d: "Run through the jungle, jump the logs, dodge the rocks, grab coins, then run through the door with the right answer!", tag: "Run", task: "🏃 Run to the correct answer's door", tip: "Swipe left/right to change lane • swipe up to jump" },
       shooter: { n: "Space Invaders", d: "Saucers are landing, each carrying an answer. Move your ship and laser the right saucer — and blast the meteors!", tag: "Space", task: "🛸 Laser the saucer with the correct answer", tip: "Drag to move the ship • Fire button or tap a saucer" },
-      castle: { n: "Castle Guard", d: "Monsters march on your castle, each carrying an answer. Fire the cannon at the right monster before it reaches the walls!", tag: "Defence", task: "🏰 Fire at the monster with the correct answer", tip: "Tap a monster to fire the cannon" },
+      castle: { n: "Castle Guard", d: "A 3D castle with monsters marching on it! Every two right answers in a row = a cannon shot that destroys a monster; every two wrong answers in a row = a monster hits the walls.", tag: "Defence", task: "🏰 Two right answers in a row = a cannon shot", tip: "Choose the right answer" },
       maze: { n: "Treasure Maze", d: "Explore the maze, collect coins, escape the ghost, then enter the treasure room with the right answer!", tag: "Explore", task: "🗺️ Enter the room with the correct answer", tip: "Swipe to run • tap anywhere to walk there • or use the arrows" }
     },
     dribble: { goal: "GOAL! ⚽", miss: "Wrong goal! 🙈", steal: "Ball stolen! -10", star: "+10 ⭐", total: n => `You scored ${n} goals` },
     runner: { open: "Right door! 🎉", locked: "Locked door! 🔒", trip: "Tripped! -10", coin: "+5", jump: "⬆ Jump", dash: "⚡ Dash", total: n => `You opened ${n} doors` },
     shooter: { fire: "🔥 Fire", hit: "Hit! 💥", wrong: "Wrong saucer! ⚡", meteor: "+5", crash: "Meteor! -10", total: n => `You downed ${n} correct saucers` },
-    castle: { hit: "Direct hit! 🎯", wrong: "Wrong monster! The real one hit the walls", wall: "Monsters at the walls! Choose fast", hp: "Castle", win: "You defended the castle! 🏰", hold: "The castle held 🛡️", lose: "The walls fell… try again" },
+    castle: { you: "🎯 You", them: "Monsters 👾", load: "Getting the castle ready…", rule: "✅✅ = cannon shot • ❌❌ = a monster hits the wall", one: "One more right answer = cannon shot! 💥", danger: "Careful! One more mistake = a monster hits the wall", hit: "Direct hit! 💥", wall: "The monster hit the wall! 🧱", win: (a, b) => `Castle saved! ${a} monsters destroyed, ${b} hits taken 🏰`, hold: (a, b) => `Draw ${a} - ${b}… the castle held 🛡️`, lose: (a, b) => `The monsters hit the wall ${b} times and you destroyed only ${a}… try again`, off: "3D view isn't available on this device; the game goes on with the score" },
     maze: { treasure: "Treasure! 💰", locked: "Locked door! 🔒", ghost: "👻 Boo! -10", coin: "+10", total: n => `You found ${n} treasures` },
     match: { you: "You", them: "Rivals", load: "Getting the stadium ready…", rule: "✅✅ = your goal • ❌❌ = rivals' goal", one: "One more right answer = GOAL! ⚽", danger: "Careful! One more mistake = rivals' goal", goal: "GOAL! ⚽", og: "Rivals score 😬", win: (a, b) => `You won the match ${a} - ${b} 🏆`, draw: (a, b) => `Draw ${a} - ${b} 🤝`, lose: (a, b) => `You lost ${a} - ${b}… the next match is yours!`, off: "3D view isn't available on this device; the game goes on with the score" },
     race: { you: "You", them: "Rival", load: "Getting the track ready…", rule: "✅✅ = your nitro • ❌❌ = rival pulls ahead", one: "One more right answer = NITRO! ⚡", danger: "Careful! One more mistake = rival pulls ahead", boost: "⚡ Nitro! You pull ahead", spin: "🌀 You spun! The rival pulls ahead", win: (a, b) => `You won the race ${a} - ${b} 🏁`, draw: (a, b) => `Draw ${a} - ${b} 🤝`, lose: (a, b) => `The rival beat you ${b} - ${a}… the next race is yours!`, off: "3D view isn't available on this device; the game goes on with the score" },
@@ -10470,10 +10446,11 @@ function gmArenaInit(s, kind) {
   const d = s.d; if (d.init) return; d.init = 1; d.me = 0; d.op = 0; d.cc = 0; d.wc = 0; d.done = 0;
   gmArenaLoad().then(ok => {
     const host = gm$("#ar3d"); if (GM.st !== s || !host) return;
-    if (!ok) { host.classList.add("off"); host.innerHTML = `<div class="ar-load off">${gt((kind === "foot" ? "match" : "race") + ".off")}</div>`; return; }
+    if (!ok) { host.classList.add("off"); host.innerHTML = `<div class="ar-load off">${gt((kind === "foot" ? "match" : kind) + ".off")}</div>`; return; }
     try {
       window.ARENA_MUTE = !!GM.mute; ARENA.lang(LANGUI); ARENA.com(null); gmArenaStop();
       if (kind === "foot") d.eng = ARENA.foot(host, { lite: gmLite(), me: { t: "r", name: gt("match.you") } });
+      else if (kind === "castle") d.eng = ARENA.castle(host, { lite: gmLite() });
       else { d.nQ = s.qs.length + Math.ceil(s.qs.length / 2); d.eng = ARENA.car(host, { n: d.nQ }, { lite: gmLite() }); gmRaceSync(s, false); }
       GM.eng = d.eng; const l = host.querySelector(".ar-load"); if (l) setTimeout(() => l.remove(), 400);
     } catch (e) { console.warn(e); host.classList.add("off"); }
@@ -10892,46 +10869,21 @@ const GMG = {
 
   /* 🏰 monsters march on the castle carrying the answers — blast the right one */
   castle: {
-    bg: () => `<div class="cs-sun"></div><svg class="cs-hills" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L50 30 L90 62 L140 14 L196 66 L250 26 L300 60 L350 22 L400 56 V160 H0Z" fill="#a5b4fc" opacity=".55"/><path d="M140 14 L156 29 L146 27 L140 34 L132 26 L126 27Z M250 26 L264 39 L256 37 L250 42 L243 36 L237 37Z" fill="#fff" opacity=".85"/><path d="M0 104 Q70 68 150 98 Q230 70 310 94 Q360 82 400 92 V160 H0Z" fill="#86efac"/><path d="M0 126 Q90 104 190 124 Q280 106 400 120 V160 H0Z" fill="#4ade80"/></svg><div class="cs-cloud" style="top:8%;animation-delay:-6s"></div><div class="cs-cloud" style="top:30%;animation-delay:-22s;transform:scale(.7)"></div>`,
-    round(ar, s, q) {
-      const d = s.d; if (d.hp == null) d.hp = 100; d.n = d.n || 0; d.banged = false;
-      ar.innerHTML = `<div class="cs-wall">${gmCastle}</div><div class="cs-hp"><span>🏰</span><b><i style="width:${d.hp}%"></i></b></div>
-      <div class="cs-field">${q.o.map((o, i) => `<div class="cs-lane"><div class="cs-mob" data-mob="${i}">${gmOpt(q, i, "cs-card")}<span class="cs-mon"><span class="gm-lot" data-lot="monster" data-rnd="1" style="--hue:${GM_HUE[i]}deg">${gmMonster(GM_COLS[i])}</span></span></div></div>`).join("")}</div><div class="gm-tip">${gt("games.castle.tip")}</div>`;
-      ar.querySelectorAll(".cs-mob").forEach(m => m.onclick = () => gmChoose(+m.dataset.mob));
-      const wall = gmPos(ar.querySelector(".cs-wall"), ar);
-      d.cx = gmRTL() ? wall.x - wall.w / 2 + 8 : wall.x + wall.w / 2 - 8; d.cy = ar.clientHeight / 2;
-      d.cannon = gmActor(ar, "cs-cannon", gmCannon, d.cx, d.cy);
-      const field = ar.querySelector(".cs-field"), FW = field.clientWidth, T = gmReadT(q);
-      d.mobs = [...ar.querySelectorAll(".cs-mob")].map((m, i) => ({ el: m, x: FW - m.offsetWidth, v: (FW - m.offsetWidth) / (T * (.92 + .16 * Math.random())) }));
-      d.mobs.forEach(m => m.el.style.insetInlineStart = m.x + "px");
-      gmLoop(dt => {
-        let atWall = 0;
-        d.mobs.forEach(m => { if (m.x > 0) { m.x = Math.max(0, m.x - m.v * dt); m.el.style.insetInlineStart = m.x + "px"; } else { atWall++; m.el.classList.add("bang"); } });
-        if (atWall && !d.banged) { d.banged = true; d.hp = Math.max(0, d.hp - 5); this.hpPaint(ar, d); gmSnd("hit"); gmShake(ar.querySelector(".cs-wall")); gmBanner(ar, gt("castle.wall")); }
-      });
-    },
-    hpPaint(ar, d) { const i = ar.querySelector(".cs-hp i"); if (i) { i.style.width = d.hp + "%"; i.parentElement.className = d.hp < 35 ? "low" : d.hp < 65 ? "mid" : ""; } },
-    aim(d, x, y) { const a = Math.atan2(y - d.cy, x - d.cx) * 180 / Math.PI; d.cannon.querySelector(".cs-barrel").style.transform = `rotate(${a}deg)`; },
+    bg: () => `<div class="ar3d" id="ar3d"><div class="ar-load">🏰 ${gt("castle.load")}</div></div>`,
+    round(ar, s, q) { gmArenaInit(s, "castle"); gmArenaUI(ar, s, q, "castle"); },
     async resolve(ar, s, k, ok, q) {
-      const d = s.d; gmStop();
-      const tgt = d.mobs[k], mon = tgt.el.querySelector(".cs-mon"), p = gmPos(mon, ar);
-      this.aim(d, p.x, p.y); await gmWait(180);
-      gmSnd("cannon"); const ball = gmActor(ar, "cs-ball", "", d.cx, d.cy);
-      await gmFly(ball, p.x, p.y, 420, { arc: 50 }); ball.remove();
-      gmBurst(ar, p.x, p.y, ["#f97316", "#facc15", "#ef4444", "#78716c"], 18, 36);
-      if (ok) {
-        d.n++; gmSnd("boom"); tgt.el.classList.add("poof"); gmBanner(ar, gt("castle.hit")); gmFloat(ar, p.x, p.y - 20, `+${s.gain}`, "#fde047");
-        await gmWait(300);
-        d.mobs.forEach((m, i) => { if (i !== k) { m.el.classList.add("flee"); m.el.style.insetInlineStart = (ar.querySelector(".cs-field").clientWidth + 40) + "px"; } });
-        gmSnd("win");
-      } else {
-        gmSnd("boom"); tgt.el.classList.add("dizzy"); gmFloat(ar, p.x, p.y - 30, "😵", "#fff"); await gmWait(350);
-        const real = d.mobs[q.a]; real.el.classList.add("charge"); real.el.style.insetInlineStart = "0px";
-        await gmWait(520); gmSnd("hit"); gmShake(ar.querySelector(".cs-wall")); d.hp = Math.max(0, d.hp - 20); this.hpPaint(ar, d); gmBanner(ar, gt("castle.wrong"));
-      }
-      await gmWait(650);
+      const d = s.d, e = d.eng; let ev = null;
+      if (ok) { d.cc++; d.wc = 0; if (d.cc >= 2) { d.cc = 0; d.me++; ev = "fire"; } } else { d.wc++; d.cc = 0; if (d.wc >= 2) { d.wc = 0; d.op++; ev = "attack"; } }
+      if (e) { try { e.answer(ok); } catch (x) { } }
+      if (ev) {
+        if (e) { try { ev === "fire" ? e.fire() : e.attack(); } catch (x) { } const t0 = Date.now(), key = ev === "fire" ? "me" : "op", want = d[key]; while (GM.st === s && Date.now() - t0 < 6000) { let sh = null; try { sh = e.shown(); } catch (x) { } if (!sh || sh[key] >= want) break; await gmWait(150); } await gmWait(700); }
+        else { gmBanner(ar, ev === "fire" ? gt("castle.hit") : gt("castle.wall")); await gmWait(900); }
+        gmSnd(ev === "fire" ? "win" : "lose");
+      } else await gmWait(350);
+      gmArenaPaint(ar, s, "castle");
+      if (s.i + 1 >= s.qs.length && e) { try { e.final(d.me > d.op ? "w" : d.me < d.op ? "l" : "d"); } catch (x) { } await gmWait(2400); }
     },
-    final(s) { const d = s.d, r = (d.n || 0) / s.qs.length; return d.hp > 0 && r >= .7 ? { win: true, medal: "🏰", title: gt("castle.win") } : d.hp > 0 ? { win: false, medal: "🛡️", title: gt("castle.hold") } : { win: false, medal: "🧌", title: gt("castle.lose") }; }
+    final(s) { const d = s.d; gmArenaStop(); return d.me > d.op ? { win: true, medal: "🏰", title: gt("castle.win", d.me, d.op) } : d.me === d.op ? { win: false, medal: "🛡️", title: gt("castle.hold", d.me, d.op) } : { win: false, medal: "👾", title: gt("castle.lose", d.me, d.op) }; }
   },
 
   /* 🗺️ walk through the maze into the room with the answer */
