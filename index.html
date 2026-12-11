@@ -6166,6 +6166,22 @@ html.gm-open,html.gm-open body{overflow:hidden}
 @keyframes shZap{50%{opacity:.3}}
 .g-shooter .gm-tip{bottom:58px}
 
+/* 🏀 hoops */
+.g-hoops{background:#141a33;--gc:#ea580c}
+.g-hoops .ar-load{background:radial-gradient(circle at 50% 40%,#7c2d12,#141a33)}
+.g-hoops .gm-mission{max-height:32%}.g-hoops .gm-sheet{max-height:48%}
+.hp-card .bub{background:var(--hc)!important;color:#fff!important}
+.hp-card.aim{box-shadow:0 0 0 4px var(--hc),0 0 22px var(--hc)!important;transform:translateY(-3px) scale(1.02)}
+.hp-shot{display:flex;align-items:center;gap:10px;align-self:center;width:min(520px,94%);background:rgba(10,16,40,.86);border-radius:18px;padding:8px 10px;box-shadow:0 0 0 2px var(--hc,#fff),0 10px 26px -10px #000;animation:gmPop .25s ease-out}
+.hp-shot[hidden]{display:none}
+.g-hoops .ar-wrap .hp-shot{margin-top:auto}
+.hp-bar{position:relative;flex:1;height:22px;border-radius:12px;background:linear-gradient(90deg,#ef4444,#f59e0b 30%,#f59e0b 70%,#ef4444);overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
+.hp-zone{position:absolute;top:0;bottom:0;background:#22c55e;box-shadow:0 0 12px #22c55e;border-inline:2px solid #fff}
+.hp-ndl{position:absolute;top:-3px;bottom:-3px;width:6px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 6px #000}
+.hp-ndl.in{background:#fde047;box-shadow:0 0 10px #fde047}
+.hp-go{flex:none;border:0;border-radius:14px;padding:10px 16px;font:900 17px var(--f-body);color:#fff;background:linear-gradient(180deg,#fb923c,#ea580c);box-shadow:0 4px 0 #9a3412;cursor:pointer;animation:gmPulse 1.2s ease-in-out infinite}
+.hp-go:active{transform:translateY(3px);box-shadow:0 1px 0 #9a3412}
+
 /* 🏰 castle */
 .g-castle{background:linear-gradient(180deg,#7dd3fc 0,#bae6fd 55%,#86efac 55.2%,#4ade80 100%);--gc:#b45309}
 .cs-cloud{position:absolute;width:110px;height:32px;border-radius:30px;background:#fff;opacity:.8;animation:csCloud 44s linear infinite}
@@ -7525,6 +7541,7 @@ const GM_TX = {
       match: { n: "مباراة كرة القدم", d: "مباراة حقيقية في استاد ثلاثي الأبعاد! كل إجابتين صحيحتين متتاليتين = هدف لفريقك، وكل خطأين متتاليين = هدف للخصم.", tag: "كرة قدم", task: "⚽ إجابتان صحيحتان متتاليتان = هدف لك", tip: "اختر الإجابة الصحيحة" },
       race: { n: "سباق السيارات", d: "حلبة سباق ثلاثية الأبعاد! كل إجابتين صحيحتين متتاليتين = نيترو وتتقدّم على الخصم، وكل خطأين متتاليين = تنزلق ويتقدّم الخصم.", tag: "سباق", task: "🏎️ إجابتان صحيحتان متتاليتان = نيترو وتتقدّم", tip: "اختر الإجابة الصحيحة" },
       dribble: { n: "مراوغة الأبطال", d: "راوغ المدافعين بالكرة واجمع النجوم، ثم سدّد في مرمى الإجابة الصحيحة… لا تدعهم يخطفون الكرة!", tag: "كرة قدم", task: "⚽ راوغ وادخل مرمى الإجابة الصحيحة", tip: "اضغط أو اسحب ليجري اللاعب • أو الأسهم" },
+      hoops: { n: "تحدي السلة", d: "صالة كرة سلة ثلاثية الأبعاد وسلة لكل إجابة! اختر السلة الصحيحة، واضغط «سدّد» والمؤشر في المنطقة الخضراء. ٣ سلات صحيحة متتالية = الكرة تشتعل 🔥", tag: "سلة", task: "🏀 سدّد في سلة الإجابة الصحيحة", tip: "اختر الإجابة ثم اضغط «سدّد» والمؤشر في الأخضر" },
       runner: { n: "عدّاء الغابة", d: "اجرِ في الغابة، اقفز فوق الجذوع وتفادَ الصخور واجمع العملات، ثم ادخل باب الإجابة الصحيحة!", tag: "جري", task: "🏃 اجرِ إلى باب الإجابة الصحيحة", tip: "اسحب يمينًا ويسارًا لتغيير المسار • اسحب لأعلى للقفز" },
       shooter: { n: "غزو الفضاء", d: "أطباق فضائية تهبط وكل طبق يحمل إجابة. حرّك مركبتك وأطلق الليزر على طبق الإجابة الصحيحة، وفجّر النيازك!", tag: "فضاء", task: "🛸 أطلق الليزر على طبق الإجابة الصحيحة", tip: "اسحب لتحريك المركبة • زر الإطلاق أو اضغط على الطبق" },
       castle: { n: "حارس القلعة", d: "قلعة ثلاثية الأبعاد ووحوش تزحف نحوها! كل إجابتين صحيحتين متتاليتين = طلقة مدفع تدمّر وحشًا، وكل خطأين متتاليين = وحش يضرب الأسوار.", tag: "دفاع", task: "🏰 إجابتان صحيحتان متتاليتان = طلقة مدفع", tip: "اختر الإجابة الصحيحة" },
@@ -7533,6 +7550,7 @@ const GM_TX = {
     dribble: { goal: "جوووول! ⚽", miss: "مرمى خطأ! 🙈", steal: "خطف المدافع الكرة! -10", star: "+10 ⭐", total: n => `سجّلت ${n} أهداف` },
     runner: { open: "الباب الصحيح! 🎉", locked: "باب مغلق! 🔒", trip: "تعثّرت! -10", coin: "+5", jump: "⬆ قفز", dash: "⚡ انطلق", total: n => `فتحت ${n} أبواب` },
     shooter: { fire: "🔥 إطلاق", hit: "إصابة! 💥", wrong: "طبق خطأ! ⚡", meteor: "+5", crash: "نيزك! -10", total: n => `أسقطت ${n} أطباق صحيحة` },
+    hoops: { you: "🏀 أنت", them: "الخصم", load: "يجهّز صالة السلة…", rule: "سلة صحيحة = +٢ لك • سلة خاطئة = +٢ للخصم", go: "🏀 سدّد!", aim: "اضغط «سدّد» والمؤشر في الأخضر", in: "سلة! +٢ 🏀", three: "🔥 ثلاثية! +٣", wrong: "سلة في الإجابة الخطأ… +٢ للخصم", short: "قصيرة! ضربت الحلقة… سدّد مرة أخرى", long: "قوية زيادة! ارتدّت من اللوحة… سدّد مرة أخرى", fire: "🔥 الكرة مشتعلة! السلة الصحيحة القادمة = ٣ نقاط", win: (a, b) => `فزت بالمباراة ${a} - ${b} 🏆`, draw: (a, b) => `تعادل ${a} - ${b} 🤝`, lose: (a, b) => `خسرت ${a} - ${b}… حاول مجددًا 💪`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
     castle: { you: "🎯 أنت", them: "الوحوش 👾", load: "يجهّز القلعة…", rule: "✅✅ = طلقة مدفع • ❌❌ = وحش يضرب الأسوار", one: "إجابة صحيحة أخرى = طلقة مدفع! 💥", danger: "انتبه! خطأ آخر = وحش يضرب الأسوار", hit: "إصابة مباشرة! 💥", wall: "الوحش ضرب الأسوار! 🧱", win: (a, b) => `حميت القلعة! دمّرت ${a} وحوش مقابل ${b} ضربات 🏰`, hold: (a, b) => `تعادل ${a} - ${b}… صمدت القلعة 🛡️`, lose: (a, b) => `الوحوش ضربت الأسوار ${b} مرات ودمّرت ${a} فقط… حاول مجددًا`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
     maze: { treasure: "كنز! 💰", locked: "باب مغلق! 🔒", ghost: "👻 بووو! -10", coin: "+10", total: n => `وجدت ${n} كنوز` },
     match: { you: "أنت", them: "الخصم", load: "يجهّز الاستاد…", rule: "✅✅ = هدف لك • ❌❌ = هدف للخصم", one: "إجابة صحيحة أخرى = هدف! ⚽", danger: "انتبه! خطأ آخر = هدف للخصم", goal: "هـــدف! ⚽", og: "هدف للخصم 😬", win: (a, b) => `فزت بالمباراة ${a} - ${b} 🏆`, draw: (a, b) => `تعادل ${a} - ${b} 🤝`, lose: (a, b) => `خسرت ${a} - ${b}… المباراة الجاية لك!`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
@@ -7550,6 +7568,7 @@ const GM_TX = {
       match: { n: "Football Match", d: "A real match in a 3D stadium! Every two right answers in a row = a goal for your team; every two wrong answers in a row = a goal for the rivals.", tag: "Football", task: "⚽ Two right answers in a row = a goal for you", tip: "Choose the right answer" },
       race: { n: "Car Race", d: "A 3D race track! Every two right answers in a row = nitro and you pull ahead; every two wrong answers in a row = you spin and the rival pulls ahead.", tag: "Race", task: "🏎️ Two right answers in a row = nitro", tip: "Choose the right answer" },
       dribble: { n: "Dribble Stars", d: "Dribble past the defenders, collect stars, then score in the goal with the right answer — don't let them steal the ball!", tag: "Football", task: "⚽ Dribble into the correct answer's goal", tip: "Tap or drag to run • or use the arrows" },
+      hoops: { n: "Hoops Challenge", d: "A 3D basketball arena with a hoop for every answer! Pick the right hoop and press “Shoot” while the marker is in the green. 3 right baskets in a row = the ball is on fire 🔥", tag: "Basketball", task: "🏀 Shoot into the correct answer's hoop", tip: "Pick an answer, then press “Shoot” while the marker is in the green" },
       runner: { n: "Jungle Runner", d: "Run through the jungle, jump the logs, dodge the rocks, grab coins, then run through the door with the right answer!", tag: "Run", task: "🏃 Run to the correct answer's door", tip: "Swipe left/right to change lane • swipe up to jump" },
       shooter: { n: "Space Invaders", d: "Saucers are landing, each carrying an answer. Move your ship and laser the right saucer — and blast the meteors!", tag: "Space", task: "🛸 Laser the saucer with the correct answer", tip: "Drag to move the ship • Fire button or tap a saucer" },
       castle: { n: "Castle Guard", d: "A 3D castle with monsters marching on it! Every two right answers in a row = a cannon shot that destroys a monster; every two wrong answers in a row = a monster hits the walls.", tag: "Defence", task: "🏰 Two right answers in a row = a cannon shot", tip: "Choose the right answer" },
@@ -7558,6 +7577,7 @@ const GM_TX = {
     dribble: { goal: "GOAL! ⚽", miss: "Wrong goal! 🙈", steal: "Ball stolen! -10", star: "+10 ⭐", total: n => `You scored ${n} goals` },
     runner: { open: "Right door! 🎉", locked: "Locked door! 🔒", trip: "Tripped! -10", coin: "+5", jump: "⬆ Jump", dash: "⚡ Dash", total: n => `You opened ${n} doors` },
     shooter: { fire: "🔥 Fire", hit: "Hit! 💥", wrong: "Wrong saucer! ⚡", meteor: "+5", crash: "Meteor! -10", total: n => `You downed ${n} correct saucers` },
+    hoops: { you: "🏀 You", them: "Rivals", load: "Getting the arena ready…", rule: "Right basket = +2 for you • wrong basket = +2 for the rivals", go: "🏀 Shoot!", aim: "Press “Shoot” while the marker is in the green", in: "Basket! +2 🏀", three: "🔥 Three! +3", wrong: "Basket in the wrong answer… +2 for the rivals", short: "Too short! It hit the rim… shoot again", long: "Too strong! Off the backboard… shoot again", fire: "🔥 On fire! Your next right basket = 3 points", win: (a, b) => `You won the game ${a} - ${b} 🏆`, draw: (a, b) => `Draw ${a} - ${b} 🤝`, lose: (a, b) => `You lost ${a} - ${b}… try again 💪`, off: "3D view isn't available on this device; the game goes on with the score" },
     castle: { you: "🎯 You", them: "Monsters 👾", load: "Getting the castle ready…", rule: "✅✅ = cannon shot • ❌❌ = a monster hits the wall", one: "One more right answer = cannon shot! 💥", danger: "Careful! One more mistake = a monster hits the wall", hit: "Direct hit! 💥", wall: "The monster hit the wall! 🧱", win: (a, b) => `Castle saved! ${a} monsters destroyed, ${b} hits taken 🏰`, hold: (a, b) => `Draw ${a} - ${b}… the castle held 🛡️`, lose: (a, b) => `The monsters hit the wall ${b} times and you destroyed only ${a}… try again`, off: "3D view isn't available on this device; the game goes on with the score" },
     maze: { treasure: "Treasure! 💰", locked: "Locked door! 🔒", ghost: "👻 Boo! -10", coin: "+10", total: n => `You found ${n} treasures` },
     match: { you: "You", them: "Rivals", load: "Getting the stadium ready…", rule: "✅✅ = your goal • ❌❌ = rivals' goal", one: "One more right answer = GOAL! ⚽", danger: "Careful! One more mistake = rivals' goal", goal: "GOAL! ⚽", og: "Rivals score 😬", win: (a, b) => `You won the match ${a} - ${b} 🏆`, draw: (a, b) => `Draw ${a} - ${b} 🤝`, lose: (a, b) => `You lost ${a} - ${b}… the next match is yours!`, off: "3D view isn't available on this device; the game goes on with the score" },
@@ -7640,7 +7660,7 @@ const gmChest = `<svg viewBox="0 0 60 48" aria-hidden="true"><path d="M6 20 Q6 4
 const gmSky = (a, b) => `<defs><linearGradient id="sk${a.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="128" fill="url(#sk${a.slice(1)})"/>`;
 const GM_GAMES = [
   { id: "match", c1: "#16a34a", c2: "#0b1530", art: `<svg viewBox="0 0 300 128" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="amS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1530"/><stop offset="1" stop-color="#2a3d74"/></linearGradient></defs><rect width="300" height="128" fill="url(#amS)"/><g fill="#fffbe6"><circle cx="30" cy="12" r="5"/><circle cx="270" cy="12" r="5"/></g><path d="M0 40 L300 40 L300 54 L0 54Z" fill="#232b48"/><g fill="#e63946"><circle cx="20" cy="46" r="3"/><circle cx="60" cy="47" r="3"/><circle cx="140" cy="46" r="3"/><circle cx="220" cy="47" r="3"/></g><g fill="#2f6fe0"><circle cx="40" cy="47" r="3"/><circle cx="100" cy="46" r="3"/><circle cx="180" cy="46" r="3"/><circle cx="260" cy="46" r="3"/></g><path d="M-20 128 L40 56 H260 L320 128Z" fill="#2f7a2b"/><path d="M10 128 L52 56 H82 L48 128Z M108 128 L112 56 H142 L146 128Z M206 128 L188 56 H218 L246 128Z" fill="#388a33"/><g fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2"><path d="M40 56 H260 L320 128 M-20 128 L40 56 M150 56 V128"/><ellipse cx="150" cy="92" rx="34" ry="12"/></g><g transform="translate(150 96)"><circle r="9" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M0 -4 L4 -1 L2.5 4 H-2.5 L-4 -1Z" fill="#111"/></g><g transform="translate(96 74)"><rect x="-5" y="0" width="10" height="16" rx="3" fill="#e63946"/><circle cy="-5" r="5" fill="#e9b48a"/><rect x="-5" y="16" width="4" height="10" fill="#fff"/><rect x="1" y="16" width="4" height="10" fill="#fff"/></g><g transform="translate(204 74)"><rect x="-5" y="0" width="10" height="16" rx="3" fill="#2f6fe0"/><circle cy="-5" r="5" fill="#c98a5e"/><rect x="-5" y="16" width="4" height="10" fill="#13204a"/><rect x="1" y="16" width="4" height="10" fill="#13204a"/></g><g font-family="sans-serif" font-weight="900" font-size="18" text-anchor="middle"><rect x="118" y="8" width="64" height="24" rx="7" fill="rgba(0,0,0,.55)"/><text x="150" y="26" fill="#fff">2 - 1</text></g></svg>` },
-  { id: "runner", c1: "#ca8a04", c2: "#3f6212", art: `<svg viewBox="0 0 300 128" preserveAspectRatio="xMidYMid slice">${gmSky("#86efac", "#166534")}<g fill="#14532d"><circle cx="20" cy="30" r="34"/><circle cx="70" cy="10" r="30"/><circle cx="240" cy="14" r="32"/><circle cx="290" cy="40" r="36"/></g><g fill="#166534"><circle cx="40" cy="60" r="26"/><circle cx="270" cy="70" r="28"/></g><path d="M100 0 L60 128 H240 L200 0Z" fill="#b7791f"/><path d="M100 0 L60 128 H74 L108 0Z M200 0 L240 128 H226 L192 0Z" fill="#8a5a14"/><path d="M134 0 L126 128 M166 0 L174 128" stroke="#e8c27a" stroke-width="2.5" stroke-dasharray="10 8"/><g stroke="${GO}" stroke-width="2.4"><path d="M106 4 Q118 -6 130 4 V26 H106Z" fill="#7c2d12"/><path d="M138 4 Q150 -6 162 4 V26 H138Z" fill="#7c2d12"/><path d="M170 4 Q182 -6 194 4 V26 H170Z" fill="#7c2d12"/></g><g font-size="13" font-weight="900" text-anchor="middle" fill="#fde047"><text x="118" y="21">أ</text><text x="150" y="21">ب</text><text x="182" y="21">ج</text></g>${gmAt(gmLog, 92, 46, 56, 24)}${gmAt(gmCoin, 172, 50, 16, 16)}${gmAt(gmCoin, 176, 68, 18, 18)}${gmAt(gmRock, 196, 84, 30, 27)}${gmAt(gmKid("#f59e0b", "#7c2d12", "happy", { num: 7 }), 126, 64, 48, 62)}</svg>` },
+  { id: "hoops", c1: "#ea580c", c2: "#1e1b4b", art: `<svg viewBox="0 0 300 128" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="hpW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a25a"/><stop offset="1" stop-color="#b8692b"/></linearGradient><radialGradient id="hpB" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ffb26b"/><stop offset="1" stop-color="#d4581a"/></radialGradient></defs><rect width="300" height="128" fill="#1e1b4b"/><g fill="#312e81">${Array.from({ length: 26 }, (_, i) => `<circle cx="${i * 12 + 4}" cy="${30 + (i % 3) * 4}" r="5"/>`).join("")}</g><g>${["#ef4444", "#3b82f6", "#facc15", "#22c55e", "#f472b6"].map((c, k) => Array.from({ length: 6 }, (_, i) => `<circle cx="${k * 62 + i * 10 + 6}" cy="${42 + (i % 2) * 5}" r="3.5" fill="${c}"/>`).join("")).join("")}</g><path d="M0 70 H300 V128 H0Z" fill="url(#hpW)"/><path d="M0 70 H300" stroke="#fff" stroke-width="2"/><path d="M40 128 Q150 70 260 128" fill="none" stroke="#fff" stroke-width="2.5"/>${[["#ef4444", "أ", 62], ["#f59e0b", "ب", 150], ["#22c55e", "ج", 238]].map(([c, l, x]) => `<rect x="${x - 2}" y="34" width="4" height="40" fill="#9ca3af"/><rect x="${x - 22}" y="14" width="44" height="28" rx="2" fill="#fff" stroke="${c}" stroke-width="3"/><circle cx="${x}" cy="24" r="8" fill="${c}"/><text x="${x}" y="28" font-size="11" font-weight="900" text-anchor="middle" fill="#fff">${l}</text><ellipse cx="${x}" cy="44" rx="10" ry="3" fill="none" stroke="#f97316" stroke-width="2.5"/><path d="M${x - 9} 45 L${x - 5} 56 L${x + 5} 56 L${x + 9} 45" fill="none" stroke="#fff" stroke-width="1.2"/>`).join("")}<path d="M120 112 Q150 20 236 40" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 5" opacity=".8"/><circle cx="118" cy="112" r="13" fill="url(#hpB)"/><path d="M105 112 H131 M118 99 V125 M108 103 Q118 112 108 121 M128 103 Q118 112 128 121" stroke="#3b1a07" stroke-width="1.4" fill="none"/></svg>` },
   { id: "race", c1: "#e10600", c2: "#1e3a8a", art: `<svg viewBox="0 0 300 128" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="arS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a6fb8"/><stop offset="1" stop-color="#dfe9ee"/></linearGradient></defs><rect width="300" height="128" fill="url(#arS)"/><path d="M0 50 Q60 36 120 48 T300 44 V60 H0Z" fill="#7fae6a"/><path d="M0 128 L0 60 H300 V128Z" fill="#5f9e4f"/><path d="M-30 128 C40 90 80 70 150 66 C220 62 260 70 330 60 V82 C260 92 220 86 150 90 C90 94 50 110 10 128Z" fill="#3a3d44"/><path d="M-30 128 C40 90 80 70 150 66 C220 62 260 70 330 60" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="10 8"/><path d="M10 128 C50 110 90 94 150 90 C220 86 260 92 330 82" fill="none" stroke="#e10600" stroke-width="3" stroke-dasharray="8 8"/><g transform="translate(150 80) rotate(-4)"><rect x="-26" y="-7" width="52" height="12" rx="5" fill="#e10600"/><rect x="-10" y="-12" width="18" height="7" rx="3" fill="#111"/><circle cx="-16" cy="6" r="5" fill="#111"/><circle cx="16" cy="6" r="5" fill="#111"/><path d="M-26 -2 L-36 -6 L-36 4Z" fill="#ffcf3a"/></g><g transform="translate(232 72) rotate(-3) scale(.8)"><rect x="-26" y="-7" width="52" height="12" rx="5" fill="#1e5bff"/><rect x="-10" y="-12" width="18" height="7" rx="3" fill="#111"/><circle cx="-16" cy="6" r="5" fill="#111"/><circle cx="16" cy="6" r="5" fill="#111"/></g><g><rect x="40" y="6" width="10" height="34" fill="#ddd"/><rect x="250" y="6" width="10" height="34" fill="#ddd"/><rect x="40" y="6" width="220" height="12" fill="#111"/><g fill="#fff"><rect x="40" y="6" width="10" height="6"/><rect x="60" y="6" width="10" height="6"/><rect x="80" y="6" width="10" height="6"/><rect x="50" y="12" width="10" height="6"/><rect x="70" y="12" width="10" height="6"/></g><text x="160" y="16" fill="#ffcf3a" font-family="sans-serif" font-weight="900" font-size="10" text-anchor="middle">🏁 FINISH</text></g></svg>` },
   { id: "castle", c1: "#b45309", c2: "#431407", art: `<svg viewBox="0 0 300 128" preserveAspectRatio="xMidYMid slice">${gmSky("#7dd3fc", "#e0f2fe")}<circle cx="40" cy="26" r="14" fill="#fde047" stroke="#f59e0b" stroke-width="3"/><path d="M0 100 Q60 70 130 96 Q200 74 300 98 V128 H0Z" fill="#86efac"/><path d="M0 112 Q90 94 170 110 Q240 98 300 110 V128 H0Z" fill="#4ade80"/><g transform="translate(246 2) scale(.78 .62)">${gmIn(gmCastle)}</g><path d="M262 6 V-8 M262 -8 L276 -4 L262 0" stroke="${GO}" stroke-width="2" fill="#ef4444"/>${gmAt(gmMonster("#a855f7"), 26, 60, 44, 48)}${gmAt(gmMonster("#22c55e"), 96, 46, 50, 55)}${gmAt(gmMonster("#f97316"), 162, 66, 40, 44)}<circle cx="214" cy="62" r="5" fill="#1c1917"/><path d="M222 60 Q230 56 236 62" stroke="#fde047" stroke-width="2" fill="none" stroke-dasharray="3 3"/></svg>` },
   { id: "maze", c1: "#7c3aed", c2: "#2e1065", art: `<svg viewBox="0 0 300 128" preserveAspectRatio="xMidYMid slice"><rect width="300" height="128" fill="#2a2440"/><g fill="#352e52"><rect x="0" y="0" width="30" height="30" rx="4"/><rect x="60" y="30" width="30" height="30" rx="4"/><rect x="120" y="60" width="30" height="30" rx="4"/><rect x="180" y="0" width="30" height="30" rx="4"/><rect x="240" y="60" width="30" height="30" rx="4"/><rect x="30" y="90" width="30" height="30" rx="4"/><rect x="210" y="90" width="30" height="30" rx="4"/></g><g stroke-linecap="round" fill="none"><path d="M20 12 H280 V116 H20Z M60 12 V60 H110 M150 40 V116 M110 84 H200 M200 12 V60 H250 M240 84 V116 M60 84 V116" stroke="#4c3f63" stroke-width="10" transform="translate(0 3)"/><path d="M20 12 H280 V116 H20Z M60 12 V60 H110 M150 40 V116 M110 84 H200 M200 12 V60 H250 M240 84 V116 M60 84 V116" stroke="#a89bc2" stroke-width="8"/></g><rect x="26" y="18" width="30" height="22" rx="4" fill="#ef4444" opacity=".55"/><rect x="246" y="18" width="30" height="22" rx="4" fill="#22c55e" opacity=".55"/><rect x="26" y="90" width="30" height="22" rx="4" fill="#f59e0b" opacity=".55"/><rect x="246" y="90" width="30" height="22" rx="4" fill="#8b5cf6" opacity=".55"/>${gmAt(gmChest, 250, 20, 24, 19)}${gmAt(gmExplorer, 112, 40, 36, 47)}${gmAt(gmGhost, 196, 62, 30, 33)}${gmAt(gmCoin, 82, 92, 16, 16)}${gmAt(gmCoin, 170, 22, 16, 16)}</svg>` }
@@ -7708,6 +7728,7 @@ function gmArenaInit(s, kind) {
       window.ARENA_MUTE = !!GM.mute; ARENA.lang(LANGUI); ARENA.com(null); gmArenaStop();
       if (kind === "foot") d.eng = ARENA.foot(host, { lite: gmLite(), me: { t: "r", name: gt("match.you") } });
       else if (kind === "castle") d.eng = ARENA.castle(host, { lite: gmLite() });
+      else if (kind === "hoops") { d.eng = ARENA.hoops(host, { lite: gmLite(), rtl: LANGUI !== "en" }); if (d.q) { d.eng.round(d.q.o.length, LETS(), GM_COLS); d.eng.score(d.me, d.op); d.eng.fire(s.streak >= 2); if (d.aim >= 0) d.eng.aim(d.aim); } }
       else { d.nQ = s.qs.length + Math.ceil(s.qs.length / 2); d.eng = ARENA.car(host, { n: d.nQ }, { lite: gmLite() }); gmRaceSync(s, false); }
       GM.eng = d.eng; const l = host.querySelector(".ar-load"); if (l) setTimeout(() => l.remove(), 400);
     } catch (e) { console.warn(e); host.classList.add("off"); }
@@ -7730,6 +7751,35 @@ function gmArenaUI(ar, s, q, g) {
   ar.querySelectorAll(".ar-card").forEach(b => b.onclick = () => gmChoose(+b.dataset.opt));
   gmArenaPaint(ar, s, g);
 }
+function gmHoopPaint(ar, s) {
+  const d = s.d, b = ar.querySelector(".ar-bug"), r = ar.querySelector(".ar-rule"); if (!b) return;
+  b.innerHTML = `<span class="me">${gt("hoops.you")} <b>${d.me}</b></span><i>-</i><span class="op"><b>${d.op}</b> ${gt("hoops.them")}</span>`;
+  const fire = s.streak >= 2 && s.ans[s.i] == null; r.className = "ar-rule" + (fire ? " hot" : "");
+  r.innerHTML = fire ? gt("hoops.fire") : d.aim >= 0 && s.ans[s.i] == null ? gt("hoops.aim") : gt("hoops.rule");
+  b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); arabize(b); arabize(r);
+}
+function gmHoopAim(s, k) {
+  const d = s.d, ar = gm$("#gmArena"), q = s.qs[s.i]; if (GM.st !== s || s.busy || d.fly || s.ans[s.i] != null || !ar || !(k >= 0 && k < q.o.length)) return;
+  d.aim = k; ar.querySelectorAll(".hp-card").forEach(b => b.classList.toggle("aim", +b.dataset.opt === k));
+  const box = ar.querySelector(".hp-shot"), zone = ar.querySelector(".hp-zone"), ndl = ar.querySelector(".hp-ndl"); box.hidden = false;
+  const Z = Math.min(.42, .15 + d.miss * .09); d.zone = Z; zone.style.left = (50 - Z * 100) + "%"; zone.style.width = (Z * 200) + "%";
+  box.style.setProperty("--hc", GM_COLS[k % GM_COLS.length]);
+  if (d.eng) { try { d.eng.aim(k); } catch (x) { } } else gmSnd("tap");
+  let t = Math.random() * 6; d.pos = .5;
+  gmLoop(dt => { t += dt * (1.9 + Math.min(.8, s.i * .05)); d.pos = (Math.sin(t) + 1) / 2; ndl.style.left = (d.pos * 100) + "%"; const inZ = Math.abs(d.pos - .5) <= d.zone; ndl.classList.toggle("in", inZ); });
+  gmHoopPaint(ar, s); const g = box.querySelector(".hp-go"); if (g) g.focus({ preventScroll: true });
+}
+async function gmHoopShoot(s) {
+  const d = s.d, ar = gm$("#gmArena"); if (GM.st !== s || s.busy || d.fly || d.aim < 0 || s.ans[s.i] != null || !ar) return;
+  cancelAnimationFrame(GM.raf); const k = d.aim, p = d.pos, dist = Math.abs(p - .5);
+  const kind = d.miss >= 3 || dist <= d.zone ? "in" : p < .5 ? "short" : "long";
+  d.fly = 1; ar.querySelector(".hp-shot").hidden = true; ar.querySelectorAll(".hp-card").forEach(b => b.disabled = true);
+  if (d.eng) { try { await d.eng.shoot(k, kind); } catch (x) { } } else await gmWait(500);
+  if (GM.st !== s) return; d.fly = 0;
+  if (kind === "in") { gmChoose(k); return; }
+  d.miss++; gmBanner(ar, gt(kind === "short" ? "hoops.short" : "hoops.long")); gmSnd("no");
+  ar.querySelectorAll(".hp-card").forEach(b => b.disabled = false); gmHoopAim(s, k);
+}
 function gmClose(silent) {
   gmArenaStop();
   GM.timers.forEach(clearTimeout); GM.timers = []; cancelAnimationFrame(GM.raf); GM.raf = 0; if (GM.conf) { cancelAnimationFrame(GM.conf); GM.conf = 0; }
@@ -7741,7 +7791,7 @@ function gmTop(mid) {
 }
 function gmBindTop() {
   gm$("[data-gx]").onclick = () => { const s = GM.st; if (s && !s.over && s.ans.length) gmAsk(); else gmClose(); };
-  gm$("[data-gsnd]").onclick = e => { GM.mute = !GM.mute; store.set("gm-mute", GM.mute); e.currentTarget.textContent = GM.mute ? "🔇" : "🔊"; if (!GM.mute) gmSnd("tap"); };
+  gm$("[data-gsnd]").onclick = e => { GM.mute = !GM.mute; store.set("gm-mute", GM.mute); try { window.ARENA ? ARENA.mute(GM.mute) : (window.ARENA_MUTE = GM.mute); } catch (x) { } e.currentTarget.textContent = GM.mute ? "🔇" : "🔊"; if (!GM.mute) gmSnd("tap"); };
 }
 function gmAsk() {
   const m = document.createElement("div"); m.className = "gm-modal";
@@ -7886,6 +7936,29 @@ const GMG = {
       if (s.i + 1 >= s.qs.length && e) { const w = d.me > d.op ? "r" : d.me < d.op ? "b" : "d"; try { e.final(w, { r: d.me, b: d.op }); } catch (x) { } await gmWait(2200); }
     },
     final(s) { const d = s.d; gmArenaStop(); return d.me > d.op ? { win: true, medal: "🏆", title: gt("match.win", d.me, d.op) } : d.me === d.op ? { win: false, medal: "🤝", title: gt("match.draw", d.me, d.op) } : { win: false, medal: "⚽", title: gt("match.lose", d.me, d.op) }; }
+  },
+
+  /* 🏀 3D basketball: a hoop for every answer — aim, time the power bar, shoot */
+  hoops: {
+    bg: () => `<div class="ar3d" id="ar3d"><div class="ar-load">🏀 ${gt("hoops.load")}</div></div>`,
+    round(ar, s, q) {
+      const d = s.d; d.q = q; d.aim = -1; d.miss = 0; d.fly = 0;
+      gmArenaInit(s, "hoops");
+      if (d.eng) { try { d.eng.round(q.o.length, LETS(), GM_COLS); d.eng.fire(s.streak >= 2); } catch (x) { } }
+      ar.innerHTML = `<div class="ar-wrap"><div class="ar-top"><div class="ar-bug"></div><div class="ar-rule"></div></div><div class="hp-shot" hidden><div class="hp-bar"><i class="hp-zone"></i><b class="hp-ndl"></b></div><button type="button" class="hp-go">${gt("hoops.go")}</button></div><div class="ar-opts ${gmGrid(q)}">${q.o.map((o, i) => gmOpt(q, i, "ar-card hp-card")).join("")}</div></div>`;
+      ar.querySelectorAll(".hp-card").forEach(b => { b.style.setProperty("--hc", GM_COLS[+b.dataset.opt % GM_COLS.length]); b.onclick = () => gmHoopAim(s, +b.dataset.opt); });
+      ar.querySelector(".hp-go").onclick = () => gmHoopShoot(s);
+      gmHoopPaint(ar, s);
+    },
+    key(e, s) { if (/^[1-5]$/.test(e.key)) { gmHoopAim(s, +e.key - 1); return true; } if (e.key === " " || e.key === "Enter") { if (s.d.aim >= 0) { gmHoopShoot(s); return true; } } return false; },
+    async resolve(ar, s, k, ok, q) {
+      const d = s.d, e = d.eng; cancelAnimationFrame(GM.raf);
+      if (ok) { const p = s.streak >= 3 ? 3 : 2; d.me += p; gmBanner(ar, p === 3 ? gt("hoops.three") : gt("hoops.in")); } else { d.op += 2; gmBanner(ar, gt("hoops.wrong")); }
+      if (e) { try { e.result(k, ok); e.score(d.me, d.op); e.fire(s.streak >= 2); } catch (x) { } }
+      gmSnd(ok ? "win" : "lose"); gmHoopPaint(ar, s); await gmWait(1200);
+      if (s.i + 1 >= s.qs.length && e) { try { e.final(d.me > d.op ? "w" : d.me < d.op ? "l" : "d"); } catch (x) { } await gmWait(2400); }
+    },
+    final(s) { const d = s.d; gmArenaStop(); return d.me > d.op ? { win: true, medal: "🏆", title: gt("hoops.win", d.me, d.op) } : d.me === d.op ? { win: false, medal: "🤝", title: gt("hoops.draw", d.me, d.op) } : { win: false, medal: "🏀", title: gt("hoops.lose", d.me, d.op) }; }
   },
 
   /* 🏎️ BoardPlus car race (three.js): two right in a row = nitro, two wrong in a row = a spin and the rival pulls ahead */
@@ -9337,6 +9410,22 @@ html.gm-open,html.gm-open body{overflow:hidden}
 @keyframes shZap{50%{opacity:.3}}
 .g-shooter .gm-tip{bottom:58px}
 
+/* 🏀 hoops */
+.g-hoops{background:#141a33;--gc:#ea580c}
+.g-hoops .ar-load{background:radial-gradient(circle at 50% 40%,#7c2d12,#141a33)}
+.g-hoops .gm-mission{max-height:32%}.g-hoops .gm-sheet{max-height:48%}
+.hp-card .bub{background:var(--hc)!important;color:#fff!important}
+.hp-card.aim{box-shadow:0 0 0 4px var(--hc),0 0 22px var(--hc)!important;transform:translateY(-3px) scale(1.02)}
+.hp-shot{display:flex;align-items:center;gap:10px;align-self:center;width:min(520px,94%);background:rgba(10,16,40,.86);border-radius:18px;padding:8px 10px;box-shadow:0 0 0 2px var(--hc,#fff),0 10px 26px -10px #000;animation:gmPop .25s ease-out}
+.hp-shot[hidden]{display:none}
+.g-hoops .ar-wrap .hp-shot{margin-top:auto}
+.hp-bar{position:relative;flex:1;height:22px;border-radius:12px;background:linear-gradient(90deg,#ef4444,#f59e0b 30%,#f59e0b 70%,#ef4444);overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
+.hp-zone{position:absolute;top:0;bottom:0;background:#22c55e;box-shadow:0 0 12px #22c55e;border-inline:2px solid #fff}
+.hp-ndl{position:absolute;top:-3px;bottom:-3px;width:6px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 6px #000}
+.hp-ndl.in{background:#fde047;box-shadow:0 0 10px #fde047}
+.hp-go{flex:none;border:0;border-radius:14px;padding:10px 16px;font:900 17px var(--f-body);color:#fff;background:linear-gradient(180deg,#fb923c,#ea580c);box-shadow:0 4px 0 #9a3412;cursor:pointer;animation:gmPulse 1.2s ease-in-out infinite}
+.hp-go:active{transform:translateY(3px);box-shadow:0 1px 0 #9a3412}
+
 /* 🏰 castle */
 .g-castle{background:linear-gradient(180deg,#7dd3fc 0,#bae6fd 55%,#86efac 55.2%,#4ade80 100%);--gc:#b45309}
 .cs-cloud{position:absolute;width:110px;height:32px;border-radius:30px;background:#fff;opacity:.8;animation:csCloud 44s linear infinite}
@@ -10268,6 +10357,7 @@ const GM_TX = {
       match: { n: "مباراة كرة القدم", d: "مباراة حقيقية في استاد ثلاثي الأبعاد! كل إجابتين صحيحتين متتاليتين = هدف لفريقك، وكل خطأين متتاليين = هدف للخصم.", tag: "كرة قدم", task: "⚽ إجابتان صحيحتان متتاليتان = هدف لك", tip: "اختر الإجابة الصحيحة" },
       race: { n: "سباق السيارات", d: "حلبة سباق ثلاثية الأبعاد! كل إجابتين صحيحتين متتاليتين = نيترو وتتقدّم على الخصم، وكل خطأين متتاليين = تنزلق ويتقدّم الخصم.", tag: "سباق", task: "🏎️ إجابتان صحيحتان متتاليتان = نيترو وتتقدّم", tip: "اختر الإجابة الصحيحة" },
       dribble: { n: "مراوغة الأبطال", d: "راوغ المدافعين بالكرة واجمع النجوم، ثم سدّد في مرمى الإجابة الصحيحة… لا تدعهم يخطفون الكرة!", tag: "كرة قدم", task: "⚽ راوغ وادخل مرمى الإجابة الصحيحة", tip: "اضغط أو اسحب ليجري اللاعب • أو الأسهم" },
+      hoops: { n: "تحدي السلة", d: "صالة كرة سلة ثلاثية الأبعاد وسلة لكل إجابة! اختر السلة الصحيحة، واضغط «سدّد» والمؤشر في المنطقة الخضراء. ٣ سلات صحيحة متتالية = الكرة تشتعل 🔥", tag: "سلة", task: "🏀 سدّد في سلة الإجابة الصحيحة", tip: "اختر الإجابة ثم اضغط «سدّد» والمؤشر في الأخضر" },
       runner: { n: "عدّاء الغابة", d: "اجرِ في الغابة، اقفز فوق الجذوع وتفادَ الصخور واجمع العملات، ثم ادخل باب الإجابة الصحيحة!", tag: "جري", task: "🏃 اجرِ إلى باب الإجابة الصحيحة", tip: "اسحب يمينًا ويسارًا لتغيير المسار • اسحب لأعلى للقفز" },
       shooter: { n: "غزو الفضاء", d: "أطباق فضائية تهبط وكل طبق يحمل إجابة. حرّك مركبتك وأطلق الليزر على طبق الإجابة الصحيحة، وفجّر النيازك!", tag: "فضاء", task: "🛸 أطلق الليزر على طبق الإجابة الصحيحة", tip: "اسحب لتحريك المركبة • زر الإطلاق أو اضغط على الطبق" },
       castle: { n: "حارس القلعة", d: "قلعة ثلاثية الأبعاد ووحوش تزحف نحوها! كل إجابتين صحيحتين متتاليتين = طلقة مدفع تدمّر وحشًا، وكل خطأين متتاليين = وحش يضرب الأسوار.", tag: "دفاع", task: "🏰 إجابتان صحيحتان متتاليتان = طلقة مدفع", tip: "اختر الإجابة الصحيحة" },
@@ -10276,6 +10366,7 @@ const GM_TX = {
     dribble: { goal: "جوووول! ⚽", miss: "مرمى خطأ! 🙈", steal: "خطف المدافع الكرة! -10", star: "+10 ⭐", total: n => `سجّلت ${n} أهداف` },
     runner: { open: "الباب الصحيح! 🎉", locked: "باب مغلق! 🔒", trip: "تعثّرت! -10", coin: "+5", jump: "⬆ قفز", dash: "⚡ انطلق", total: n => `فتحت ${n} أبواب` },
     shooter: { fire: "🔥 إطلاق", hit: "إصابة! 💥", wrong: "طبق خطأ! ⚡", meteor: "+5", crash: "نيزك! -10", total: n => `أسقطت ${n} أطباق صحيحة` },
+    hoops: { you: "🏀 أنت", them: "الخصم", load: "يجهّز صالة السلة…", rule: "سلة صحيحة = +٢ لك • سلة خاطئة = +٢ للخصم", go: "🏀 سدّد!", aim: "اضغط «سدّد» والمؤشر في الأخضر", in: "سلة! +٢ 🏀", three: "🔥 ثلاثية! +٣", wrong: "سلة في الإجابة الخطأ… +٢ للخصم", short: "قصيرة! ضربت الحلقة… سدّد مرة أخرى", long: "قوية زيادة! ارتدّت من اللوحة… سدّد مرة أخرى", fire: "🔥 الكرة مشتعلة! السلة الصحيحة القادمة = ٣ نقاط", win: (a, b) => `فزت بالمباراة ${a} - ${b} 🏆`, draw: (a, b) => `تعادل ${a} - ${b} 🤝`, lose: (a, b) => `خسرت ${a} - ${b}… حاول مجددًا 💪`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
     castle: { you: "🎯 أنت", them: "الوحوش 👾", load: "يجهّز القلعة…", rule: "✅✅ = طلقة مدفع • ❌❌ = وحش يضرب الأسوار", one: "إجابة صحيحة أخرى = طلقة مدفع! 💥", danger: "انتبه! خطأ آخر = وحش يضرب الأسوار", hit: "إصابة مباشرة! 💥", wall: "الوحش ضرب الأسوار! 🧱", win: (a, b) => `حميت القلعة! دمّرت ${a} وحوش مقابل ${b} ضربات 🏰`, hold: (a, b) => `تعادل ${a} - ${b}… صمدت القلعة 🛡️`, lose: (a, b) => `الوحوش ضربت الأسوار ${b} مرات ودمّرت ${a} فقط… حاول مجددًا`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
     maze: { treasure: "كنز! 💰", locked: "باب مغلق! 🔒", ghost: "👻 بووو! -10", coin: "+10", total: n => `وجدت ${n} كنوز` },
     match: { you: "أنت", them: "الخصم", load: "يجهّز الاستاد…", rule: "✅✅ = هدف لك • ❌❌ = هدف للخصم", one: "إجابة صحيحة أخرى = هدف! ⚽", danger: "انتبه! خطأ آخر = هدف للخصم", goal: "هـــدف! ⚽", og: "هدف للخصم 😬", win: (a, b) => `فزت بالمباراة ${a} - ${b} 🏆`, draw: (a, b) => `تعادل ${a} - ${b} 🤝`, lose: (a, b) => `خسرت ${a} - ${b}… المباراة الجاية لك!`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
@@ -10293,6 +10384,7 @@ const GM_TX = {
       match: { n: "Football Match", d: "A real match in a 3D stadium! Every two right answers in a row = a goal for your team; every two wrong answers in a row = a goal for the rivals.", tag: "Football", task: "⚽ Two right answers in a row = a goal for you", tip: "Choose the right answer" },
       race: { n: "Car Race", d: "A 3D race track! Every two right answers in a row = nitro and you pull ahead; every two wrong answers in a row = you spin and the rival pulls ahead.", tag: "Race", task: "🏎️ Two right answers in a row = nitro", tip: "Choose the right answer" },
       dribble: { n: "Dribble Stars", d: "Dribble past the defenders, collect stars, then score in the goal with the right answer — don't let them steal the ball!", tag: "Football", task: "⚽ Dribble into the correct answer's goal", tip: "Tap or drag to run • or use the arrows" },
+      hoops: { n: "Hoops Challenge", d: "A 3D basketball arena with a hoop for every answer! Pick the right hoop and press “Shoot” while the marker is in the green. 3 right baskets in a row = the ball is on fire 🔥", tag: "Basketball", task: "🏀 Shoot into the correct answer's hoop", tip: "Pick an answer, then press “Shoot” while the marker is in the green" },
       runner: { n: "Jungle Runner", d: "Run through the jungle, jump the logs, dodge the rocks, grab coins, then run through the door with the right answer!", tag: "Run", task: "🏃 Run to the correct answer's door", tip: "Swipe left/right to change lane • swipe up to jump" },
       shooter: { n: "Space Invaders", d: "Saucers are landing, each carrying an answer. Move your ship and laser the right saucer — and blast the meteors!", tag: "Space", task: "🛸 Laser the saucer with the correct answer", tip: "Drag to move the ship • Fire button or tap a saucer" },
       castle: { n: "Castle Guard", d: "A 3D castle with monsters marching on it! Every two right answers in a row = a cannon shot that destroys a monster; every two wrong answers in a row = a monster hits the walls.", tag: "Defence", task: "🏰 Two right answers in a row = a cannon shot", tip: "Choose the right answer" },
@@ -10301,6 +10393,7 @@ const GM_TX = {
     dribble: { goal: "GOAL! ⚽", miss: "Wrong goal! 🙈", steal: "Ball stolen! -10", star: "+10 ⭐", total: n => `You scored ${n} goals` },
     runner: { open: "Right door! 🎉", locked: "Locked door! 🔒", trip: "Tripped! -10", coin: "+5", jump: "⬆ Jump", dash: "⚡ Dash", total: n => `You opened ${n} doors` },
     shooter: { fire: "🔥 Fire", hit: "Hit! 💥", wrong: "Wrong saucer! ⚡", meteor: "+5", crash: "Meteor! -10", total: n => `You downed ${n} correct saucers` },
+    hoops: { you: "🏀 You", them: "Rivals", load: "Getting the arena ready…", rule: "Right basket = +2 for you • wrong basket = +2 for the rivals", go: "🏀 Shoot!", aim: "Press “Shoot” while the marker is in the green", in: "Basket! +2 🏀", three: "🔥 Three! +3", wrong: "Basket in the wrong answer… +2 for the rivals", short: "Too short! It hit the rim… shoot again", long: "Too strong! Off the backboard… shoot again", fire: "🔥 On fire! Your next right basket = 3 points", win: (a, b) => `You won the game ${a} - ${b} 🏆`, draw: (a, b) => `Draw ${a} - ${b} 🤝`, lose: (a, b) => `You lost ${a} - ${b}… try again 💪`, off: "3D view isn't available on this device; the game goes on with the score" },
     castle: { you: "🎯 You", them: "Monsters 👾", load: "Getting the castle ready…", rule: "✅✅ = cannon shot • ❌❌ = a monster hits the wall", one: "One more right answer = cannon shot! 💥", danger: "Careful! One more mistake = a monster hits the wall", hit: "Direct hit! 💥", wall: "The monster hit the wall! 🧱", win: (a, b) => `Castle saved! ${a} monsters destroyed, ${b} hits taken 🏰`, hold: (a, b) => `Draw ${a} - ${b}… the castle held 🛡️`, lose: (a, b) => `The monsters hit the wall ${b} times and you destroyed only ${a}… try again`, off: "3D view isn't available on this device; the game goes on with the score" },
     maze: { treasure: "Treasure! 💰", locked: "Locked door! 🔒", ghost: "👻 Boo! -10", coin: "+10", total: n => `You found ${n} treasures` },
     match: { you: "You", them: "Rivals", load: "Getting the stadium ready…", rule: "✅✅ = your goal • ❌❌ = rivals' goal", one: "One more right answer = GOAL! ⚽", danger: "Careful! One more mistake = rivals' goal", goal: "GOAL! ⚽", og: "Rivals score 😬", win: (a, b) => `You won the match ${a} - ${b} 🏆`, draw: (a, b) => `Draw ${a} - ${b} 🤝`, lose: (a, b) => `You lost ${a} - ${b}… the next match is yours!`, off: "3D view isn't available on this device; the game goes on with the score" },
@@ -10383,7 +10476,7 @@ const gmChest = `<svg viewBox="0 0 60 48" aria-hidden="true"><path d="M6 20 Q6 4
 const gmSky = (a, b) => `<defs><linearGradient id="sk${a.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="128" fill="url(#sk${a.slice(1)})"/>`;
 const GM_GAMES = [
   { id: "match", c1: "#16a34a", c2: "#0b1530", art: `<svg viewBox="0 0 300 128" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="amS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1530"/><stop offset="1" stop-color="#2a3d74"/></linearGradient></defs><rect width="300" height="128" fill="url(#amS)"/><g fill="#fffbe6"><circle cx="30" cy="12" r="5"/><circle cx="270" cy="12" r="5"/></g><path d="M0 40 L300 40 L300 54 L0 54Z" fill="#232b48"/><g fill="#e63946"><circle cx="20" cy="46" r="3"/><circle cx="60" cy="47" r="3"/><circle cx="140" cy="46" r="3"/><circle cx="220" cy="47" r="3"/></g><g fill="#2f6fe0"><circle cx="40" cy="47" r="3"/><circle cx="100" cy="46" r="3"/><circle cx="180" cy="46" r="3"/><circle cx="260" cy="46" r="3"/></g><path d="M-20 128 L40 56 H260 L320 128Z" fill="#2f7a2b"/><path d="M10 128 L52 56 H82 L48 128Z M108 128 L112 56 H142 L146 128Z M206 128 L188 56 H218 L246 128Z" fill="#388a33"/><g fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2"><path d="M40 56 H260 L320 128 M-20 128 L40 56 M150 56 V128"/><ellipse cx="150" cy="92" rx="34" ry="12"/></g><g transform="translate(150 96)"><circle r="9" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M0 -4 L4 -1 L2.5 4 H-2.5 L-4 -1Z" fill="#111"/></g><g transform="translate(96 74)"><rect x="-5" y="0" width="10" height="16" rx="3" fill="#e63946"/><circle cy="-5" r="5" fill="#e9b48a"/><rect x="-5" y="16" width="4" height="10" fill="#fff"/><rect x="1" y="16" width="4" height="10" fill="#fff"/></g><g transform="translate(204 74)"><rect x="-5" y="0" width="10" height="16" rx="3" fill="#2f6fe0"/><circle cy="-5" r="5" fill="#c98a5e"/><rect x="-5" y="16" width="4" height="10" fill="#13204a"/><rect x="1" y="16" width="4" height="10" fill="#13204a"/></g><g font-family="sans-serif" font-weight="900" font-size="18" text-anchor="middle"><rect x="118" y="8" width="64" height="24" rx="7" fill="rgba(0,0,0,.55)"/><text x="150" y="26" fill="#fff">2 - 1</text></g></svg>` },
-  { id: "runner", c1: "#ca8a04", c2: "#3f6212", art: `<svg viewBox="0 0 300 128" preserveAspectRatio="xMidYMid slice">${gmSky("#86efac", "#166534")}<g fill="#14532d"><circle cx="20" cy="30" r="34"/><circle cx="70" cy="10" r="30"/><circle cx="240" cy="14" r="32"/><circle cx="290" cy="40" r="36"/></g><g fill="#166534"><circle cx="40" cy="60" r="26"/><circle cx="270" cy="70" r="28"/></g><path d="M100 0 L60 128 H240 L200 0Z" fill="#b7791f"/><path d="M100 0 L60 128 H74 L108 0Z M200 0 L240 128 H226 L192 0Z" fill="#8a5a14"/><path d="M134 0 L126 128 M166 0 L174 128" stroke="#e8c27a" stroke-width="2.5" stroke-dasharray="10 8"/><g stroke="${GO}" stroke-width="2.4"><path d="M106 4 Q118 -6 130 4 V26 H106Z" fill="#7c2d12"/><path d="M138 4 Q150 -6 162 4 V26 H138Z" fill="#7c2d12"/><path d="M170 4 Q182 -6 194 4 V26 H170Z" fill="#7c2d12"/></g><g font-size="13" font-weight="900" text-anchor="middle" fill="#fde047"><text x="118" y="21">أ</text><text x="150" y="21">ب</text><text x="182" y="21">ج</text></g>${gmAt(gmLog, 92, 46, 56, 24)}${gmAt(gmCoin, 172, 50, 16, 16)}${gmAt(gmCoin, 176, 68, 18, 18)}${gmAt(gmRock, 196, 84, 30, 27)}${gmAt(gmKid("#f59e0b", "#7c2d12", "happy", { num: 7 }), 126, 64, 48, 62)}</svg>` },
+  { id: "hoops", c1: "#ea580c", c2: "#1e1b4b", art: `<svg viewBox="0 0 300 128" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="hpW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a25a"/><stop offset="1" stop-color="#b8692b"/></linearGradient><radialGradient id="hpB" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ffb26b"/><stop offset="1" stop-color="#d4581a"/></radialGradient></defs><rect width="300" height="128" fill="#1e1b4b"/><g fill="#312e81">${Array.from({ length: 26 }, (_, i) => `<circle cx="${i * 12 + 4}" cy="${30 + (i % 3) * 4}" r="5"/>`).join("")}</g><g>${["#ef4444", "#3b82f6", "#facc15", "#22c55e", "#f472b6"].map((c, k) => Array.from({ length: 6 }, (_, i) => `<circle cx="${k * 62 + i * 10 + 6}" cy="${42 + (i % 2) * 5}" r="3.5" fill="${c}"/>`).join("")).join("")}</g><path d="M0 70 H300 V128 H0Z" fill="url(#hpW)"/><path d="M0 70 H300" stroke="#fff" stroke-width="2"/><path d="M40 128 Q150 70 260 128" fill="none" stroke="#fff" stroke-width="2.5"/>${[["#ef4444", "أ", 62], ["#f59e0b", "ب", 150], ["#22c55e", "ج", 238]].map(([c, l, x]) => `<rect x="${x - 2}" y="34" width="4" height="40" fill="#9ca3af"/><rect x="${x - 22}" y="14" width="44" height="28" rx="2" fill="#fff" stroke="${c}" stroke-width="3"/><circle cx="${x}" cy="24" r="8" fill="${c}"/><text x="${x}" y="28" font-size="11" font-weight="900" text-anchor="middle" fill="#fff">${l}</text><ellipse cx="${x}" cy="44" rx="10" ry="3" fill="none" stroke="#f97316" stroke-width="2.5"/><path d="M${x - 9} 45 L${x - 5} 56 L${x + 5} 56 L${x + 9} 45" fill="none" stroke="#fff" stroke-width="1.2"/>`).join("")}<path d="M120 112 Q150 20 236 40" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 5" opacity=".8"/><circle cx="118" cy="112" r="13" fill="url(#hpB)"/><path d="M105 112 H131 M118 99 V125 M108 103 Q118 112 108 121 M128 103 Q118 112 128 121" stroke="#3b1a07" stroke-width="1.4" fill="none"/></svg>` },
   { id: "race", c1: "#e10600", c2: "#1e3a8a", art: `<svg viewBox="0 0 300 128" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="arS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a6fb8"/><stop offset="1" stop-color="#dfe9ee"/></linearGradient></defs><rect width="300" height="128" fill="url(#arS)"/><path d="M0 50 Q60 36 120 48 T300 44 V60 H0Z" fill="#7fae6a"/><path d="M0 128 L0 60 H300 V128Z" fill="#5f9e4f"/><path d="M-30 128 C40 90 80 70 150 66 C220 62 260 70 330 60 V82 C260 92 220 86 150 90 C90 94 50 110 10 128Z" fill="#3a3d44"/><path d="M-30 128 C40 90 80 70 150 66 C220 62 260 70 330 60" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="10 8"/><path d="M10 128 C50 110 90 94 150 90 C220 86 260 92 330 82" fill="none" stroke="#e10600" stroke-width="3" stroke-dasharray="8 8"/><g transform="translate(150 80) rotate(-4)"><rect x="-26" y="-7" width="52" height="12" rx="5" fill="#e10600"/><rect x="-10" y="-12" width="18" height="7" rx="3" fill="#111"/><circle cx="-16" cy="6" r="5" fill="#111"/><circle cx="16" cy="6" r="5" fill="#111"/><path d="M-26 -2 L-36 -6 L-36 4Z" fill="#ffcf3a"/></g><g transform="translate(232 72) rotate(-3) scale(.8)"><rect x="-26" y="-7" width="52" height="12" rx="5" fill="#1e5bff"/><rect x="-10" y="-12" width="18" height="7" rx="3" fill="#111"/><circle cx="-16" cy="6" r="5" fill="#111"/><circle cx="16" cy="6" r="5" fill="#111"/></g><g><rect x="40" y="6" width="10" height="34" fill="#ddd"/><rect x="250" y="6" width="10" height="34" fill="#ddd"/><rect x="40" y="6" width="220" height="12" fill="#111"/><g fill="#fff"><rect x="40" y="6" width="10" height="6"/><rect x="60" y="6" width="10" height="6"/><rect x="80" y="6" width="10" height="6"/><rect x="50" y="12" width="10" height="6"/><rect x="70" y="12" width="10" height="6"/></g><text x="160" y="16" fill="#ffcf3a" font-family="sans-serif" font-weight="900" font-size="10" text-anchor="middle">🏁 FINISH</text></g></svg>` },
   { id: "castle", c1: "#b45309", c2: "#431407", art: `<svg viewBox="0 0 300 128" preserveAspectRatio="xMidYMid slice">${gmSky("#7dd3fc", "#e0f2fe")}<circle cx="40" cy="26" r="14" fill="#fde047" stroke="#f59e0b" stroke-width="3"/><path d="M0 100 Q60 70 130 96 Q200 74 300 98 V128 H0Z" fill="#86efac"/><path d="M0 112 Q90 94 170 110 Q240 98 300 110 V128 H0Z" fill="#4ade80"/><g transform="translate(246 2) scale(.78 .62)">${gmIn(gmCastle)}</g><path d="M262 6 V-8 M262 -8 L276 -4 L262 0" stroke="${GO}" stroke-width="2" fill="#ef4444"/>${gmAt(gmMonster("#a855f7"), 26, 60, 44, 48)}${gmAt(gmMonster("#22c55e"), 96, 46, 50, 55)}${gmAt(gmMonster("#f97316"), 162, 66, 40, 44)}<circle cx="214" cy="62" r="5" fill="#1c1917"/><path d="M222 60 Q230 56 236 62" stroke="#fde047" stroke-width="2" fill="none" stroke-dasharray="3 3"/></svg>` },
   { id: "maze", c1: "#7c3aed", c2: "#2e1065", art: `<svg viewBox="0 0 300 128" preserveAspectRatio="xMidYMid slice"><rect width="300" height="128" fill="#2a2440"/><g fill="#352e52"><rect x="0" y="0" width="30" height="30" rx="4"/><rect x="60" y="30" width="30" height="30" rx="4"/><rect x="120" y="60" width="30" height="30" rx="4"/><rect x="180" y="0" width="30" height="30" rx="4"/><rect x="240" y="60" width="30" height="30" rx="4"/><rect x="30" y="90" width="30" height="30" rx="4"/><rect x="210" y="90" width="30" height="30" rx="4"/></g><g stroke-linecap="round" fill="none"><path d="M20 12 H280 V116 H20Z M60 12 V60 H110 M150 40 V116 M110 84 H200 M200 12 V60 H250 M240 84 V116 M60 84 V116" stroke="#4c3f63" stroke-width="10" transform="translate(0 3)"/><path d="M20 12 H280 V116 H20Z M60 12 V60 H110 M150 40 V116 M110 84 H200 M200 12 V60 H250 M240 84 V116 M60 84 V116" stroke="#a89bc2" stroke-width="8"/></g><rect x="26" y="18" width="30" height="22" rx="4" fill="#ef4444" opacity=".55"/><rect x="246" y="18" width="30" height="22" rx="4" fill="#22c55e" opacity=".55"/><rect x="26" y="90" width="30" height="22" rx="4" fill="#f59e0b" opacity=".55"/><rect x="246" y="90" width="30" height="22" rx="4" fill="#8b5cf6" opacity=".55"/>${gmAt(gmChest, 250, 20, 24, 19)}${gmAt(gmExplorer, 112, 40, 36, 47)}${gmAt(gmGhost, 196, 62, 30, 33)}${gmAt(gmCoin, 82, 92, 16, 16)}${gmAt(gmCoin, 170, 22, 16, 16)}</svg>` }
@@ -10451,6 +10544,7 @@ function gmArenaInit(s, kind) {
       window.ARENA_MUTE = !!GM.mute; ARENA.lang(LANGUI); ARENA.com(null); gmArenaStop();
       if (kind === "foot") d.eng = ARENA.foot(host, { lite: gmLite(), me: { t: "r", name: gt("match.you") } });
       else if (kind === "castle") d.eng = ARENA.castle(host, { lite: gmLite() });
+      else if (kind === "hoops") { d.eng = ARENA.hoops(host, { lite: gmLite(), rtl: LANGUI !== "en" }); if (d.q) { d.eng.round(d.q.o.length, LETS(), GM_COLS); d.eng.score(d.me, d.op); d.eng.fire(s.streak >= 2); if (d.aim >= 0) d.eng.aim(d.aim); } }
       else { d.nQ = s.qs.length + Math.ceil(s.qs.length / 2); d.eng = ARENA.car(host, { n: d.nQ }, { lite: gmLite() }); gmRaceSync(s, false); }
       GM.eng = d.eng; const l = host.querySelector(".ar-load"); if (l) setTimeout(() => l.remove(), 400);
     } catch (e) { console.warn(e); host.classList.add("off"); }
@@ -10473,6 +10567,35 @@ function gmArenaUI(ar, s, q, g) {
   ar.querySelectorAll(".ar-card").forEach(b => b.onclick = () => gmChoose(+b.dataset.opt));
   gmArenaPaint(ar, s, g);
 }
+function gmHoopPaint(ar, s) {
+  const d = s.d, b = ar.querySelector(".ar-bug"), r = ar.querySelector(".ar-rule"); if (!b) return;
+  b.innerHTML = `<span class="me">${gt("hoops.you")} <b>${d.me}</b></span><i>-</i><span class="op"><b>${d.op}</b> ${gt("hoops.them")}</span>`;
+  const fire = s.streak >= 2 && s.ans[s.i] == null; r.className = "ar-rule" + (fire ? " hot" : "");
+  r.innerHTML = fire ? gt("hoops.fire") : d.aim >= 0 && s.ans[s.i] == null ? gt("hoops.aim") : gt("hoops.rule");
+  b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); arabize(b); arabize(r);
+}
+function gmHoopAim(s, k) {
+  const d = s.d, ar = gm$("#gmArena"), q = s.qs[s.i]; if (GM.st !== s || s.busy || d.fly || s.ans[s.i] != null || !ar || !(k >= 0 && k < q.o.length)) return;
+  d.aim = k; ar.querySelectorAll(".hp-card").forEach(b => b.classList.toggle("aim", +b.dataset.opt === k));
+  const box = ar.querySelector(".hp-shot"), zone = ar.querySelector(".hp-zone"), ndl = ar.querySelector(".hp-ndl"); box.hidden = false;
+  const Z = Math.min(.42, .15 + d.miss * .09); d.zone = Z; zone.style.left = (50 - Z * 100) + "%"; zone.style.width = (Z * 200) + "%";
+  box.style.setProperty("--hc", GM_COLS[k % GM_COLS.length]);
+  if (d.eng) { try { d.eng.aim(k); } catch (x) { } } else gmSnd("tap");
+  let t = Math.random() * 6; d.pos = .5;
+  gmLoop(dt => { t += dt * (1.9 + Math.min(.8, s.i * .05)); d.pos = (Math.sin(t) + 1) / 2; ndl.style.left = (d.pos * 100) + "%"; const inZ = Math.abs(d.pos - .5) <= d.zone; ndl.classList.toggle("in", inZ); });
+  gmHoopPaint(ar, s); const g = box.querySelector(".hp-go"); if (g) g.focus({ preventScroll: true });
+}
+async function gmHoopShoot(s) {
+  const d = s.d, ar = gm$("#gmArena"); if (GM.st !== s || s.busy || d.fly || d.aim < 0 || s.ans[s.i] != null || !ar) return;
+  cancelAnimationFrame(GM.raf); const k = d.aim, p = d.pos, dist = Math.abs(p - .5);
+  const kind = d.miss >= 3 || dist <= d.zone ? "in" : p < .5 ? "short" : "long";
+  d.fly = 1; ar.querySelector(".hp-shot").hidden = true; ar.querySelectorAll(".hp-card").forEach(b => b.disabled = true);
+  if (d.eng) { try { await d.eng.shoot(k, kind); } catch (x) { } } else await gmWait(500);
+  if (GM.st !== s) return; d.fly = 0;
+  if (kind === "in") { gmChoose(k); return; }
+  d.miss++; gmBanner(ar, gt(kind === "short" ? "hoops.short" : "hoops.long")); gmSnd("no");
+  ar.querySelectorAll(".hp-card").forEach(b => b.disabled = false); gmHoopAim(s, k);
+}
 function gmClose(silent) {
   gmArenaStop();
   GM.timers.forEach(clearTimeout); GM.timers = []; cancelAnimationFrame(GM.raf); GM.raf = 0; if (GM.conf) { cancelAnimationFrame(GM.conf); GM.conf = 0; }
@@ -10484,7 +10607,7 @@ function gmTop(mid) {
 }
 function gmBindTop() {
   gm$("[data-gx]").onclick = () => { const s = GM.st; if (s && !s.over && s.ans.length) gmAsk(); else gmClose(); };
-  gm$("[data-gsnd]").onclick = e => { GM.mute = !GM.mute; store.set("gm-mute", GM.mute); e.currentTarget.textContent = GM.mute ? "🔇" : "🔊"; if (!GM.mute) gmSnd("tap"); };
+  gm$("[data-gsnd]").onclick = e => { GM.mute = !GM.mute; store.set("gm-mute", GM.mute); try { window.ARENA ? ARENA.mute(GM.mute) : (window.ARENA_MUTE = GM.mute); } catch (x) { } e.currentTarget.textContent = GM.mute ? "🔇" : "🔊"; if (!GM.mute) gmSnd("tap"); };
 }
 function gmAsk() {
   const m = document.createElement("div"); m.className = "gm-modal";
@@ -10629,6 +10752,29 @@ const GMG = {
       if (s.i + 1 >= s.qs.length && e) { const w = d.me > d.op ? "r" : d.me < d.op ? "b" : "d"; try { e.final(w, { r: d.me, b: d.op }); } catch (x) { } await gmWait(2200); }
     },
     final(s) { const d = s.d; gmArenaStop(); return d.me > d.op ? { win: true, medal: "🏆", title: gt("match.win", d.me, d.op) } : d.me === d.op ? { win: false, medal: "🤝", title: gt("match.draw", d.me, d.op) } : { win: false, medal: "⚽", title: gt("match.lose", d.me, d.op) }; }
+  },
+
+  /* 🏀 3D basketball: a hoop for every answer — aim, time the power bar, shoot */
+  hoops: {
+    bg: () => `<div class="ar3d" id="ar3d"><div class="ar-load">🏀 ${gt("hoops.load")}</div></div>`,
+    round(ar, s, q) {
+      const d = s.d; d.q = q; d.aim = -1; d.miss = 0; d.fly = 0;
+      gmArenaInit(s, "hoops");
+      if (d.eng) { try { d.eng.round(q.o.length, LETS(), GM_COLS); d.eng.fire(s.streak >= 2); } catch (x) { } }
+      ar.innerHTML = `<div class="ar-wrap"><div class="ar-top"><div class="ar-bug"></div><div class="ar-rule"></div></div><div class="hp-shot" hidden><div class="hp-bar"><i class="hp-zone"></i><b class="hp-ndl"></b></div><button type="button" class="hp-go">${gt("hoops.go")}</button></div><div class="ar-opts ${gmGrid(q)}">${q.o.map((o, i) => gmOpt(q, i, "ar-card hp-card")).join("")}</div></div>`;
+      ar.querySelectorAll(".hp-card").forEach(b => { b.style.setProperty("--hc", GM_COLS[+b.dataset.opt % GM_COLS.length]); b.onclick = () => gmHoopAim(s, +b.dataset.opt); });
+      ar.querySelector(".hp-go").onclick = () => gmHoopShoot(s);
+      gmHoopPaint(ar, s);
+    },
+    key(e, s) { if (/^[1-5]$/.test(e.key)) { gmHoopAim(s, +e.key - 1); return true; } if (e.key === " " || e.key === "Enter") { if (s.d.aim >= 0) { gmHoopShoot(s); return true; } } return false; },
+    async resolve(ar, s, k, ok, q) {
+      const d = s.d, e = d.eng; cancelAnimationFrame(GM.raf);
+      if (ok) { const p = s.streak >= 3 ? 3 : 2; d.me += p; gmBanner(ar, p === 3 ? gt("hoops.three") : gt("hoops.in")); } else { d.op += 2; gmBanner(ar, gt("hoops.wrong")); }
+      if (e) { try { e.result(k, ok); e.score(d.me, d.op); e.fire(s.streak >= 2); } catch (x) { } }
+      gmSnd(ok ? "win" : "lose"); gmHoopPaint(ar, s); await gmWait(1200);
+      if (s.i + 1 >= s.qs.length && e) { try { e.final(d.me > d.op ? "w" : d.me < d.op ? "l" : "d"); } catch (x) { } await gmWait(2400); }
+    },
+    final(s) { const d = s.d; gmArenaStop(); return d.me > d.op ? { win: true, medal: "🏆", title: gt("hoops.win", d.me, d.op) } : d.me === d.op ? { win: false, medal: "🤝", title: gt("hoops.draw", d.me, d.op) } : { win: false, medal: "🏀", title: gt("hoops.lose", d.me, d.op) }; }
   },
 
   /* 🏎️ BoardPlus car race (three.js): two right in a row = nitro, two wrong in a row = a spin and the rival pulls ahead */
