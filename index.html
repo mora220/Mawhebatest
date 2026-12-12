@@ -6224,6 +6224,11 @@ html.gm-open,html.gm-open body{overflow:hidden}
 .g-maze{background:radial-gradient(800px 400px at 50% 0,#4c1d95 0,transparent 70%),#1e1b4b;--gc:#7c3aed}
 .gm-how{display:inline-block;margin-inline-start:8px;font:600 12px var(--f-body);color:#64748b}
 .mz-walls{position:absolute;inset:0;pointer-events:none}
+.mz-3d{position:absolute;inset:0;z-index:0;display:block;pointer-events:none}
+.mz3d .mz-walls,.mz3d .mz-chest{display:none}
+.mz3d .mz-me,.mz3d .mz-ghost,.mz3d .mz-coin{opacity:0!important;animation:none!important;filter:none!important}
+.mz3d .mz-room{box-sizing:border-box}
+.mz3d .mz-card{opacity:1;box-shadow:0 0 0 3px var(--bc),0 0 18px var(--bc),0 8px 16px -8px #000}
 .mz-walls path{fill:none;stroke:#c4b5fd;stroke-width:5;filter:drop-shadow(0 0 4px rgba(167,139,250,.7))}
 .mz-room{position:absolute;z-index:2;display:flex}
 .mz-card{flex:1;box-shadow:0 0 0 3px var(--bc),0 0 18px var(--bc);opacity:.96}
@@ -7780,6 +7785,21 @@ async function gmHoopShoot(s) {
   d.miss++; gmBanner(ar, gt(kind === "short" ? "hoops.short" : "hoops.long")); gmSnd("no");
   ar.querySelectorAll(".hp-card").forEach(b => b.disabled = false); gmHoopAim(s, k);
 }
+function gmMaze3d(ar, s) {
+  const d = s.d, qi = s.i;
+  gmArenaLoad().then(ok => {
+    if (!ok || GM.st !== s || s.i !== qi || !ar.isConnected) return;
+    try {
+      if (!GM.eng || GM.eng.kind !== "maze") { gmArenaStop(); GM.eng = ARENA.maze({ lite: gmLite() }); }
+      ar.querySelectorAll(".mz-room").forEach((el, k) => { const r = d.rooms[k]; el.style.paddingTop = Math.max(0, Math.min(r.h * d.ch * .38, 64) - 4) + "px"; });
+      GM.eng.mount(ar, { W: d.W, H: d.H, P: d.P, cw: d.cw, ch: d.ch, Cn: d.C, Rn: d.R, open: d.M.open, rooms: d.rooms, cols: GM_COLS, lets: LETS(), coins: d.coins.map(o => ({ i: o.i, x: d.X(o.i), y: d.Y(o.i) })) }, () => {
+        const R0 = ar.getBoundingClientRect(), c = el => { const r = el.getBoundingClientRect(); return [r.left - R0.left + r.width / 2, r.top - R0.top + r.height / 2]; };
+        return { me: c(d.me), ghost: c(d.ghost), coins: d.coins.map(o => o.i), stun: Date.now() < d.stun };
+      });
+      ar.classList.add("mz3d");
+    } catch (x) { ar.classList.remove("mz3d"); }
+  });
+}
 function gmClose(silent) {
   gmArenaStop();
   GM.timers.forEach(clearTimeout); GM.timers = []; cancelAnimationFrame(GM.raf); GM.raf = 0; if (GM.conf) { cancelAnimationFrame(GM.conf); GM.conf = 0; }
@@ -8261,6 +8281,7 @@ const GMG = {
       d.coins = [];
       const free = [...Array(C * R).keys()].filter(i => M.roomOf[i] < 0 && i !== start && M.open[i].size);
       for (let k = 0; k < 5 && free.length; k++) { const i = free.splice((Math.random() * free.length) | 0, 1)[0]; d.coins.push({ i, el: gmActor(ar, "mz-coin", gmCoin, X(i), Y(i)) }); }
+      d.W = W; d.H = H;
       const far = free.filter(i => Math.abs(i % C - start % C) + Math.abs(((i / C) | 0) - ((start / C) | 0)) > 3);
       d.gi = far.length ? far[(Math.random() * far.length) | 0] : free[0]; d.gprev = -1;
       const sz = Math.min(cw, ch) * .9;
@@ -8282,6 +8303,7 @@ const GMG = {
         const o = [...M.open[d.gi]].filter(i => M.roomOf[i] < 0), fw = o.filter(i => i !== d.gprev), nx = (fw.length ? fw : o)[(Math.random() * (fw.length || o.length)) | 0];
         if (nx == null) return; d.gprev = d.gi; d.gi = nx; gmFly(d.ghost, X(nx), Y(nx), 560, { ease: "linear" }); this.touch(s);
       });
+      gmMaze3d(ar, s);
     },
     path(d, a, b) {
       const prev = new Map([[a, -1]]), qq = [a];
@@ -8330,6 +8352,7 @@ const GMG = {
     async resolve(ar, s, k, ok) {
       const d = s.d; gmStop(); d.walk++;
       const room = ar.querySelectorAll(".mz-room")[k], p = gmPos(room, ar);
+      const e3 = GM.eng && GM.eng.kind === "maze" ? GM.eng : null; if (e3) { try { ok ? e3.open(k) : e3.lock(k); } catch (x) { } }
       if (ok) {
         d.n++; gmSnd("win"); room.classList.add("open"); gmBanner(ar, gt("maze.treasure")); gmBurst(ar, p.x, p.y, ["#facc15", "#fde68a", "#f59e0b", "#fff"], 20, 46);
         gmFloat(ar, p.x, p.y - 20, `💰 +${s.gain}`, "#fde047"); await gmFly(d.me, d.me._x, d.me._y, 420, { arc: 30 });
@@ -8338,7 +8361,7 @@ const GMG = {
       }
       await gmWait(600);
     },
-    final(s) { const n = s.d.n || 0, r = n / s.qs.length; return { win: r >= .7, medal: r >= .9 ? "👑" : r >= .6 ? "💰" : "🗺️", title: gt("maze.total", n) }; }
+    final(s) { gmArenaStop(); const n = s.d.n || 0, r = n / s.qs.length; return { win: r >= .7, medal: r >= .9 ? "👑" : r >= .6 ? "💰" : "🗺️", title: gt("maze.total", n) }; }
   }
 };
 /* ---- end ---- */
@@ -9468,6 +9491,11 @@ html.gm-open,html.gm-open body{overflow:hidden}
 .g-maze{background:radial-gradient(800px 400px at 50% 0,#4c1d95 0,transparent 70%),#1e1b4b;--gc:#7c3aed}
 .gm-how{display:inline-block;margin-inline-start:8px;font:600 12px var(--f-body);color:#64748b}
 .mz-walls{position:absolute;inset:0;pointer-events:none}
+.mz-3d{position:absolute;inset:0;z-index:0;display:block;pointer-events:none}
+.mz3d .mz-walls,.mz3d .mz-chest{display:none}
+.mz3d .mz-me,.mz3d .mz-ghost,.mz3d .mz-coin{opacity:0!important;animation:none!important;filter:none!important}
+.mz3d .mz-room{box-sizing:border-box}
+.mz3d .mz-card{opacity:1;box-shadow:0 0 0 3px var(--bc),0 0 18px var(--bc),0 8px 16px -8px #000}
 .mz-walls path{fill:none;stroke:#c4b5fd;stroke-width:5;filter:drop-shadow(0 0 4px rgba(167,139,250,.7))}
 .mz-room{position:absolute;z-index:2;display:flex}
 .mz-card{flex:1;box-shadow:0 0 0 3px var(--bc),0 0 18px var(--bc);opacity:.96}
@@ -10596,6 +10624,21 @@ async function gmHoopShoot(s) {
   d.miss++; gmBanner(ar, gt(kind === "short" ? "hoops.short" : "hoops.long")); gmSnd("no");
   ar.querySelectorAll(".hp-card").forEach(b => b.disabled = false); gmHoopAim(s, k);
 }
+function gmMaze3d(ar, s) {
+  const d = s.d, qi = s.i;
+  gmArenaLoad().then(ok => {
+    if (!ok || GM.st !== s || s.i !== qi || !ar.isConnected) return;
+    try {
+      if (!GM.eng || GM.eng.kind !== "maze") { gmArenaStop(); GM.eng = ARENA.maze({ lite: gmLite() }); }
+      ar.querySelectorAll(".mz-room").forEach((el, k) => { const r = d.rooms[k]; el.style.paddingTop = Math.max(0, Math.min(r.h * d.ch * .38, 64) - 4) + "px"; });
+      GM.eng.mount(ar, { W: d.W, H: d.H, P: d.P, cw: d.cw, ch: d.ch, Cn: d.C, Rn: d.R, open: d.M.open, rooms: d.rooms, cols: GM_COLS, lets: LETS(), coins: d.coins.map(o => ({ i: o.i, x: d.X(o.i), y: d.Y(o.i) })) }, () => {
+        const R0 = ar.getBoundingClientRect(), c = el => { const r = el.getBoundingClientRect(); return [r.left - R0.left + r.width / 2, r.top - R0.top + r.height / 2]; };
+        return { me: c(d.me), ghost: c(d.ghost), coins: d.coins.map(o => o.i), stun: Date.now() < d.stun };
+      });
+      ar.classList.add("mz3d");
+    } catch (x) { ar.classList.remove("mz3d"); }
+  });
+}
 function gmClose(silent) {
   gmArenaStop();
   GM.timers.forEach(clearTimeout); GM.timers = []; cancelAnimationFrame(GM.raf); GM.raf = 0; if (GM.conf) { cancelAnimationFrame(GM.conf); GM.conf = 0; }
@@ -11077,6 +11120,7 @@ const GMG = {
       d.coins = [];
       const free = [...Array(C * R).keys()].filter(i => M.roomOf[i] < 0 && i !== start && M.open[i].size);
       for (let k = 0; k < 5 && free.length; k++) { const i = free.splice((Math.random() * free.length) | 0, 1)[0]; d.coins.push({ i, el: gmActor(ar, "mz-coin", gmCoin, X(i), Y(i)) }); }
+      d.W = W; d.H = H;
       const far = free.filter(i => Math.abs(i % C - start % C) + Math.abs(((i / C) | 0) - ((start / C) | 0)) > 3);
       d.gi = far.length ? far[(Math.random() * far.length) | 0] : free[0]; d.gprev = -1;
       const sz = Math.min(cw, ch) * .9;
@@ -11098,6 +11142,7 @@ const GMG = {
         const o = [...M.open[d.gi]].filter(i => M.roomOf[i] < 0), fw = o.filter(i => i !== d.gprev), nx = (fw.length ? fw : o)[(Math.random() * (fw.length || o.length)) | 0];
         if (nx == null) return; d.gprev = d.gi; d.gi = nx; gmFly(d.ghost, X(nx), Y(nx), 560, { ease: "linear" }); this.touch(s);
       });
+      gmMaze3d(ar, s);
     },
     path(d, a, b) {
       const prev = new Map([[a, -1]]), qq = [a];
@@ -11146,6 +11191,7 @@ const GMG = {
     async resolve(ar, s, k, ok) {
       const d = s.d; gmStop(); d.walk++;
       const room = ar.querySelectorAll(".mz-room")[k], p = gmPos(room, ar);
+      const e3 = GM.eng && GM.eng.kind === "maze" ? GM.eng : null; if (e3) { try { ok ? e3.open(k) : e3.lock(k); } catch (x) { } }
       if (ok) {
         d.n++; gmSnd("win"); room.classList.add("open"); gmBanner(ar, gt("maze.treasure")); gmBurst(ar, p.x, p.y, ["#facc15", "#fde68a", "#f59e0b", "#fff"], 20, 46);
         gmFloat(ar, p.x, p.y - 20, `💰 +${s.gain}`, "#fde047"); await gmFly(d.me, d.me._x, d.me._y, 420, { arc: 30 });
@@ -11154,7 +11200,7 @@ const GMG = {
       }
       await gmWait(600);
     },
-    final(s) { const n = s.d.n || 0, r = n / s.qs.length; return { win: r >= .7, medal: r >= .9 ? "👑" : r >= .6 ? "💰" : "🗺️", title: gt("maze.total", n) }; }
+    final(s) { gmArenaStop(); const n = s.d.n || 0, r = n / s.qs.length; return { win: r >= .7, medal: r >= .9 ? "👑" : r >= .6 ? "💰" : "🗺️", title: gt("maze.total", n) }; }
   }
 };
 /* ---- end ---- */

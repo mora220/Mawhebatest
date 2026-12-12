@@ -647,9 +647,9 @@
     if (lite) { FR.ema = FR.ema * .95 + (performance.now() - r0) * .05; if (!FR.slow && FR.ema > 13) FR.slow = true; else if (FR.slow && FR.ema < 6) FR.slow = false }
   }
   // sound (teacher): engines that follow the pace + a crowd that swells when the cars pass the stands
-  let snd = null; try { const race = sndBed('race', 0), crowd = sndBed('race_crowd', 0); if (race) { snd = { race, crowd, pt: 0 }; ['pass1', 'crash'].forEach(sndLoad) } } catch (e) {}
+  let snd = null; try { const race = sndBed('race', 0); if (race) { snd = { race, crowd: null, pt: 0 }; ['pass1', 'crash'].forEach(sndLoad) } } catch (e) {}
   const sT = setInterval(() => { if (!snd) return; let v = 0; C.forEach(c => { v = Math.max(v, c.v) }); const on = !document.hidden;
-    snd.race.set(on ? (v > 1 ? .35 + Math.min(.35, v * .006) : .1) : 0, 1.2); snd.crowd.set(on ? .1 + excite * .6 + (celebrate > 0 ? .35 : 0) : 0, 1);
+    snd.race.set(on ? (v > 1 ? .35 + Math.min(.35, v * .006) : .1) : 0, 1.2);
     const n = performance.now(); if (on && v > 5 && n - snd.pt > 6000 && Math.random() < .25) { snd.pt = n; sndPlay('pass1', .45, { rate: .9 + Math.random() * .2 }) } }, 250);
   frame();
   return {
@@ -1021,6 +1021,145 @@
     };
   }
 
+  /* 🗺️ 3D treasure maze (Mawhiba Test original): an ancient-ruins maze drawn under the game's own HTML layer.
+     The camera is orthographic and tilted, so arena pixels map exactly onto the maze floor. */
+  function mazeEngine(opt) {
+    const T = THREE, lite = !!opt.lite, A = .62, cosA = Math.cos(A), sinA = Math.sin(A);
+    const R = new T.WebGLRenderer({ antialias: !lite, alpha: false, powerPreference: 'high-performance' });
+    R.setPixelRatio(Math.min(window.devicePixelRatio || 1, lite ? 1.25 : 2));
+    if (!lite) { R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; }
+    R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = .92;
+    const cv = R.domElement; cv.className = 'mz-3d';
+    const S = new T.Scene(); S.background = new T.Color('#1a2b1f');
+    const C = new T.OrthographicCamera(-1, 1, 1, -1, .1, 200);
+    const M = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: .8, metalness: 0 }, o));
+    const tex = (w, h, draw, rep) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; if (rep) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep[0], rep[1]); } t.anisotropy = 4; return t; };
+    const sh = (m, cast = true) => { if (!lite) { m.castShadow = cast; m.receiveShadow = true; } return m; };
+    S.add(new T.HemisphereLight('#fff4dc', '#2d3a22', .55));
+    const sun = new T.DirectionalLight('#ffe9c4', 1.05); S.add(sun); S.add(sun.target);
+    if (!lite) { sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; }
+    const floorT = tex(256, 256, (g, w, h) => {
+      g.fillStyle = '#5e4a30'; g.fillRect(0, 0, w, h);
+      const tiles = [[0, 0, 128, 128], [128, 0, 128, 128], [0, 128, 128, 128], [128, 128, 128, 128]];
+      tiles.forEach(([x, y, tw, th]) => { g.fillStyle = `hsl(${32 + Math.random() * 8},${28 + Math.random() * 10}%,${36 + Math.random() * 8}%)`; g.fillRect(x + 3, y + 3, tw - 6, th - 6); for (let i = 0; i < 220; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '60,40,20' : '255,240,210'},${Math.random() * .12})`; g.fillRect(x + Math.random() * tw, y + Math.random() * th, 2 + Math.random() * 4, 2 + Math.random() * 4); } });
+      g.strokeStyle = 'rgba(70,50,25,.55)'; g.lineWidth = 5; g.strokeRect(0, 0, w, h); g.beginPath(); g.moveTo(128, 0); g.lineTo(128, h); g.moveTo(0, 128); g.lineTo(w, 128); g.stroke();
+      g.strokeStyle = 'rgba(60,40,20,.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(30, 40); g.lineTo(60, 70); g.lineTo(55, 100); g.stroke();
+    });
+    floorT.wrapS = floorT.wrapT = T.RepeatWrapping;
+    const stoneT = tex(256, 128, (g, w, h) => {
+      g.fillStyle = '#3b2c1c'; g.fillRect(0, 0, w, h);
+      for (let r = 0; r < 4; r++) for (let c = -1; c < 5; c++) { const x = c * 64 + (r % 2) * 32, y = r * 32; g.fillStyle = `hsl(${26 + Math.random() * 10},${30 + Math.random() * 12}%,${30 + Math.random() * 10}%)`; g.fillRect(x + 2, y + 2, 60, 28); g.fillStyle = 'rgba(255,240,210,.12)'; g.fillRect(x + 2, y + 2, 60, 4); g.fillStyle = 'rgba(40,25,10,.25)'; g.fillRect(x + 2, y + 26, 60, 4); }
+      for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(70,110,40,${Math.random() * .35})`; g.beginPath(); g.arc(Math.random() * w, Math.random() * h * .5, 3 + Math.random() * 7, 0, 7); g.fill(); }
+    });
+    const wallM = M('#ffffff', { map: stoneT, roughness: .9 });
+    const mossM = M('#2c5a12', { roughness: 1 });
+    const pillarM = M('#d9c29a', { map: stoneT, roughness: .85 });
+    const goldM = M('#facc15', { metalness: .85, roughness: .25, emissive: '#8a5a00', emissiveIntensity: .35 });
+    let G = null, U = 1, getState = null, chests = [], coins = new Map(), me = null, ghost = null, fx = [], dead = false, raf = 0, t0 = performance.now(), tAll = 0, torches = [];
+    const W2 = (px, py, y = 0) => new T.Vector3(px / U, y, py / (U * cosA));
+    function makeMe() {
+      const g = new T.Group(), skin = M('#f1c27d'), khaki = M('#15803d'), brown = M('#a16207');
+      const legs = []; [-.09, .09].forEach(x => { const l = sh(new T.Mesh(new T.CylinderGeometry(.06, .06, .26, 8), brown)); l.position.set(x, .13, 0); g.add(l); legs.push(l); });
+      const body = sh(new T.Mesh(new T.CylinderGeometry(.15, .17, .32, 12), khaki)); body.position.y = .42; g.add(body);
+      const pack = sh(new T.Mesh(new T.BoxGeometry(.24, .24, .12), M('#b45309'))); pack.position.set(0, .45, -.16); g.add(pack);
+      const head = sh(new T.Mesh(new T.SphereGeometry(.15, 16, 12), skin)); head.position.y = .7; g.add(head);
+      const brim = sh(new T.Mesh(new T.CylinderGeometry(.26, .26, .025, 20), M('#d6a75c'))); brim.position.y = .8; g.add(brim);
+      const top = sh(new T.Mesh(new T.CylinderGeometry(.13, .15, .12, 16), M('#d6a75c'))); top.position.y = .87; g.add(top);
+      const band = new T.Mesh(new T.CylinderGeometry(.152, .152, .03, 16), M('#7c2d12')); band.position.y = .83; g.add(band);
+      [-.055, .055].forEach(x => { const e = new T.Mesh(new T.SphereGeometry(.025, 8, 6), M('#111')); e.position.set(x, .72, .135); g.add(e); });
+      const arms = []; [-.2, .2].forEach(x => { const a = sh(new T.Mesh(new T.CylinderGeometry(.05, .05, .26, 8), khaki)); a.position.set(x, .43, 0); g.add(a); arms.push(a); });
+      const shad = new T.Mesh(new T.CircleGeometry(.24, 20), new T.MeshBasicMaterial({ color: '#000', transparent: true, opacity: .3, depthWrite: false })); shad.rotation.x = -Math.PI / 2; shad.position.y = .01; g.add(shad);
+      g.userData = { legs, arms, last: null, walk: 0, face: 0 }; return g;
+    }
+    function makeGhost() {
+      const g = new T.Group(), gm = new T.MeshStandardMaterial({ color: '#f8fafc', emissive: '#c4b5fd', emissiveIntensity: .45, transparent: true, opacity: .88, roughness: .4 });
+      const head = new T.Mesh(new T.SphereGeometry(.26, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2), gm); head.position.y = .62; g.add(head);
+      const skirt = new T.Mesh(new T.CylinderGeometry(.26, .3, .38, 20, 1, true), gm); skirt.position.y = .43; g.add(skirt);
+      for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, t = new T.Mesh(new T.ConeGeometry(.07, .14, 8), gm); t.position.set(Math.cos(a) * .25, .19, Math.sin(a) * .25); t.rotation.x = Math.PI; g.add(t); }
+      [-.09, .09].forEach(x => { const e = new T.Mesh(new T.SphereGeometry(.05, 10, 8), M('#1e1b4b')); e.position.set(x, .66, .22); g.add(e); });
+      const mo = new T.Mesh(new T.SphereGeometry(.04, 10, 8), M('#1e1b4b')); mo.scale.set(1, 1.4, .6); mo.position.set(0, .54, .25); g.add(mo);
+      const glow = new T.Mesh(new T.CircleGeometry(.36, 24), new T.MeshBasicMaterial({ color: '#a78bfa', transparent: true, opacity: .35, depthWrite: false, blending: T.AdditiveBlending })); glow.rotation.x = -Math.PI / 2; glow.position.y = .02; g.add(glow);
+      g.userData = { mat: gm, last: null }; return g;
+    }
+    function makeChest(col, letter) {
+      const g = new T.Group(), wood = M('#92400e', { roughness: .6 }), band = goldM;
+      const box = sh(new T.Mesh(new T.BoxGeometry(.62, .34, .42), wood)); box.position.y = .17; g.add(box);
+      [-.22, .22].forEach(x => { const b = new T.Mesh(new T.BoxGeometry(.06, .36, .44), band); b.position.set(x, .17, 0); g.add(b); });
+      const lid = new T.Group(); lid.position.set(0, .34, -.21); g.add(lid);
+      const lidM = sh(new T.Mesh(new T.CylinderGeometry(.21, .21, .62, 16, 1, false, 0, Math.PI), wood)); lidM.rotation.z = Math.PI / 2; lidM.rotation.y = Math.PI / 2; lidM.position.z = .21; lid.add(lidM);
+      const lock = new T.Mesh(new T.BoxGeometry(.1, .12, .04), band); lock.position.set(0, .3, .22); g.add(lock);
+      const gold = new T.Mesh(new T.SphereGeometry(.18, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), goldM); gold.position.y = .33; gold.scale.set(1.4, .5, 1); gold.visible = false; g.add(gold);
+      const badgeT = tex(128, 128, (c, w, h) => { c.fillStyle = col; c.beginPath(); c.arc(64, 64, 58, 0, 7); c.fill(); c.lineWidth = 8; c.strokeStyle = '#fff'; c.stroke(); c.fillStyle = '#fff'; c.font = '900 70px Tahoma,Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(letter, 64, 70); });
+      const badge = new T.Sprite(new T.SpriteMaterial({ map: badgeT, depthTest: false })); badge.scale.set(.5, .5, 1); badge.position.y = .95; g.add(badge);
+      const ring = new T.Mesh(new T.RingGeometry(.42, .55, 32), new T.MeshBasicMaterial({ color: col, transparent: true, opacity: .55, depthWrite: false, blending: T.AdditiveBlending })); ring.rotation.x = -Math.PI / 2; ring.position.y = .02; g.add(ring);
+      g.userData = { lid, gold, badge, ring, open: 0, shake: 0, flash: 0 }; return g;
+    }
+    function burst(p, n, cols) { for (let i = 0; i < n; i++) { const m = new T.Mesh(new T.BoxGeometry(.07, .07, .07), new T.MeshBasicMaterial({ color: cols[i % cols.length] })); m.position.copy(p); G.add(m); fx.push({ m, v: new T.Vector3((Math.random() - .5) * 2.4, 2 + Math.random() * 2.5, (Math.random() - .5) * 2.4), t: 0, life: 1.2 + Math.random() * .6 }); } }
+    function clear() { if (!G) return; S.remove(G); G.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach(m => { if (m !== wallM && m !== mossM && m !== pillarM && m !== goldM) { if (m.map && m.map !== floorT && m.map !== stoneT) m.map.dispose(); m.dispose(); } }); } }); G = null; fx = []; chests = []; coins.clear(); torches = []; }
+    function build(c) {
+      clear(); G = new T.Group(); S.add(G);
+      const { W, H, P, cw, ch, Cn, Rn, open, rooms, cols, lets } = c; U = Math.min(cw, ch);
+      const cellW = cw / U, cellD = ch / (U * cosA), mW = W / U, mD = H / (U * cosA);
+      const ft = floorT.clone(); ft.needsUpdate = true; ft.repeat.set(Cn / 2, Rn / 2); ft.offset.set(-P / cw / 2, -P / ch / 2);
+      const fl = sh(new T.Mesh(new T.PlaneGeometry(mW, mD), M('#ffffff', { map: ft, roughness: .85 })), false); fl.rotation.x = -Math.PI / 2; fl.position.set(mW / 2, 0, mD / 2); G.add(fl);
+      rooms.forEach((r, k) => {
+        const x0 = P + r.x * cw, y0 = P + r.y * ch, rwP = r.w * cw, rhP = r.h * ch, c0 = W2(x0 + rwP / 2, y0 + rhP / 2);
+        const rf = new T.Mesh(new T.PlaneGeometry(rwP / U - .1, rhP / (U * cosA) - .1), M(cols[k], { emissive: cols[k], emissiveIntensity: .55, roughness: .5, transparent: true, opacity: .7 })); rf.rotation.x = -Math.PI / 2; rf.position.set(c0.x, .012, c0.z); rf.receiveShadow = !lite; G.add(rf);
+        const strip = Math.min(rhP * .38, 64), cp = W2(x0 + rwP / 2, y0 + strip * .72);
+        const che = makeChest(cols[k], lets[k] || String(k + 1)); const sc = Math.min(1.7, Math.max(.75, Math.min(rwP / U * .5, strip / (U * cosA)) * 1.05)); che.scale.setScalar(sc); che.position.copy(cp); G.add(che); chests.push(che);
+      });
+      const segs = [], wallH = .62, th = .16, pts = new Set();
+      for (let i = 0; i < Cn * Rn; i++) {
+        const x = i % Cn, y = (i / Cn) | 0;
+        if (x < Cn - 1 && !open[i].has(i + 1)) { segs.push([P + (x + 1) * cw, P + (y + .5) * ch, th, cellD + th]); pts.add((x + 1) + ',' + y); pts.add((x + 1) + ',' + (y + 1)); }
+        if (y < Rn - 1 && !open[i].has(i + Cn)) { segs.push([P + (x + .5) * cw, P + (y + 1) * ch, cellW + th, th]); pts.add(x + ',' + (y + 1)); pts.add((x + 1) + ',' + (y + 1)); }
+      }
+      segs.push([W / 2, P, mW - 2 * P / U + th, th], [W / 2, H - P, mW - 2 * P / U + th, th], [P, H / 2, th, mD - 2 * P / (U * cosA) + th], [W - P, H / 2, th, mD - 2 * P / (U * cosA) + th]);
+      for (let x = 0; x <= Cn; x++) { pts.add(x + ',0'); pts.add(x + ',' + Rn); } for (let y = 0; y <= Rn; y++) { pts.add('0,' + y); pts.add(Cn + ',' + y); }
+      const wI = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), wallM, segs.length), mI = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), mossM, segs.length), dm = new T.Object3D();
+      segs.forEach(([px, py, sx, sz], i) => { const p = W2(px, py); dm.position.set(p.x, wallH / 2, p.z); dm.scale.set(sx, wallH, sz); dm.updateMatrix(); wI.setMatrixAt(i, dm.matrix); dm.position.y = wallH + .03; dm.scale.set(sx + .04, .07, sz + .04); dm.updateMatrix(); mI.setMatrixAt(i, dm.matrix); });
+      sh(wI); sh(mI); G.add(wI, mI);
+      const pa = [...pts], pI = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), pillarM, pa.length);
+      pa.forEach((k, i) => { const [x, y] = k.split(',').map(Number), p = W2(P + x * cw, P + y * ch); dm.position.set(p.x, (wallH + .14) / 2, p.z); dm.scale.set(th + .1, wallH + .14, th + .1); dm.updateMatrix(); pI.setMatrixAt(i, dm.matrix); });
+      sh(pI); G.add(pI);
+      const flM = new T.MeshBasicMaterial({ color: '#ffb02e', transparent: true, opacity: .9, blending: T.AdditiveBlending, depthWrite: false });
+      [[0, 0], [Cn, 0], [0, Rn], [Cn, Rn]].forEach(([x, y]) => { const p = W2(P + x * cw, P + y * ch); const f = new T.Mesh(new T.SphereGeometry(.12, 10, 8), flM.clone()); f.position.set(p.x, wallH + .3, p.z); G.add(f); const h = new T.Mesh(new T.CircleGeometry(.9, 24), new T.MeshBasicMaterial({ color: '#ff9a1f', transparent: true, opacity: .18, blending: T.AdditiveBlending, depthWrite: false })); h.rotation.x = -Math.PI / 2; h.position.set(p.x, .015, p.z); G.add(h); torches.push(f); });
+      (c.coins || []).forEach(o => { const m = new T.Mesh(new T.CylinderGeometry(.17, .17, .05, 24), goldM); m.rotation.x = Math.PI / 2; const g = new T.Group(); g.add(m); const p = W2(o.x, o.y); g.position.set(p.x, .32, p.z); sh(m); G.add(g); coins.set(o.i, g); });
+      me = makeMe(); ghost = makeGhost(); G.add(me, ghost); const ps = Math.min(1.1, Math.max(.7, Math.min(cellW, cellD) * .95)); me.scale.setScalar(ps); ghost.scale.setScalar(ps);
+      C.left = -mW / 2; C.right = mW / 2; C.top = H / U / 2; C.bottom = -H / U / 2; C.updateProjectionMatrix();
+      const tgt = new T.Vector3(mW / 2, 0, mD / 2); C.position.set(tgt.x, 40 * cosA, tgt.z + 40 * sinA); C.lookAt(tgt);
+      sun.position.set(tgt.x + mW * .35, 18, tgt.z + mD * .55); sun.target.position.copy(tgt);
+      const sc2 = sun.shadow.camera, ext = Math.max(mW, mD) * .75; sc2.left = -ext; sc2.right = ext; sc2.top = ext; sc2.bottom = -ext; sc2.near = 1; sc2.far = 60; sc2.updateProjectionMatrix();
+      R.setSize(W, H);
+    }
+    function loop() {
+      if (dead) return; raf = requestAnimationFrame(loop);
+      const n = performance.now(), dt = Math.min(.05, (n - t0) / 1000); t0 = n; tAll += dt; if (document.hidden || !G || !cv.isConnected) return;
+      const st = getState ? getState() : null;
+      if (st) {
+        if (st.me) { const p = W2(st.me[0], st.me[1] + 4), u = me.userData; if (u.last) { const dx = p.x - u.last.x, dz = p.z - u.last.z, sp = Math.hypot(dx, dz) / dt; if (sp > .3) { u.face = Math.atan2(dx, dz); u.walk += dt * 14; } else u.walk *= .8; } u.last = p.clone(); me.position.copy(p); let df = u.face - me.rotation.y; df = Math.atan2(Math.sin(df), Math.cos(df)); me.rotation.y += df * Math.min(1, dt * 14); const sw = Math.sin(u.walk) * .5; u.legs[0].rotation.x = sw; u.legs[1].rotation.x = -sw; u.arms[0].rotation.x = -sw; u.arms[1].rotation.x = sw; me.position.y = Math.abs(Math.sin(u.walk)) * .05; me.rotation.z = st.stun ? Math.sin(tAll * 40) * .15 : 0; }
+        if (st.ghost) { const p = W2(st.ghost[0], st.ghost[1] + 4), u = ghost.userData; if (u.last) { const dx = p.x - u.last.x, dz = p.z - u.last.z; if (Math.hypot(dx, dz) > .001) ghost.rotation.y += (Math.atan2(dx, dz) - ghost.rotation.y) * .15; } u.last = p.clone(); ghost.position.set(p.x, .12 + Math.sin(tAll * 3) * .08, p.z); u.mat.emissiveIntensity = st.stun ? .9 + Math.sin(tAll * 30) * .3 : .45; }
+        if (st.coins) { const live = new Set(st.coins); coins.forEach((g, i) => { if (!live.has(i)) { burst(g.position.clone(), 10, ['#facc15', '#fde68a', '#fff']); G.remove(g); coins.delete(i); } }); }
+      }
+      coins.forEach((g, i) => { g.rotation.y = tAll * 2.2 + i * 1.3; g.position.y = .32 + Math.sin(tAll * 3 + g.position.x) * .05; });
+      torches.forEach((f, i) => { f.scale.setScalar(.85 + Math.sin(tAll * 13 + i * 2) * .15 + Math.random() * .08); });
+      chests.forEach((c, i) => { const u = c.userData; u.badge.position.y = .92 + Math.sin(tAll * 2.4 + i) * .05; u.ring.material.opacity = .4 + Math.sin(tAll * 3 + i) * .15;
+        if (u.open > 0) { u.lid.rotation.x = Math.max(-1.9, u.lid.rotation.x - dt * 5); u.gold.visible = true; if (Math.random() < .3) burst(c.position.clone().add(new T.Vector3(0, .4, 0)), 1, ['#facc15', '#fff7c2']); }
+        if (u.shake > 0) { u.shake -= dt; c.rotation.z = Math.sin(tAll * 50) * .12 * u.shake; } else c.rotation.z = 0;
+        if (u.flash > 0) { u.flash -= dt; u.ring.material.color.set(u.flashC); u.ring.scale.setScalar(1 + (1 - u.flash) * .4); } });
+      for (let i = fx.length - 1; i >= 0; i--) { const f = fx[i]; f.t += dt; f.v.y -= 7 * dt; f.m.position.addScaledVector(f.v, dt); f.m.rotation.x += dt * 6; if (f.t > f.life) { G.remove(f.m); f.m.material.dispose(); f.m.geometry.dispose(); fx.splice(i, 1); } }
+      R.render(S, C);
+    }
+    raf = requestAnimationFrame(loop);
+    return {
+      kind: 'maze',
+      mount(host, c, gs) { getState = gs; build(c); host.insertBefore(cv, host.firstChild); },
+      open(k) { const c = chests[k]; if (!c) return; c.userData.open = 1; c.userData.flash = 1.2; c.userData.flashC = '#22c55e'; burst(c.position.clone().add(new T.Vector3(0, .5, 0)), lite ? 24 : 50, ['#facc15', '#fde68a', '#f59e0b', '#ffffff', '#22c55e']); },
+      lock(k) { const c = chests[k]; if (!c) return; c.userData.shake = 1; c.userData.flash = 1; c.userData.flashC = '#ef4444'; },
+      stop() { dead = true; cancelAnimationFrame(raf); clear(); try { R.dispose(); R.forceContextLoss(); } catch (e) { } cv.remove(); }
+    };
+  }
+
   window.ARENA = {
     load, webgl,
     lang(l) { LANG = l === 'en' ? 'en' : 'ar'; TEAMS.r.n = TR('فريقك', 'Your team'); TEAMS.b.n = TR('الخصم', 'Rivals'); },
@@ -1030,6 +1169,7 @@
     foot(host, opt) { return footEngine(host, {}, opt || {}); },
     car(host, sq, opt) { return carEngine(host, sq, opt || {}); },
     castle(host, opt) { return castleEngine(host, opt || {}); },
-    hoops(host, opt) { return hoopsEngine(host, opt || {}); }
+    hoops(host, opt) { return hoopsEngine(host, opt || {}); },
+    maze(opt) { return mazeEngine(opt || {}); }
   };
 })();
