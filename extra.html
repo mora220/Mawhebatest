@@ -5460,5 +5460,33 @@ A.onAuthStateChanged(auth,async user=>{
   }catch(e){console.error(e);window.MR.onUser(null,e.code==="permission-denied"?"perm":"net");try{await A.signOut(auth)}catch(_){}}
 });
 </script>
+<script id="updjs">/* the site notices a new version (any new push) and offers / does a refresh — same idea as BoardPlus */
+(function () {
+  var sig0 = null, fresh = false, act = Date.now(), home = !/(exams|extra)\.html/.test(location.pathname);
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (e) { addEventListener(e, function () { act = Date.now(); }, { passive: true, capture: true }); });
+  function sig() {
+    return fetch(location.pathname + '?upd=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+      return r.ok ? (r.headers.get('last-modified') || '') + '|' + (r.headers.get('etag') || '') : null;
+    }).catch(function () { return null; });
+  }
+  function idle() { return home && !document.querySelector('.train-ov') && Date.now() - act > 120000; }
+  function pill() {
+    if (document.getElementById('updPill')) return;
+    var en = (document.documentElement.lang || '').indexOf('en') === 0 && !document.documentElement.dir.match(/rtl/);
+    var b = document.createElement('button'); b.id = 'updPill'; b.type = 'button';
+    b.textContent = en ? '🔄 A newer version is available · Update' : '🔄 نسخة أحدث متاحة · تحديث';
+    b.style.cssText = 'position:fixed;left:14px;bottom:14px;z-index:2147483000;border:0;border-radius:99px;padding:10px 16px;background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;font:800 14px Tahoma,Arial,sans-serif;box-shadow:0 8px 22px -8px rgba(0,0,0,.6);cursor:pointer;animation:updIn .4s ease-out';
+    var st = document.createElement('style'); st.textContent = '@keyframes updIn{from{transform:translateY(30px);opacity:0}}'; document.head.appendChild(st);
+    b.onclick = function () { location.reload(); }; document.body.appendChild(b);
+  }
+  function check() {
+    sig().then(function (s) {
+      if (!s) return; if (sig0 === null) { sig0 = s; return; }
+      if (s !== sig0) { fresh = true; if (document.hidden && idle()) location.reload(); else pill(); }
+    });
+  }
+  setTimeout(check, 3000); setInterval(check, 120000);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { if (fresh && idle()) location.reload(); } else check(); });
+})();</script>
 </body>
 </html>
