@@ -7546,7 +7546,7 @@ const GM_TX = {
       match: { n: "مباراة كرة القدم", d: "مباراة حقيقية في استاد ثلاثي الأبعاد! كل إجابتين صحيحتين متتاليتين = هدف لفريقك، وكل خطأين متتاليين = هدف للخصم.", tag: "كرة قدم", task: "⚽ إجابتان صحيحتان متتاليتان = هدف لك", tip: "اختر الإجابة الصحيحة" },
       race: { n: "سباق السيارات", d: "حلبة سباق ثلاثية الأبعاد! كل إجابتين صحيحتين متتاليتين = نيترو وتتقدّم على الخصم، وكل خطأين متتاليين = تنزلق ويتقدّم الخصم.", tag: "سباق", task: "🏎️ إجابتان صحيحتان متتاليتان = نيترو وتتقدّم", tip: "اختر الإجابة الصحيحة" },
       dribble: { n: "مراوغة الأبطال", d: "راوغ المدافعين بالكرة واجمع النجوم، ثم سدّد في مرمى الإجابة الصحيحة… لا تدعهم يخطفون الكرة!", tag: "كرة قدم", task: "⚽ راوغ وادخل مرمى الإجابة الصحيحة", tip: "اضغط أو اسحب ليجري اللاعب • أو الأسهم" },
-      hoops: { n: "تحدي السلة", d: "صالة كرة سلة ثلاثية الأبعاد وسلة لكل إجابة! اختر السلة الصحيحة، واضغط «سدّد» والمؤشر في المنطقة الخضراء. ٣ سلات صحيحة متتالية = الكرة تشتعل 🔥", tag: "سلة", task: "🏀 سدّد في سلة الإجابة الصحيحة", tip: "اختر الإجابة ثم اضغط «سدّد» والمؤشر في الأخضر" },
+      hoops: { n: "مباراة كرة السلة", d: "مباراة كرة سلة حقيقية في صالة ثلاثية الأبعاد! كل إجابة صحيحة = سلة لفريقك، وكل خطأ = سلة للخصم، والإجابة الصحيحة الثانية على التوالي = ثلاثية 🔥", tag: "كرة سلة", task: "🏀 إجابة صحيحة = سلة لفريقك", tip: "اختر الإجابة الصحيحة" },
       runner: { n: "عدّاء الغابة", d: "اجرِ في الغابة، اقفز فوق الجذوع وتفادَ الصخور واجمع العملات، ثم ادخل باب الإجابة الصحيحة!", tag: "جري", task: "🏃 اجرِ إلى باب الإجابة الصحيحة", tip: "اسحب يمينًا ويسارًا لتغيير المسار • اسحب لأعلى للقفز" },
       shooter: { n: "غزو الفضاء", d: "أطباق فضائية تهبط وكل طبق يحمل إجابة. حرّك مركبتك وأطلق الليزر على طبق الإجابة الصحيحة، وفجّر النيازك!", tag: "فضاء", task: "🛸 أطلق الليزر على طبق الإجابة الصحيحة", tip: "اسحب لتحريك المركبة • زر الإطلاق أو اضغط على الطبق" },
       castle: { n: "حارس القلعة", d: "قلعة ثلاثية الأبعاد ووحوش تزحف نحوها! كل إجابتين صحيحتين متتاليتين = طلقة مدفع تدمّر وحشًا، وكل خطأين متتاليين = وحش يضرب الأسوار.", tag: "دفاع", task: "🏰 إجابتان صحيحتان متتاليتان = طلقة مدفع", tip: "اختر الإجابة الصحيحة" },
@@ -7555,7 +7555,7 @@ const GM_TX = {
     dribble: { goal: "جوووول! ⚽", miss: "مرمى خطأ! 🙈", steal: "خطف المدافع الكرة! -10", star: "+10 ⭐", total: n => `سجّلت ${n} أهداف` },
     runner: { open: "الباب الصحيح! 🎉", locked: "باب مغلق! 🔒", trip: "تعثّرت! -10", coin: "+5", jump: "⬆ قفز", dash: "⚡ انطلق", total: n => `فتحت ${n} أبواب` },
     shooter: { fire: "🔥 إطلاق", hit: "إصابة! 💥", wrong: "طبق خطأ! ⚡", meteor: "+5", crash: "نيزك! -10", total: n => `أسقطت ${n} أطباق صحيحة` },
-    hoops: { you: "🏀 أنت", them: "الخصم", load: "يجهّز صالة السلة…", rule: "سلة صحيحة = +٢ لك • سلة خاطئة = +٢ للخصم", go: "🏀 سدّد!", aim: "اضغط «سدّد» والمؤشر في الأخضر", in: "سلة! +٢ 🏀", three: "🔥 ثلاثية! +٣", wrong: "سلة في الإجابة الخطأ… +٢ للخصم", short: "قصيرة! ضربت الحلقة… سدّد مرة أخرى", long: "قوية زيادة! ارتدّت من اللوحة… سدّد مرة أخرى", fire: "🔥 الكرة مشتعلة! السلة الصحيحة القادمة = ٣ نقاط", win: (a, b) => `فزت بالمباراة ${a} - ${b} 🏆`, draw: (a, b) => `تعادل ${a} - ${b} 🤝`, lose: (a, b) => `خسرت ${a} - ${b}… حاول مجددًا 💪`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
+    hoops: { you: "فريقك", them: "الخصم", load: "يجهّز الصالة…", rule: "✅ = سلة لفريقك (+٢) • ❌ = سلة للخصم (+٢)", one: "🔥 إجابة صحيحة أخرى = ثلاثية (+٣)!", danger: "", wrong: "سلة للخصم… +٢", in: "سلة! +٢ 🏀", three: "🔥 ثلاثية! +٣", rule0: "", go: "🏀 سدّد!", aim: "اضغط «سدّد» والمؤشر في الأخضر", in: "سلة! +٢ 🏀", three: "🔥 ثلاثية! +٣", short: "قصيرة! ضربت الحلقة… سدّد مرة أخرى", long: "قوية زيادة! ارتدّت من اللوحة… سدّد مرة أخرى", fire: "🔥 الكرة مشتعلة! السلة الصحيحة القادمة = ٣ نقاط", win: (a, b) => `فزت بالمباراة ${a} - ${b} 🏆`, draw: (a, b) => `تعادل ${a} - ${b} 🤝`, lose: (a, b) => `خسرت ${a} - ${b}… حاول مجددًا 💪`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
     castle: { you: "🎯 أنت", them: "الوحوش 👾", load: "يجهّز القلعة…", rule: "✅✅ = طلقة مدفع • ❌❌ = وحش يضرب الأسوار", one: "إجابة صحيحة أخرى = طلقة مدفع! 💥", danger: "انتبه! خطأ آخر = وحش يضرب الأسوار", hit: "إصابة مباشرة! 💥", wall: "الوحش ضرب الأسوار! 🧱", win: (a, b) => `حميت القلعة! دمّرت ${a} وحوش مقابل ${b} ضربات 🏰`, hold: (a, b) => `تعادل ${a} - ${b}… صمدت القلعة 🛡️`, lose: (a, b) => `الوحوش ضربت الأسوار ${b} مرات ودمّرت ${a} فقط… حاول مجددًا`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
     maze: { treasure: "كنز! 💰", locked: "باب مغلق! 🔒", ghost: "👻 بووو! -10", coin: "+10", total: n => `وجدت ${n} كنوز` },
     match: { you: "أنت", them: "الخصم", load: "يجهّز الاستاد…", rule: "✅✅ = هدف لك • ❌❌ = هدف للخصم", one: "إجابة صحيحة أخرى = هدف! ⚽", danger: "انتبه! خطأ آخر = هدف للخصم", goal: "هـــدف! ⚽", og: "هدف للخصم 😬", win: (a, b) => `فزت بالمباراة ${a} - ${b} 🏆`, draw: (a, b) => `تعادل ${a} - ${b} 🤝`, lose: (a, b) => `خسرت ${a} - ${b}… المباراة الجاية لك!`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
@@ -7573,7 +7573,7 @@ const GM_TX = {
       match: { n: "Football Match", d: "A real match in a 3D stadium! Every two right answers in a row = a goal for your team; every two wrong answers in a row = a goal for the rivals.", tag: "Football", task: "⚽ Two right answers in a row = a goal for you", tip: "Choose the right answer" },
       race: { n: "Car Race", d: "A 3D race track! Every two right answers in a row = nitro and you pull ahead; every two wrong answers in a row = you spin and the rival pulls ahead.", tag: "Race", task: "🏎️ Two right answers in a row = nitro", tip: "Choose the right answer" },
       dribble: { n: "Dribble Stars", d: "Dribble past the defenders, collect stars, then score in the goal with the right answer — don't let them steal the ball!", tag: "Football", task: "⚽ Dribble into the correct answer's goal", tip: "Tap or drag to run • or use the arrows" },
-      hoops: { n: "Hoops Challenge", d: "A 3D basketball arena with a hoop for every answer! Pick the right hoop and press “Shoot” while the marker is in the green. 3 right baskets in a row = the ball is on fire 🔥", tag: "Basketball", task: "🏀 Shoot into the correct answer's hoop", tip: "Pick an answer, then press “Shoot” while the marker is in the green" },
+      hoops: { n: "Basketball Match", d: "A real basketball game in a 3D arena! Every right answer = a basket for your team, every wrong answer = a basket for the rivals, and the second right answer in a row = a three-pointer 🔥", tag: "Basketball", task: "🏀 Right answer = a basket for your team", tip: "Choose the right answer" },
       runner: { n: "Jungle Runner", d: "Run through the jungle, jump the logs, dodge the rocks, grab coins, then run through the door with the right answer!", tag: "Run", task: "🏃 Run to the correct answer's door", tip: "Swipe left/right to change lane • swipe up to jump" },
       shooter: { n: "Space Invaders", d: "Saucers are landing, each carrying an answer. Move your ship and laser the right saucer — and blast the meteors!", tag: "Space", task: "🛸 Laser the saucer with the correct answer", tip: "Drag to move the ship • Fire button or tap a saucer" },
       castle: { n: "Castle Guard", d: "A 3D castle with monsters marching on it! Every two right answers in a row = a cannon shot that destroys a monster; every two wrong answers in a row = a monster hits the walls.", tag: "Defence", task: "🏰 Two right answers in a row = a cannon shot", tip: "Choose the right answer" },
@@ -7582,7 +7582,7 @@ const GM_TX = {
     dribble: { goal: "GOAL! ⚽", miss: "Wrong goal! 🙈", steal: "Ball stolen! -10", star: "+10 ⭐", total: n => `You scored ${n} goals` },
     runner: { open: "Right door! 🎉", locked: "Locked door! 🔒", trip: "Tripped! -10", coin: "+5", jump: "⬆ Jump", dash: "⚡ Dash", total: n => `You opened ${n} doors` },
     shooter: { fire: "🔥 Fire", hit: "Hit! 💥", wrong: "Wrong saucer! ⚡", meteor: "+5", crash: "Meteor! -10", total: n => `You downed ${n} correct saucers` },
-    hoops: { you: "🏀 You", them: "Rivals", load: "Getting the arena ready…", rule: "Right basket = +2 for you • wrong basket = +2 for the rivals", go: "🏀 Shoot!", aim: "Press “Shoot” while the marker is in the green", in: "Basket! +2 🏀", three: "🔥 Three! +3", wrong: "Basket in the wrong answer… +2 for the rivals", short: "Too short! It hit the rim… shoot again", long: "Too strong! Off the backboard… shoot again", fire: "🔥 On fire! Your next right basket = 3 points", win: (a, b) => `You won the game ${a} - ${b} 🏆`, draw: (a, b) => `Draw ${a} - ${b} 🤝`, lose: (a, b) => `You lost ${a} - ${b}… try again 💪`, off: "3D view isn't available on this device; the game goes on with the score" },
+    hoops: { you: "Your team", them: "Rivals", load: "Getting the arena ready…", rule: "✅ = a basket for your team (+2) • ❌ = a basket for the rivals (+2)", one: "🔥 One more right answer = a three-pointer (+3)!", danger: "", wrong: "Basket for the rivals… +2", in: "Basket! +2 🏀", three: "🔥 Three! +3", rule0: "", go: "🏀 Shoot!", aim: "Press “Shoot” while the marker is in the green", in: "Basket! +2 🏀", three: "🔥 Three! +3", short: "Too short! It hit the rim… shoot again", long: "Too strong! Off the backboard… shoot again", fire: "🔥 On fire! Your next right basket = 3 points", win: (a, b) => `You won the game ${a} - ${b} 🏆`, draw: (a, b) => `Draw ${a} - ${b} 🤝`, lose: (a, b) => `You lost ${a} - ${b}… try again 💪`, off: "3D view isn't available on this device; the game goes on with the score" },
     castle: { you: "🎯 You", them: "Monsters 👾", load: "Getting the castle ready…", rule: "✅✅ = cannon shot • ❌❌ = a monster hits the wall", one: "One more right answer = cannon shot! 💥", danger: "Careful! One more mistake = a monster hits the wall", hit: "Direct hit! 💥", wall: "The monster hit the wall! 🧱", win: (a, b) => `Castle saved! ${a} monsters destroyed, ${b} hits taken 🏰`, hold: (a, b) => `Draw ${a} - ${b}… the castle held 🛡️`, lose: (a, b) => `The monsters hit the wall ${b} times and you destroyed only ${a}… try again`, off: "3D view isn't available on this device; the game goes on with the score" },
     maze: { treasure: "Treasure! 💰", locked: "Locked door! 🔒", ghost: "👻 Boo! -10", coin: "+10", total: n => `You found ${n} treasures` },
     match: { you: "You", them: "Rivals", load: "Getting the stadium ready…", rule: "✅✅ = your goal • ❌❌ = rivals' goal", one: "One more right answer = GOAL! ⚽", danger: "Careful! One more mistake = rivals' goal", goal: "GOAL! ⚽", og: "Rivals score 😬", win: (a, b) => `You won the match ${a} - ${b} 🏆`, draw: (a, b) => `Draw ${a} - ${b} 🤝`, lose: (a, b) => `You lost ${a} - ${b}… the next match is yours!`, off: "3D view isn't available on this device; the game goes on with the score" },
@@ -7728,11 +7728,12 @@ function gmArenaInit(s, kind) {
   const d = s.d; if (d.init) return; d.init = 1; d.me = 0; d.op = 0; d.cc = 0; d.wc = 0; d.done = 0;
   gmArenaLoad().then(ok => {
     const host = gm$("#ar3d"); if (GM.st !== s || !host) return;
-    if (!ok) { host.classList.add("off"); host.innerHTML = `<div class="ar-load off">${gt((kind === "foot" ? "match" : kind) + ".off")}</div>`; return; }
+    if (!ok) { host.classList.add("off"); host.innerHTML = `<div class="ar-load off">${gt((kind === "foot" ? "match" : kind === "bask" ? "hoops" : kind) + ".off")}</div>`; return; }
     try {
       window.ARENA_MUTE = !!GM.mute; ARENA.lang(LANGUI); ARENA.com(null); gmArenaStop();
       if (kind === "foot") d.eng = ARENA.foot(host, { lite: gmLite(), me: { t: "r", name: gt("match.you") } });
       else if (kind === "castle") d.eng = ARENA.castle(host, { lite: gmLite() });
+      else if (kind === "bask") d.eng = ARENA.bask(host, { lite: gmLite() });
       else if (kind === "hoops") { d.eng = ARENA.hoops(host, { lite: gmLite(), rtl: LANGUI !== "en" }); if (d.q) { d.eng.round(d.q.o.length, LETS(), GM_COLS); d.eng.score(d.me, d.op); d.eng.fire(s.streak >= 2); if (d.aim >= 0) d.eng.aim(d.aim); } }
       else { d.nQ = s.qs.length + Math.ceil(s.qs.length / 2); d.eng = ARENA.car(host, { n: d.nQ }, { lite: gmLite() }); gmRaceSync(s, false); }
       GM.eng = d.eng; const l = host.querySelector(".ar-load"); if (l) setTimeout(() => l.remove(), 400);
@@ -7961,25 +7962,20 @@ const GMG = {
   /* 🏀 3D basketball: a hoop for every answer — aim, time the power bar, shoot */
   hoops: {
     bg: () => `<div class="ar3d" id="ar3d"><div class="ar-load">🏀 ${gt("hoops.load")}</div></div>`,
-    round(ar, s, q) {
-      const d = s.d; d.q = q; d.aim = -1; d.miss = 0; d.fly = 0;
-      gmArenaInit(s, "hoops");
-      if (d.eng) { try { d.eng.round(q.o.length, LETS(), GM_COLS); d.eng.fire(s.streak >= 2); } catch (x) { } }
-      ar.innerHTML = `<div class="ar-wrap"><div class="ar-top"><div class="ar-bug"></div><div class="ar-rule"></div></div><div class="hp-shot" hidden><div class="hp-bar"><i class="hp-zone"></i><b class="hp-ndl"></b></div><button type="button" class="hp-go">${gt("hoops.go")}</button></div><div class="ar-opts ${gmGrid(q)}">${q.o.map((o, i) => gmOpt(q, i, "ar-card hp-card")).join("")}</div></div>`;
-      ar.querySelectorAll(".hp-card").forEach(b => { b.style.setProperty("--hc", GM_COLS[+b.dataset.opt % GM_COLS.length]); b.onclick = () => gmHoopAim(s, +b.dataset.opt); });
-      ar.querySelector(".hp-go").onclick = () => gmHoopShoot(s);
-      gmHoopPaint(ar, s);
-    },
-    key(e, s) { if (/^[1-5]$/.test(e.key)) { gmHoopAim(s, +e.key - 1); return true; } if (e.key === " " || e.key === "Enter") { if (s.d.aim >= 0) { gmHoopShoot(s); return true; } } return false; },
+    round(ar, s, q) { gmArenaInit(s, "bask"); gmArenaUI(ar, s, q, "hoops"); },
     async resolve(ar, s, k, ok, q) {
-      const d = s.d, e = d.eng; cancelAnimationFrame(GM.raf);
-      if (ok) { const p = s.streak >= 3 ? 3 : 2; d.me += p; gmBanner(ar, p === 3 ? gt("hoops.three") : gt("hoops.in")); } else { d.op += 2; gmBanner(ar, gt("hoops.wrong")); }
-      if (e) { try { e.result(k, ok); e.score(d.me, d.op); e.fire(s.streak >= 2); } catch (x) { } }
-      gmSnd(ok ? "win" : "lose"); gmHoopPaint(ar, s); await gmWait(1200);
-      if (s.i + 1 >= s.qs.length && e) { try { e.final(d.me > d.op ? "w" : d.me < d.op ? "l" : "d"); } catch (x) { } await gmWait(2400); }
+      const d = s.d, e = d.eng, t = ok ? "r" : "b", pts = ok && s.streak >= 2 ? 3 : 2;
+      if (ok) { d.me += pts; d.cc = 1; } else { d.op += pts; d.cc = 0; }
+      if (e) {
+        try { e.event(t, pts, ok ? gt("hoops.you") : ""); e.setScore({ r: d.me, b: d.op }); e.clock(Math.min(1, (s.i + 1) / s.qs.length)); } catch (x) { }
+        const t0 = Date.now(), want = ok ? d.me : d.op; while (GM.st === s && Date.now() - t0 < 6500) { let sh = null; try { sh = e._dbg.G.shown; } catch (x) { } if (!sh || sh[t] >= want) break; await gmWait(200); } await gmWait(300);
+      } else { gmBanner(ar, ok ? gt(pts === 3 ? "hoops.three" : "hoops.in") : gt("hoops.wrong")); await gmWait(900); }
+      gmSnd(ok ? "win" : "lose"); gmArenaPaint(ar, s, "hoops");
+      if (s.i + 1 >= s.qs.length && e) { const w = d.me > d.op ? "r" : d.me < d.op ? "b" : "d", t1 = Date.now(); while (GM.st === s && Date.now() - t1 < 10000) { try { e.final(w); if (e.done()) break; } catch (x) { break; } await gmWait(400); } await gmWait(2200); }
     },
     final(s) { const d = s.d; gmArenaStop(); return d.me > d.op ? { win: true, medal: "🏆", title: gt("hoops.win", d.me, d.op) } : d.me === d.op ? { win: false, medal: "🤝", title: gt("hoops.draw", d.me, d.op) } : { win: false, medal: "🏀", title: gt("hoops.lose", d.me, d.op) }; }
   },
+
 
   /* 🏎️ BoardPlus car race (three.js): two right in a row = nitro, two wrong in a row = a spin and the rival pulls ahead */
   race: {
@@ -10385,7 +10381,7 @@ const GM_TX = {
       match: { n: "مباراة كرة القدم", d: "مباراة حقيقية في استاد ثلاثي الأبعاد! كل إجابتين صحيحتين متتاليتين = هدف لفريقك، وكل خطأين متتاليين = هدف للخصم.", tag: "كرة قدم", task: "⚽ إجابتان صحيحتان متتاليتان = هدف لك", tip: "اختر الإجابة الصحيحة" },
       race: { n: "سباق السيارات", d: "حلبة سباق ثلاثية الأبعاد! كل إجابتين صحيحتين متتاليتين = نيترو وتتقدّم على الخصم، وكل خطأين متتاليين = تنزلق ويتقدّم الخصم.", tag: "سباق", task: "🏎️ إجابتان صحيحتان متتاليتان = نيترو وتتقدّم", tip: "اختر الإجابة الصحيحة" },
       dribble: { n: "مراوغة الأبطال", d: "راوغ المدافعين بالكرة واجمع النجوم، ثم سدّد في مرمى الإجابة الصحيحة… لا تدعهم يخطفون الكرة!", tag: "كرة قدم", task: "⚽ راوغ وادخل مرمى الإجابة الصحيحة", tip: "اضغط أو اسحب ليجري اللاعب • أو الأسهم" },
-      hoops: { n: "تحدي السلة", d: "صالة كرة سلة ثلاثية الأبعاد وسلة لكل إجابة! اختر السلة الصحيحة، واضغط «سدّد» والمؤشر في المنطقة الخضراء. ٣ سلات صحيحة متتالية = الكرة تشتعل 🔥", tag: "سلة", task: "🏀 سدّد في سلة الإجابة الصحيحة", tip: "اختر الإجابة ثم اضغط «سدّد» والمؤشر في الأخضر" },
+      hoops: { n: "مباراة كرة السلة", d: "مباراة كرة سلة حقيقية في صالة ثلاثية الأبعاد! كل إجابة صحيحة = سلة لفريقك، وكل خطأ = سلة للخصم، والإجابة الصحيحة الثانية على التوالي = ثلاثية 🔥", tag: "كرة سلة", task: "🏀 إجابة صحيحة = سلة لفريقك", tip: "اختر الإجابة الصحيحة" },
       runner: { n: "عدّاء الغابة", d: "اجرِ في الغابة، اقفز فوق الجذوع وتفادَ الصخور واجمع العملات، ثم ادخل باب الإجابة الصحيحة!", tag: "جري", task: "🏃 اجرِ إلى باب الإجابة الصحيحة", tip: "اسحب يمينًا ويسارًا لتغيير المسار • اسحب لأعلى للقفز" },
       shooter: { n: "غزو الفضاء", d: "أطباق فضائية تهبط وكل طبق يحمل إجابة. حرّك مركبتك وأطلق الليزر على طبق الإجابة الصحيحة، وفجّر النيازك!", tag: "فضاء", task: "🛸 أطلق الليزر على طبق الإجابة الصحيحة", tip: "اسحب لتحريك المركبة • زر الإطلاق أو اضغط على الطبق" },
       castle: { n: "حارس القلعة", d: "قلعة ثلاثية الأبعاد ووحوش تزحف نحوها! كل إجابتين صحيحتين متتاليتين = طلقة مدفع تدمّر وحشًا، وكل خطأين متتاليين = وحش يضرب الأسوار.", tag: "دفاع", task: "🏰 إجابتان صحيحتان متتاليتان = طلقة مدفع", tip: "اختر الإجابة الصحيحة" },
@@ -10394,7 +10390,7 @@ const GM_TX = {
     dribble: { goal: "جوووول! ⚽", miss: "مرمى خطأ! 🙈", steal: "خطف المدافع الكرة! -10", star: "+10 ⭐", total: n => `سجّلت ${n} أهداف` },
     runner: { open: "الباب الصحيح! 🎉", locked: "باب مغلق! 🔒", trip: "تعثّرت! -10", coin: "+5", jump: "⬆ قفز", dash: "⚡ انطلق", total: n => `فتحت ${n} أبواب` },
     shooter: { fire: "🔥 إطلاق", hit: "إصابة! 💥", wrong: "طبق خطأ! ⚡", meteor: "+5", crash: "نيزك! -10", total: n => `أسقطت ${n} أطباق صحيحة` },
-    hoops: { you: "🏀 أنت", them: "الخصم", load: "يجهّز صالة السلة…", rule: "سلة صحيحة = +٢ لك • سلة خاطئة = +٢ للخصم", go: "🏀 سدّد!", aim: "اضغط «سدّد» والمؤشر في الأخضر", in: "سلة! +٢ 🏀", three: "🔥 ثلاثية! +٣", wrong: "سلة في الإجابة الخطأ… +٢ للخصم", short: "قصيرة! ضربت الحلقة… سدّد مرة أخرى", long: "قوية زيادة! ارتدّت من اللوحة… سدّد مرة أخرى", fire: "🔥 الكرة مشتعلة! السلة الصحيحة القادمة = ٣ نقاط", win: (a, b) => `فزت بالمباراة ${a} - ${b} 🏆`, draw: (a, b) => `تعادل ${a} - ${b} 🤝`, lose: (a, b) => `خسرت ${a} - ${b}… حاول مجددًا 💪`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
+    hoops: { you: "فريقك", them: "الخصم", load: "يجهّز الصالة…", rule: "✅ = سلة لفريقك (+٢) • ❌ = سلة للخصم (+٢)", one: "🔥 إجابة صحيحة أخرى = ثلاثية (+٣)!", danger: "", wrong: "سلة للخصم… +٢", in: "سلة! +٢ 🏀", three: "🔥 ثلاثية! +٣", rule0: "", go: "🏀 سدّد!", aim: "اضغط «سدّد» والمؤشر في الأخضر", in: "سلة! +٢ 🏀", three: "🔥 ثلاثية! +٣", short: "قصيرة! ضربت الحلقة… سدّد مرة أخرى", long: "قوية زيادة! ارتدّت من اللوحة… سدّد مرة أخرى", fire: "🔥 الكرة مشتعلة! السلة الصحيحة القادمة = ٣ نقاط", win: (a, b) => `فزت بالمباراة ${a} - ${b} 🏆`, draw: (a, b) => `تعادل ${a} - ${b} 🤝`, lose: (a, b) => `خسرت ${a} - ${b}… حاول مجددًا 💪`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
     castle: { you: "🎯 أنت", them: "الوحوش 👾", load: "يجهّز القلعة…", rule: "✅✅ = طلقة مدفع • ❌❌ = وحش يضرب الأسوار", one: "إجابة صحيحة أخرى = طلقة مدفع! 💥", danger: "انتبه! خطأ آخر = وحش يضرب الأسوار", hit: "إصابة مباشرة! 💥", wall: "الوحش ضرب الأسوار! 🧱", win: (a, b) => `حميت القلعة! دمّرت ${a} وحوش مقابل ${b} ضربات 🏰`, hold: (a, b) => `تعادل ${a} - ${b}… صمدت القلعة 🛡️`, lose: (a, b) => `الوحوش ضربت الأسوار ${b} مرات ودمّرت ${a} فقط… حاول مجددًا`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
     maze: { treasure: "كنز! 💰", locked: "باب مغلق! 🔒", ghost: "👻 بووو! -10", coin: "+10", total: n => `وجدت ${n} كنوز` },
     match: { you: "أنت", them: "الخصم", load: "يجهّز الاستاد…", rule: "✅✅ = هدف لك • ❌❌ = هدف للخصم", one: "إجابة صحيحة أخرى = هدف! ⚽", danger: "انتبه! خطأ آخر = هدف للخصم", goal: "هـــدف! ⚽", og: "هدف للخصم 😬", win: (a, b) => `فزت بالمباراة ${a} - ${b} 🏆`, draw: (a, b) => `تعادل ${a} - ${b} 🤝`, lose: (a, b) => `خسرت ${a} - ${b}… المباراة الجاية لك!`, off: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، واللعب مستمر بالنتيجة" },
@@ -10412,7 +10408,7 @@ const GM_TX = {
       match: { n: "Football Match", d: "A real match in a 3D stadium! Every two right answers in a row = a goal for your team; every two wrong answers in a row = a goal for the rivals.", tag: "Football", task: "⚽ Two right answers in a row = a goal for you", tip: "Choose the right answer" },
       race: { n: "Car Race", d: "A 3D race track! Every two right answers in a row = nitro and you pull ahead; every two wrong answers in a row = you spin and the rival pulls ahead.", tag: "Race", task: "🏎️ Two right answers in a row = nitro", tip: "Choose the right answer" },
       dribble: { n: "Dribble Stars", d: "Dribble past the defenders, collect stars, then score in the goal with the right answer — don't let them steal the ball!", tag: "Football", task: "⚽ Dribble into the correct answer's goal", tip: "Tap or drag to run • or use the arrows" },
-      hoops: { n: "Hoops Challenge", d: "A 3D basketball arena with a hoop for every answer! Pick the right hoop and press “Shoot” while the marker is in the green. 3 right baskets in a row = the ball is on fire 🔥", tag: "Basketball", task: "🏀 Shoot into the correct answer's hoop", tip: "Pick an answer, then press “Shoot” while the marker is in the green" },
+      hoops: { n: "Basketball Match", d: "A real basketball game in a 3D arena! Every right answer = a basket for your team, every wrong answer = a basket for the rivals, and the second right answer in a row = a three-pointer 🔥", tag: "Basketball", task: "🏀 Right answer = a basket for your team", tip: "Choose the right answer" },
       runner: { n: "Jungle Runner", d: "Run through the jungle, jump the logs, dodge the rocks, grab coins, then run through the door with the right answer!", tag: "Run", task: "🏃 Run to the correct answer's door", tip: "Swipe left/right to change lane • swipe up to jump" },
       shooter: { n: "Space Invaders", d: "Saucers are landing, each carrying an answer. Move your ship and laser the right saucer — and blast the meteors!", tag: "Space", task: "🛸 Laser the saucer with the correct answer", tip: "Drag to move the ship • Fire button or tap a saucer" },
       castle: { n: "Castle Guard", d: "A 3D castle with monsters marching on it! Every two right answers in a row = a cannon shot that destroys a monster; every two wrong answers in a row = a monster hits the walls.", tag: "Defence", task: "🏰 Two right answers in a row = a cannon shot", tip: "Choose the right answer" },
@@ -10421,7 +10417,7 @@ const GM_TX = {
     dribble: { goal: "GOAL! ⚽", miss: "Wrong goal! 🙈", steal: "Ball stolen! -10", star: "+10 ⭐", total: n => `You scored ${n} goals` },
     runner: { open: "Right door! 🎉", locked: "Locked door! 🔒", trip: "Tripped! -10", coin: "+5", jump: "⬆ Jump", dash: "⚡ Dash", total: n => `You opened ${n} doors` },
     shooter: { fire: "🔥 Fire", hit: "Hit! 💥", wrong: "Wrong saucer! ⚡", meteor: "+5", crash: "Meteor! -10", total: n => `You downed ${n} correct saucers` },
-    hoops: { you: "🏀 You", them: "Rivals", load: "Getting the arena ready…", rule: "Right basket = +2 for you • wrong basket = +2 for the rivals", go: "🏀 Shoot!", aim: "Press “Shoot” while the marker is in the green", in: "Basket! +2 🏀", three: "🔥 Three! +3", wrong: "Basket in the wrong answer… +2 for the rivals", short: "Too short! It hit the rim… shoot again", long: "Too strong! Off the backboard… shoot again", fire: "🔥 On fire! Your next right basket = 3 points", win: (a, b) => `You won the game ${a} - ${b} 🏆`, draw: (a, b) => `Draw ${a} - ${b} 🤝`, lose: (a, b) => `You lost ${a} - ${b}… try again 💪`, off: "3D view isn't available on this device; the game goes on with the score" },
+    hoops: { you: "Your team", them: "Rivals", load: "Getting the arena ready…", rule: "✅ = a basket for your team (+2) • ❌ = a basket for the rivals (+2)", one: "🔥 One more right answer = a three-pointer (+3)!", danger: "", wrong: "Basket for the rivals… +2", in: "Basket! +2 🏀", three: "🔥 Three! +3", rule0: "", go: "🏀 Shoot!", aim: "Press “Shoot” while the marker is in the green", in: "Basket! +2 🏀", three: "🔥 Three! +3", short: "Too short! It hit the rim… shoot again", long: "Too strong! Off the backboard… shoot again", fire: "🔥 On fire! Your next right basket = 3 points", win: (a, b) => `You won the game ${a} - ${b} 🏆`, draw: (a, b) => `Draw ${a} - ${b} 🤝`, lose: (a, b) => `You lost ${a} - ${b}… try again 💪`, off: "3D view isn't available on this device; the game goes on with the score" },
     castle: { you: "🎯 You", them: "Monsters 👾", load: "Getting the castle ready…", rule: "✅✅ = cannon shot • ❌❌ = a monster hits the wall", one: "One more right answer = cannon shot! 💥", danger: "Careful! One more mistake = a monster hits the wall", hit: "Direct hit! 💥", wall: "The monster hit the wall! 🧱", win: (a, b) => `Castle saved! ${a} monsters destroyed, ${b} hits taken 🏰`, hold: (a, b) => `Draw ${a} - ${b}… the castle held 🛡️`, lose: (a, b) => `The monsters hit the wall ${b} times and you destroyed only ${a}… try again`, off: "3D view isn't available on this device; the game goes on with the score" },
     maze: { treasure: "Treasure! 💰", locked: "Locked door! 🔒", ghost: "👻 Boo! -10", coin: "+10", total: n => `You found ${n} treasures` },
     match: { you: "You", them: "Rivals", load: "Getting the stadium ready…", rule: "✅✅ = your goal • ❌❌ = rivals' goal", one: "One more right answer = GOAL! ⚽", danger: "Careful! One more mistake = rivals' goal", goal: "GOAL! ⚽", og: "Rivals score 😬", win: (a, b) => `You won the match ${a} - ${b} 🏆`, draw: (a, b) => `Draw ${a} - ${b} 🤝`, lose: (a, b) => `You lost ${a} - ${b}… the next match is yours!`, off: "3D view isn't available on this device; the game goes on with the score" },
@@ -10567,11 +10563,12 @@ function gmArenaInit(s, kind) {
   const d = s.d; if (d.init) return; d.init = 1; d.me = 0; d.op = 0; d.cc = 0; d.wc = 0; d.done = 0;
   gmArenaLoad().then(ok => {
     const host = gm$("#ar3d"); if (GM.st !== s || !host) return;
-    if (!ok) { host.classList.add("off"); host.innerHTML = `<div class="ar-load off">${gt((kind === "foot" ? "match" : kind) + ".off")}</div>`; return; }
+    if (!ok) { host.classList.add("off"); host.innerHTML = `<div class="ar-load off">${gt((kind === "foot" ? "match" : kind === "bask" ? "hoops" : kind) + ".off")}</div>`; return; }
     try {
       window.ARENA_MUTE = !!GM.mute; ARENA.lang(LANGUI); ARENA.com(null); gmArenaStop();
       if (kind === "foot") d.eng = ARENA.foot(host, { lite: gmLite(), me: { t: "r", name: gt("match.you") } });
       else if (kind === "castle") d.eng = ARENA.castle(host, { lite: gmLite() });
+      else if (kind === "bask") d.eng = ARENA.bask(host, { lite: gmLite() });
       else if (kind === "hoops") { d.eng = ARENA.hoops(host, { lite: gmLite(), rtl: LANGUI !== "en" }); if (d.q) { d.eng.round(d.q.o.length, LETS(), GM_COLS); d.eng.score(d.me, d.op); d.eng.fire(s.streak >= 2); if (d.aim >= 0) d.eng.aim(d.aim); } }
       else { d.nQ = s.qs.length + Math.ceil(s.qs.length / 2); d.eng = ARENA.car(host, { n: d.nQ }, { lite: gmLite() }); gmRaceSync(s, false); }
       GM.eng = d.eng; const l = host.querySelector(".ar-load"); if (l) setTimeout(() => l.remove(), 400);
@@ -10800,25 +10797,20 @@ const GMG = {
   /* 🏀 3D basketball: a hoop for every answer — aim, time the power bar, shoot */
   hoops: {
     bg: () => `<div class="ar3d" id="ar3d"><div class="ar-load">🏀 ${gt("hoops.load")}</div></div>`,
-    round(ar, s, q) {
-      const d = s.d; d.q = q; d.aim = -1; d.miss = 0; d.fly = 0;
-      gmArenaInit(s, "hoops");
-      if (d.eng) { try { d.eng.round(q.o.length, LETS(), GM_COLS); d.eng.fire(s.streak >= 2); } catch (x) { } }
-      ar.innerHTML = `<div class="ar-wrap"><div class="ar-top"><div class="ar-bug"></div><div class="ar-rule"></div></div><div class="hp-shot" hidden><div class="hp-bar"><i class="hp-zone"></i><b class="hp-ndl"></b></div><button type="button" class="hp-go">${gt("hoops.go")}</button></div><div class="ar-opts ${gmGrid(q)}">${q.o.map((o, i) => gmOpt(q, i, "ar-card hp-card")).join("")}</div></div>`;
-      ar.querySelectorAll(".hp-card").forEach(b => { b.style.setProperty("--hc", GM_COLS[+b.dataset.opt % GM_COLS.length]); b.onclick = () => gmHoopAim(s, +b.dataset.opt); });
-      ar.querySelector(".hp-go").onclick = () => gmHoopShoot(s);
-      gmHoopPaint(ar, s);
-    },
-    key(e, s) { if (/^[1-5]$/.test(e.key)) { gmHoopAim(s, +e.key - 1); return true; } if (e.key === " " || e.key === "Enter") { if (s.d.aim >= 0) { gmHoopShoot(s); return true; } } return false; },
+    round(ar, s, q) { gmArenaInit(s, "bask"); gmArenaUI(ar, s, q, "hoops"); },
     async resolve(ar, s, k, ok, q) {
-      const d = s.d, e = d.eng; cancelAnimationFrame(GM.raf);
-      if (ok) { const p = s.streak >= 3 ? 3 : 2; d.me += p; gmBanner(ar, p === 3 ? gt("hoops.three") : gt("hoops.in")); } else { d.op += 2; gmBanner(ar, gt("hoops.wrong")); }
-      if (e) { try { e.result(k, ok); e.score(d.me, d.op); e.fire(s.streak >= 2); } catch (x) { } }
-      gmSnd(ok ? "win" : "lose"); gmHoopPaint(ar, s); await gmWait(1200);
-      if (s.i + 1 >= s.qs.length && e) { try { e.final(d.me > d.op ? "w" : d.me < d.op ? "l" : "d"); } catch (x) { } await gmWait(2400); }
+      const d = s.d, e = d.eng, t = ok ? "r" : "b", pts = ok && s.streak >= 2 ? 3 : 2;
+      if (ok) { d.me += pts; d.cc = 1; } else { d.op += pts; d.cc = 0; }
+      if (e) {
+        try { e.event(t, pts, ok ? gt("hoops.you") : ""); e.setScore({ r: d.me, b: d.op }); e.clock(Math.min(1, (s.i + 1) / s.qs.length)); } catch (x) { }
+        const t0 = Date.now(), want = ok ? d.me : d.op; while (GM.st === s && Date.now() - t0 < 6500) { let sh = null; try { sh = e._dbg.G.shown; } catch (x) { } if (!sh || sh[t] >= want) break; await gmWait(200); } await gmWait(300);
+      } else { gmBanner(ar, ok ? gt(pts === 3 ? "hoops.three" : "hoops.in") : gt("hoops.wrong")); await gmWait(900); }
+      gmSnd(ok ? "win" : "lose"); gmArenaPaint(ar, s, "hoops");
+      if (s.i + 1 >= s.qs.length && e) { const w = d.me > d.op ? "r" : d.me < d.op ? "b" : "d", t1 = Date.now(); while (GM.st === s && Date.now() - t1 < 10000) { try { e.final(w); if (e.done()) break; } catch (x) { break; } await gmWait(400); } await gmWait(2200); }
     },
     final(s) { const d = s.d; gmArenaStop(); return d.me > d.op ? { win: true, medal: "🏆", title: gt("hoops.win", d.me, d.op) } : d.me === d.op ? { win: false, medal: "🤝", title: gt("hoops.draw", d.me, d.op) } : { win: false, medal: "🏀", title: gt("hoops.lose", d.me, d.op) }; }
   },
+
 
   /* 🏎️ BoardPlus car race (three.js): two right in a row = nitro, two wrong in a row = a spin and the rival pulls ahead */
   race: {
