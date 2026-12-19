@@ -7383,7 +7383,11 @@ async function onAuth(u) {
   $("#app").innerHTML = `<p class="empty">${t("loading")}</p>`;
   try { USER = await BE.profile(u); }
   catch (e) { const msg = errText(e); USER = null; try { await BE.logout(); } catch (x) { } renderTop(); renderLogin(msg); return; }
-  progress = Object.assign({}, store.get("qs-progress-" + USER.uid, {}), USER.progress || {});
+  { const loc = store.get("qs-progress-" + USER.uid, {}) || {}, srv = USER.progress || {}; progress = {};
+    new Set([...Object.keys(loc), ...Object.keys(srv)]).forEach(k => { const a = Number(loc[k]), b = Number(srv[k]); progress[k] = k === "_lvl" ? (srv[k] != null ? srv[k] : loc[k]) : Math.max(isNaN(a) ? -1 : a, isNaN(b) ? -1 : b); });
+    store.set("qs-progress-" + USER.uid, progress);
+    /* progress kept only on this device (an earlier save that never reached the server) is uploaded now, so every account and device sees it */
+    if (USER.role === "student") { const miss = Object.keys(progress).filter(k => k !== "_lvl" && progress[k] > (isNaN(Number(srv[k])) ? -1 : Number(srv[k]))); if (miss.length) Promise.all(miss.map(k => BE.saveProgress(USER.uid, k, progress[k]))).then(() => { USER.progress = Object.assign({}, USER.progress, ...miss.map(k => ({ [k]: progress[k] }))); }).catch(e => console.warn("progress sync", e)); } }
   const lvs = allowedLevels(); let saved = store.get("qs-level", lvs[0]); try { const hl = HOST() && HOST().level && HOST().level(); if (hl) saved = hl; } catch (e) { }
   LEVEL = lvs.includes(saved) ? saved : lvs[0] || 1;
   document.documentElement.setAttribute("data-level", LEVEL);
@@ -7531,8 +7535,8 @@ async function record(r) {
   store.set("qs-progress-" + USER.uid, progress);
   if (USER.role !== "student") { r.saved = null; return; }
   try {
+    await Promise.all(Object.keys(upd).map(id => BE.saveProgress(USER.uid, id, upd[id])));
     await BE.saveAttempt({ uid: USER.uid, code: USER.code, name: USER.name || USER.code, level: LEVEL, lang: LANGUI, mode: r.mode, ideaIds: Object.keys(pi), perIdea: Object.fromEntries(Object.entries(pi).map(([k, v]) => [k, { c: v[0], t: v[1] }])), correct, total: r.qs.length, pct: Math.round(100 * correct / r.qs.length), secs: r.done.used, limit: r.total || null, atMs: Date.now() });
-    for (const id in upd) await BE.saveProgress(USER.uid, id, upd[id]);
     r.saved = true; MINE = null; if (USER.shareToken) syncShare(true);
   } catch (e) { r.saved = false; }
   if (VIEW === "result") { const s = $("#saveNote"); if (s) { s.textContent = r.saved ? t("saved") : t("saveFail"); s.className = "note " + (r.saved ? "okc" : "errc"); } }
@@ -10342,7 +10346,11 @@ async function onAuth(u) {
   $("#app").innerHTML = `<p class="empty">${t("loading")}</p>`;
   try { USER = await BE.profile(u); }
   catch (e) { const msg = errText(e); USER = null; try { await BE.logout(); } catch (x) { } renderTop(); renderLogin(msg); return; }
-  progress = Object.assign({}, store.get("qs-progress-" + USER.uid, {}), USER.progress || {});
+  { const loc = store.get("qs-progress-" + USER.uid, {}) || {}, srv = USER.progress || {}; progress = {};
+    new Set([...Object.keys(loc), ...Object.keys(srv)]).forEach(k => { const a = Number(loc[k]), b = Number(srv[k]); progress[k] = k === "_lvl" ? (srv[k] != null ? srv[k] : loc[k]) : Math.max(isNaN(a) ? -1 : a, isNaN(b) ? -1 : b); });
+    store.set("qs-progress-" + USER.uid, progress);
+    /* progress kept only on this device (an earlier save that never reached the server) is uploaded now, so every account and device sees it */
+    if (USER.role === "student") { const miss = Object.keys(progress).filter(k => k !== "_lvl" && progress[k] > (isNaN(Number(srv[k])) ? -1 : Number(srv[k]))); if (miss.length) Promise.all(miss.map(k => BE.saveProgress(USER.uid, k, progress[k]))).then(() => { USER.progress = Object.assign({}, USER.progress, ...miss.map(k => ({ [k]: progress[k] }))); }).catch(e => console.warn("progress sync", e)); } }
   const lvs = allowedLevels(); let saved = store.get("qs-level", lvs[0]); try { const hl = HOST() && HOST().level && HOST().level(); if (hl) saved = hl; } catch (e) { }
   LEVEL = lvs.includes(saved) ? saved : lvs[0] || 1;
   document.documentElement.setAttribute("data-level", LEVEL);
@@ -10490,8 +10498,8 @@ async function record(r) {
   store.set("qs-progress-" + USER.uid, progress);
   if (USER.role !== "student") { r.saved = null; return; }
   try {
+    await Promise.all(Object.keys(upd).map(id => BE.saveProgress(USER.uid, id, upd[id])));
     await BE.saveAttempt({ uid: USER.uid, code: USER.code, name: USER.name || USER.code, level: LEVEL, lang: LANGUI, mode: r.mode, ideaIds: Object.keys(pi), perIdea: Object.fromEntries(Object.entries(pi).map(([k, v]) => [k, { c: v[0], t: v[1] }])), correct, total: r.qs.length, pct: Math.round(100 * correct / r.qs.length), secs: r.done.used, limit: r.total || null, atMs: Date.now() });
-    for (const id in upd) await BE.saveProgress(USER.uid, id, upd[id]);
     r.saved = true; MINE = null; if (USER.shareToken) syncShare(true);
   } catch (e) { r.saved = false; }
   if (VIEW === "result") { const s = $("#saveNote"); if (s) { s.textContent = r.saved ? t("saved") : t("saveFail"); s.className = "note " + (r.saved ? "okc" : "errc"); } }
