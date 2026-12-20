@@ -7768,7 +7768,7 @@ function gmArenaInit(s, kind) {
   const d = s.d; if (d.init) return; d.init = 1; d.me = 0; d.op = 0; d.cc = 0; d.wc = 0; d.done = 0;
   gmArenaLoad().then(ok => {
     const host = gm$("#ar3d"); if (GM.st !== s || !host) return;
-    if (!ok) { host.classList.add("off"); host.innerHTML = `<div class="ar-load off">${gt((kind === "foot" ? "match" : kind === "bask" ? "hoops" : kind === "fort" ? "island" : kind) + ".off")}</div>`; return; }
+    if (!ok) { host.classList.add("off"); host.innerHTML = `<div class="ar-load off">${gt((kind === "foot" ? "match" : kind === "bask" ? "hoops" : kind === "fort" ? "island" : kind === "turbo" ? "rocket" : kind) + ".off")}</div>`; return; }
     try {
       window.ARENA_MUTE = !!GM.mute; ARENA.lang(LANGUI); ARENA.com(null); gmArenaStop();
       if (kind === "foot") d.eng = ARENA.foot(host, { lite: gmLite(), me: { t: "r", name: gt("match.you") } });
@@ -7776,6 +7776,7 @@ function gmArenaInit(s, kind) {
       else if (kind === "bask") d.eng = ARENA.bask(host, { lite: gmLite() });
       else if (kind === "fort") d.eng = ARENA.fort(host, { lite: gmLite() });
       else if (kind === "rocket") d.eng = ARENA.rocket(host, { lite: gmLite() });
+      else if (kind === "turbo") d.eng = ARENA.turbo(host, { lite: gmLite(), me: { t: "r", name: gt("rocket.you") } });
       else if (kind === "obby") d.eng = ARENA.obby(host, { lite: gmLite(), n: s.qs.length });
       else if (kind === "build") d.eng = ARENA.build(host, { lite: gmLite() });
       else if (kind === "plat") d.eng = ARENA.plat(host, { lite: gmLite(), n: s.qs.length });
@@ -7783,7 +7784,7 @@ function gmArenaInit(s, kind) {
       else if (kind === "hoops") { d.eng = ARENA.hoops(host, { lite: gmLite(), rtl: LANGUI !== "en" }); if (d.q) { d.eng.round(d.q.o.length, LETS(), GM_COLS); d.eng.score(d.me, d.op); d.eng.fire(s.streak >= 2); if (d.aim >= 0) d.eng.aim(d.aim); } }
       else { d.nQ = s.qs.length + Math.ceil(s.qs.length / 2); d.eng = ARENA.car(host, { n: s.qs.length + Math.ceil(s.qs.length / 2) }, { lite: gmLite() }); gmRaceSync(s, false); }
       GM.eng = d.eng; const l = host.querySelector(".ar-load"); if (l) setTimeout(() => l.remove(), 400);
-    } catch (e) { console.warn(e); host.classList.add("off"); host.innerHTML = `<div class="ar-load off">${gt((kind === "foot" ? "match" : kind === "bask" ? "hoops" : kind === "fort" ? "island" : kind) + ".off")}</div>`; }
+    } catch (e) { console.warn(e); host.classList.add("off"); host.innerHTML = `<div class="ar-load off">${gt((kind === "foot" ? "match" : kind === "bask" ? "hoops" : kind === "fort" ? "island" : kind === "turbo" ? "rocket" : kind) + ".off")}</div>`; }
   });
 }
 function gmSwimSync(s, fin) {
@@ -8046,20 +8047,21 @@ const GMG = {
   /* 🚀 rocket football: right answer = a goal for your team, wrong = a goal for the rivals, 2nd right in a row = a rocket goal worth two */
   rocket: {
     bg: () => `<div class="ar3d" id="ar3d"><div class="ar-load">🚀 ${gt("rocket.load")}</div></div>`,
-    round(ar, s, q) { gmArenaInit(s, "rocket"); gmArenaUI(ar, s, q, "rocket"); },
+    round(ar, s, q) { gmArenaInit(s, "turbo"); gmArenaUI(ar, s, q, "rocket"); },
     async resolve(ar, s, k, ok, q) {
       const d = s.d, e = d.eng, t = ok ? "r" : "b", pts = ok && s.streak >= 2 ? 2 : 1;
       if (ok) { d.me += pts; d.cc = 1; } else { d.op += 1; d.cc = 0; }
       if (e) {
-        try { e.event(t, pts, ok ? gt("rocket.you") : gt("rocket.them")); e.clock(Math.min(1, (s.i + 1) / s.qs.length)); } catch (x) { }
-        const want = (ok ? d.me : d.op), t0 = Date.now(); let base = null; try { base = e._dbg.G.shown[t]; } catch (x) { }
-        while (GM.st === s && Date.now() - t0 < 7000) { let sh = null; try { sh = e._dbg.G.shown[t]; } catch (x) { } if (sh == null || sh > base) break; await gmWait(200); } await gmWait(900);
-      } else await gmWait(700);
-      if (!e) gmBanner(ar, ok ? gt(pts > 1 ? "rocket.rocketg" : "rocket.in") : gt("rocket.miss")); gmSnd(ok ? "win" : "lose"); gmArenaPaint(ar, s, "rocket");
-      if (s.i + 1 >= s.qs.length && e) { const w = d.me > d.op ? "r" : d.me < d.op ? "b" : "d", t1 = Date.now(); while (GM.st === s && Date.now() - t1 < 10000) { try { e.final(w); if (e.done()) break; } catch (x) { break; } await gmWait(400); } }
+        try { if (ok) e.answer("r", "", true); else e.answer("b", gt("rocket.them")); e.setGoals({ r: d.me, b: d.op }); } catch (x) { }
+        const want = ok ? d.me : d.op, t0 = Date.now(); while (GM.st === s && Date.now() - t0 < 12000) { let sh = null; try { sh = e.shown(); } catch (x) { } if (!sh || sh[t] >= want) break; await gmWait(200); } await gmWait(700);
+        try { e.clock(Math.min(90, Math.round(90 * (s.i + 1) / s.qs.length))); } catch (x) { }
+      } else { gmBanner(ar, ok ? gt(pts > 1 ? "rocket.rocketg" : "rocket.in") : gt("rocket.miss")); await gmWait(800); }
+      gmSnd(ok ? "win" : "lose"); gmArenaPaint(ar, s, "rocket");
+      if (s.i + 1 >= s.qs.length && e) { const w = d.me > d.op ? "r" : d.me < d.op ? "b" : "d", t1 = Date.now(); while (GM.st === s && Date.now() - t1 < 10000) { try { e.final(w, { r: d.me, b: d.op }); if (e.done()) break; } catch (x) { break; } await gmWait(400); } await gmWait(2200); }
     },
     final(s) { const d = s.d; gmArenaStop(); return d.me > d.op ? { win: true, medal: "🏆", title: gt("rocket.win", d.me, d.op) } : d.me === d.op ? { win: false, medal: "🤝", title: gt("rocket.draw", d.me, d.op) } : { win: false, medal: "🚀", title: gt("rocket.lose", d.me, d.op) }; }
   },
+
 
   /* 🧱 obby race: right answer = your runner jumps an obstacle, wrong = the rival moves ahead, 2nd right in a row = a double jump */
   obby: {
@@ -10752,7 +10754,7 @@ function gmArenaInit(s, kind) {
   const d = s.d; if (d.init) return; d.init = 1; d.me = 0; d.op = 0; d.cc = 0; d.wc = 0; d.done = 0;
   gmArenaLoad().then(ok => {
     const host = gm$("#ar3d"); if (GM.st !== s || !host) return;
-    if (!ok) { host.classList.add("off"); host.innerHTML = `<div class="ar-load off">${gt((kind === "foot" ? "match" : kind === "bask" ? "hoops" : kind === "fort" ? "island" : kind) + ".off")}</div>`; return; }
+    if (!ok) { host.classList.add("off"); host.innerHTML = `<div class="ar-load off">${gt((kind === "foot" ? "match" : kind === "bask" ? "hoops" : kind === "fort" ? "island" : kind === "turbo" ? "rocket" : kind) + ".off")}</div>`; return; }
     try {
       window.ARENA_MUTE = !!GM.mute; ARENA.lang(LANGUI); ARENA.com(null); gmArenaStop();
       if (kind === "foot") d.eng = ARENA.foot(host, { lite: gmLite(), me: { t: "r", name: gt("match.you") } });
@@ -10760,6 +10762,7 @@ function gmArenaInit(s, kind) {
       else if (kind === "bask") d.eng = ARENA.bask(host, { lite: gmLite() });
       else if (kind === "fort") d.eng = ARENA.fort(host, { lite: gmLite() });
       else if (kind === "rocket") d.eng = ARENA.rocket(host, { lite: gmLite() });
+      else if (kind === "turbo") d.eng = ARENA.turbo(host, { lite: gmLite(), me: { t: "r", name: gt("rocket.you") } });
       else if (kind === "obby") d.eng = ARENA.obby(host, { lite: gmLite(), n: s.qs.length });
       else if (kind === "build") d.eng = ARENA.build(host, { lite: gmLite() });
       else if (kind === "plat") d.eng = ARENA.plat(host, { lite: gmLite(), n: s.qs.length });
@@ -10767,7 +10770,7 @@ function gmArenaInit(s, kind) {
       else if (kind === "hoops") { d.eng = ARENA.hoops(host, { lite: gmLite(), rtl: LANGUI !== "en" }); if (d.q) { d.eng.round(d.q.o.length, LETS(), GM_COLS); d.eng.score(d.me, d.op); d.eng.fire(s.streak >= 2); if (d.aim >= 0) d.eng.aim(d.aim); } }
       else { d.nQ = s.qs.length + Math.ceil(s.qs.length / 2); d.eng = ARENA.car(host, { n: s.qs.length + Math.ceil(s.qs.length / 2) }, { lite: gmLite() }); gmRaceSync(s, false); }
       GM.eng = d.eng; const l = host.querySelector(".ar-load"); if (l) setTimeout(() => l.remove(), 400);
-    } catch (e) { console.warn(e); host.classList.add("off"); host.innerHTML = `<div class="ar-load off">${gt((kind === "foot" ? "match" : kind === "bask" ? "hoops" : kind === "fort" ? "island" : kind) + ".off")}</div>`; }
+    } catch (e) { console.warn(e); host.classList.add("off"); host.innerHTML = `<div class="ar-load off">${gt((kind === "foot" ? "match" : kind === "bask" ? "hoops" : kind === "fort" ? "island" : kind === "turbo" ? "rocket" : kind) + ".off")}</div>`; }
   });
 }
 function gmSwimSync(s, fin) {
@@ -11030,20 +11033,21 @@ const GMG = {
   /* 🚀 rocket football: right answer = a goal for your team, wrong = a goal for the rivals, 2nd right in a row = a rocket goal worth two */
   rocket: {
     bg: () => `<div class="ar3d" id="ar3d"><div class="ar-load">🚀 ${gt("rocket.load")}</div></div>`,
-    round(ar, s, q) { gmArenaInit(s, "rocket"); gmArenaUI(ar, s, q, "rocket"); },
+    round(ar, s, q) { gmArenaInit(s, "turbo"); gmArenaUI(ar, s, q, "rocket"); },
     async resolve(ar, s, k, ok, q) {
       const d = s.d, e = d.eng, t = ok ? "r" : "b", pts = ok && s.streak >= 2 ? 2 : 1;
       if (ok) { d.me += pts; d.cc = 1; } else { d.op += 1; d.cc = 0; }
       if (e) {
-        try { e.event(t, pts, ok ? gt("rocket.you") : gt("rocket.them")); e.clock(Math.min(1, (s.i + 1) / s.qs.length)); } catch (x) { }
-        const want = (ok ? d.me : d.op), t0 = Date.now(); let base = null; try { base = e._dbg.G.shown[t]; } catch (x) { }
-        while (GM.st === s && Date.now() - t0 < 7000) { let sh = null; try { sh = e._dbg.G.shown[t]; } catch (x) { } if (sh == null || sh > base) break; await gmWait(200); } await gmWait(900);
-      } else await gmWait(700);
-      if (!e) gmBanner(ar, ok ? gt(pts > 1 ? "rocket.rocketg" : "rocket.in") : gt("rocket.miss")); gmSnd(ok ? "win" : "lose"); gmArenaPaint(ar, s, "rocket");
-      if (s.i + 1 >= s.qs.length && e) { const w = d.me > d.op ? "r" : d.me < d.op ? "b" : "d", t1 = Date.now(); while (GM.st === s && Date.now() - t1 < 10000) { try { e.final(w); if (e.done()) break; } catch (x) { break; } await gmWait(400); } }
+        try { if (ok) e.answer("r", "", true); else e.answer("b", gt("rocket.them")); e.setGoals({ r: d.me, b: d.op }); } catch (x) { }
+        const want = ok ? d.me : d.op, t0 = Date.now(); while (GM.st === s && Date.now() - t0 < 12000) { let sh = null; try { sh = e.shown(); } catch (x) { } if (!sh || sh[t] >= want) break; await gmWait(200); } await gmWait(700);
+        try { e.clock(Math.min(90, Math.round(90 * (s.i + 1) / s.qs.length))); } catch (x) { }
+      } else { gmBanner(ar, ok ? gt(pts > 1 ? "rocket.rocketg" : "rocket.in") : gt("rocket.miss")); await gmWait(800); }
+      gmSnd(ok ? "win" : "lose"); gmArenaPaint(ar, s, "rocket");
+      if (s.i + 1 >= s.qs.length && e) { const w = d.me > d.op ? "r" : d.me < d.op ? "b" : "d", t1 = Date.now(); while (GM.st === s && Date.now() - t1 < 10000) { try { e.final(w, { r: d.me, b: d.op }); if (e.done()) break; } catch (x) { break; } await gmWait(400); } await gmWait(2200); }
     },
     final(s) { const d = s.d; gmArenaStop(); return d.me > d.op ? { win: true, medal: "🏆", title: gt("rocket.win", d.me, d.op) } : d.me === d.op ? { win: false, medal: "🤝", title: gt("rocket.draw", d.me, d.op) } : { win: false, medal: "🚀", title: gt("rocket.lose", d.me, d.op) }; }
   },
+
 
   /* 🧱 obby race: right answer = your runner jumps an obstacle, wrong = the rival moves ahead, 2nd right in a row = a double jump */
   obby: {
