@@ -6390,7 +6390,7 @@ button.opt:hover:not([disabled]),.opts button:hover:not([disabled]){transform:tr
 .ar-top{display:flex;flex-direction:column;align-items:center;gap:6px}
 .ar-bug{display:flex;align-items:center;gap:10px;background:rgba(10,16,40,.82);color:#fff;border-radius:14px;padding:5px 14px;font:800 15px var(--f-body);box-shadow:0 8px 20px -8px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.15)}
 .ar-bug b{font-weight:900;font-size:24px;line-height:1.1;min-width:20px;text-align:center}
-.ar-bug .me b{color:#ff6b6b}.ar-bug .op b{color:#7cb3ff}.g-race .ar-bug .op b{color:#7cb3ff}
+.ar-bug .me b{color:#ff6b6b}.ar-bug.isl .me b{color:#4ade80}.ar-bug .op b{color:#7cb3ff}.g-race .ar-bug .op b{color:#7cb3ff}
 .ar-bug i{font-style:normal;opacity:.6}
 .ar-bug.pop{animation:arPop .45s cubic-bezier(.2,.9,.3,1.3)}
 @keyframes arPop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
@@ -7802,7 +7802,7 @@ function gmRaceSync(s, fin) {
   try { e.sync([{ sid: "me", name: gt("race.you"), col: "#e10600", idx: 0, prog: d.done + d.me, fin, me: true }, { sid: "cpu", name: "", col: "#1e5bff", idx: 1, prog: d.done + d.op, fin }]); } catch (x) { console.warn(x); }
 }
 function gmArenaPaint(ar, s, g) {
-  const d = s.d, b = ar.querySelector(".ar-bug"), r = ar.querySelector(".ar-rule"); if (!b) return;
+  const d = s.d, b = ar.querySelector(".ar-bug"), r = ar.querySelector(".ar-rule"); if (!b) return; b.classList.toggle("isl", g === "island");   // the island: your team is green
   b.innerHTML = `<span class="me">${gt(g + ".you")} <b>${d.me}</b></span><i>-</i><span class="op"><b>${d.op}</b> ${gt(g + ".them")}</span>`;
   r.className = "ar-rule" + (d.cc ? " hot" : d.wc ? " warn" : "");
   r.innerHTML = d.cc ? `✅ ${gt(g + ".one")}` : d.wc ? `❌ ${gt(g + ".danger")}` : gt(g + ".rule");
@@ -9824,7 +9824,7 @@ button.opt:hover:not([disabled]),.opts button:hover:not([disabled]){transform:tr
 .ar-top{display:flex;flex-direction:column;align-items:center;gap:6px}
 .ar-bug{display:flex;align-items:center;gap:10px;background:rgba(10,16,40,.82);color:#fff;border-radius:14px;padding:5px 14px;font:800 15px var(--f-body);box-shadow:0 8px 20px -8px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.15)}
 .ar-bug b{font-weight:900;font-size:24px;line-height:1.1;min-width:20px;text-align:center}
-.ar-bug .me b{color:#ff6b6b}.ar-bug .op b{color:#7cb3ff}.g-race .ar-bug .op b{color:#7cb3ff}
+.ar-bug .me b{color:#ff6b6b}.ar-bug.isl .me b{color:#4ade80}.ar-bug .op b{color:#7cb3ff}.g-race .ar-bug .op b{color:#7cb3ff}
 .ar-bug i{font-style:normal;opacity:.6}
 .ar-bug.pop{animation:arPop .45s cubic-bezier(.2,.9,.3,1.3)}
 @keyframes arPop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
@@ -10800,7 +10800,7 @@ function gmRaceSync(s, fin) {
   try { e.sync([{ sid: "me", name: gt("race.you"), col: "#e10600", idx: 0, prog: d.done + d.me, fin, me: true }, { sid: "cpu", name: "", col: "#1e5bff", idx: 1, prog: d.done + d.op, fin }]); } catch (x) { console.warn(x); }
 }
 function gmArenaPaint(ar, s, g) {
-  const d = s.d, b = ar.querySelector(".ar-bug"), r = ar.querySelector(".ar-rule"); if (!b) return;
+  const d = s.d, b = ar.querySelector(".ar-bug"), r = ar.querySelector(".ar-rule"); if (!b) return; b.classList.toggle("isl", g === "island");   // the island: your team is green
   b.innerHTML = `<span class="me">${gt(g + ".you")} <b>${d.me}</b></span><i>-</i><span class="op"><b>${d.op}</b> ${gt(g + ".them")}</span>`;
   r.className = "ar-rule" + (d.cc ? " hot" : d.wc ? " warn" : "");
   r.innerHTML = d.cc ? `✅ ${gt(g + ".one")}` : d.wc ? `❌ ${gt(g + ".danger")}` : gt(g + ".rule");
