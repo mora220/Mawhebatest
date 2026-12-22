@@ -3385,7 +3385,16 @@
       const gx = oppGoalX(t), c = rlc(rlTeam(t)), w = new T3.Color(0xffffff), y = Math.max(B.y, .4) + 1.2;
       for (let i = 0; i < (opt.lite ? 34 : 80); i++) { const a = Math.random() * Math.PI * 2, e = Math.random() * 1.2, s = rnd(9, 26); rlPart(gx, y, B.z, Math.cos(a) * Math.cos(e) * s, Math.sin(e) * s + 3, Math.sin(a) * Math.cos(e) * s, i % 4 ? c : w, rnd(.9, 1.6), rnd(1.2, 2.6), 14) }
       const r = RL2.ring; r.m.visible = true; r.t = 0; r.m.position.set(gx, .2, B.z); r.m.rotation.set(-Math.PI / 2, 0, 0); r.m.material.color.copy(c);
-      RL2.shake = 1.3; RL2.flash = .9; rlBoom(); 
+      RL2.shake = 1.3; RL2.flash = .9; rlBoom();
+      /* Rocket-League style goal explosion: a dome of light, the ball blown to pieces, cars thrown away from the goal, a moment of slow motion */
+      if (!RL2.shock) { const mk = (o, add) => { const m = new T3.Mesh(new T3.SphereGeometry(1, 40, 24), new T3.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: add ? T3.AdditiveBlending : T3.NormalBlending, depthWrite: false, toneMapped: false, side: T3.DoubleSide })); m.visible = false; scene.add(m); return m }; RL2.shock = { a: mk(0, 1), b: mk(0, 1), t: 9 } }
+      const sh = RL2.shock; sh.t = 0; [sh.a, sh.b].forEach(m => { m.visible = true; m.position.set(gx, .5, B.z) }); sh.a.material.color.copy(c); sh.b.material.color.set(0xffffff);
+      for (let i = 0; i < (opt.lite ? 6 : 14); i++) rlPart(gx + rnd(-1, 1), y + rnd(-1, 1), B.z + rnd(-1, 1), rnd(-2, 2), rnd(0, 3), rnd(-2, 2), i % 2 ? w : c, rnd(.35, .6), rnd(9, 16), 0);
+      for (let i = 0; i < (opt.lite ? 10 : 24); i++) { const a = Math.random() * Math.PI * 2, s = rnd(6, 16); rlPart(gx, y, B.z, Math.cos(a) * s, rnd(4, 14), Math.sin(a) * s, TBF.smoke, rnd(1.2, 2), rnd(2.5, 4.5), 4) }
+      if (RLS.big) { RLS.big.visible = false; RL2.ballGone = true }
+      const now0 = performance.now() / 1000;
+      RL2.cars.forEach(u => { const p = u.p, dx = p.x - gx, dz = p.z - B.z, d = Math.hypot(dx, dz) || 1; if (d > 30) return; const k = 1 - d / 30; u.blow = { vx: dx / d * (10 + 22 * k), vz: dz / d * (10 + 22 * k), vy: 7 + 15 * k, ox: 0, oz: 0, y: 0, a: 0, ax: rnd(-1, 1) * (5 + 6 * k), az: rnd(-1, 1) * (5 + 6 * k), rx: 0, rz: 0, t0: now0 } });
+      G.ts = .28; setTimeout(() => { if (G.phase === 'goal') G.ts = 1 }, 1100);
     }
     const TBF = { D: 1.0, T: Math.PI * 2, ax: new T3.Vector3(), q: new T3.Quaternion(), e: new T3.Euler(), v: new T3.Vector3(), c: new T3.Vector3(0, .72, 0), Y: new T3.Vector3(0, 1, 0), pv: new T3.Vector3(.98, 0, 0), w: new T3.Vector3(), smoke: new T3.Color(0x9aa1b2) };
     function rlSync2(dt) {
@@ -3404,6 +3413,8 @@
       if (RLS.big) { RLS.big.position.set(B.x, Math.max(B.y, .22) + 1.03, B.z); RLS.big.quaternion.copy(ball.quaternion) }
       RLS.pads.forEach((o, i) => { o.position.y = .9 + Math.sin(t * 2.4 + i) * .18; o.rotation.y = t });
       const ph = G.phase; if (ph === 'goal' && RL2.ph !== 'goal') rlBlast(G.cel ? G.cel.t : G.lastGoal || 'r');
+      if (RL2.shock && RL2.shock.t < 2) { const sh = RL2.shock; sh.t += dt; const u = Math.min(1, sh.t / 1.1), e = 1 - Math.pow(1 - u, 3); sh.a.scale.setScalar(1 + e * 19); sh.a.material.opacity = .55 * (1 - u); sh.b.scale.setScalar(1 + Math.min(1, sh.t / .35) * 7); sh.b.material.opacity = Math.max(0, .9 * (1 - sh.t / .35)); if (u >= 1) { sh.a.visible = sh.b.visible = false; sh.t = 9 } }
+      if (RL2.ballGone && ph !== 'goal' && RLS.big) { RL2.ballGone = false; RLS.big.visible = true }
       if (ph === 'shot' && RL2.ph !== 'shot' && G.attack && G.attack.p) { const sc = RL2.cars.find(c => c.p === G.attack.p); if (sc) { RL2.sc = sc; RL2.d0 = t; RL2.cut = true; sc.kick = t; sc.big = 1; sc.ft = 's'; sc.fs = Math.random() < .5 ? -1 : 1; rlWhoosh(.14) } }
       if (ph === 'goal' && RL2.ph !== 'goal') RL2.gT = t; if (ph !== 'shot' && ph !== 'goal') RL2.sc = null; RL2.ph = ph;
       let spSum = 0, nb = 0;
@@ -3411,6 +3422,11 @@
         const p = u.p, m = p.m; if (m.root.visible) m.root.visible = false;
         const fx = Math.sin(p.face), fz = Math.cos(p.face), sp = Math.hypot(p.vx || 0, p.vz || 0); spSum += sp;
         const cx = p.x - fx * 2.95, cz = p.z - fz * 2.95; u.root.position.set(cx, 0, cz); u.root.rotation.y = p.face;
+        if (u.blow) { const b = u.blow, bd = dt * (G.ts || 1); b.vy -= 24 * bd; b.ox += b.vx * bd; b.oz += b.vz * bd; b.y += b.vy * bd; b.vx *= 1 - bd * .9; b.vz *= 1 - bd * .9;
+          if (b.y <= 0) { b.y = 0; if (b.vy < -4) { b.vy = -b.vy * .35; b.vx *= .6; b.vz *= .6 } else b.vy = 0 }
+          if (b.y > 0) { b.rx += b.ax * bd; b.rz += b.az * bd } else { const T2 = Math.PI * 2; b.rx += (Math.round(b.rx / T2) * T2 - b.rx) * Math.min(1, bd * 8); b.rz += (Math.round(b.rz / T2) * T2 - b.rz) * Math.min(1, bd * 8) }
+          u.root.position.x = clamp(cx + b.ox, -X + 1, X - 1); u.root.position.z = clamp(cz + b.oz, -33, 33); u.root.position.y = b.y; u.root.rotation.x = b.rx; u.root.rotation.z = b.rz;
+          if (ph !== 'goal') { u.blow = null; u.root.position.y = 0; u.root.rotation.x = u.root.rotation.z = 0 } }
         u.wheels.forEach(w => { w.rotation.z -= sp * dt / .46 });
         const boost = sp > 5.2 || (ph === 'goal' && sp > 2) || (ph === 'shot' && G.attack && G.attack.p === p); if (boost) nb++;
         if (boost && !u.boost && t - RL2.wh > .7) { RL2.wh = t; rlWhoosh(.12) } u.boost = boost;
@@ -3691,6 +3707,7 @@
       if (G.cer && G.cer.p) { const c = G.cer.p; camPos.lerp(V3.set(c.x + Math.sin(t * .25) * 3, 2.6, c.z + 9), Math.min(1, dt * 1.5)); camLook.lerp(V3.set(0, 2.3, -5), Math.min(1, dt * 2)) }
       else if (G.phase === 'pen' && G.pen) { const gx = oppGoalX(G.pen.t), d = Math.sign(gx); camPos.lerp(V3.set(gx - d * 23, 3.4, 3.5), Math.min(1, dt * 1.6)); camLook.lerp(V3.set(gx, 1.1, 0), Math.min(1, dt * 2.5)) }
       else if (G.phase === 'var') { camPos.lerp(V3.set(REF.x + 3.5, 2.5, REF.z - 5.5), Math.min(1, dt * 2)); camLook.lerp(V3.set((REF.x + VARM.x) / 2, 1.5, (REF.z + VARM.z) / 2), Math.min(1, dt * 3)) }
+      else if (sq.rl && G.phase === 'goal' && RL2.gT && performance.now() / 1000 - RL2.gT < 1.9) { const gx = oppGoalX(G.cel ? G.cel.t : G.lastGoal || 'r'), sg = Math.sign(gx); camPos.lerp(V3.set(gx - sg * 24, 10, B.z * .5 + 20), Math.min(1, dt * 3)); camLook.lerp(V3.set(gx - sg * 2, 3, B.z * .6), Math.min(1, dt * 4)) }
       else if (sq.rl && RL2.sc && (G.phase === 'shot' || G.phase === 'goal')) { const f = RL2.sc.root.position, tt = performance.now() / 1000 - (RL2.d0 || 0), gl = G.phase === 'goal', k = Math.min(1, dt / Math.max(G.ts, .3) * 2.8);
         const cy = RL2.sc.body.position.y * 1.35, an = RL2.sc.p.face + Math.PI * (gl ? .8 : 1.12) + tt * (gl ? .5 : .18), r = gl ? 10 : 9, h = gl ? 6 + Math.sin(tt * .9) * .8 : 6.6 + cy * .6;
         V3.set(clamp(f.x + Math.sin(an) * r, -X + 1, X - 1), h, clamp(f.z + Math.cos(an) * r, -34, 34)); if (RL2.cut) camPos.copy(V3); else camPos.lerp(V3, k);
