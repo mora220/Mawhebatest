@@ -6230,6 +6230,7 @@ html.gm-open,html.gm-open body{overflow:hidden}
 /* 🗺️ maze */
 .g-maze{background:radial-gradient(800px 400px at 50% 0,#4c1d95 0,transparent 70%),#1e1b4b;--gc:#7c3aed}
 .gm-how{display:inline-block;margin-inline-start:8px;font:600 12px var(--f-body);color:#64748b}
+.gm-skip{float:inline-end;font:800 12px var(--f-display);color:#475569;background:#fff;border:1.5px solid #cbd5e1;border-radius:999px;padding:3px 12px;cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.08)}.gm-skip:hover{background:#f1f5f9;color:#1e293b;border-color:#94a3b8}.gm-skip:disabled{opacity:.45;cursor:default}
 .mz-walls{position:absolute;inset:0;pointer-events:none}
 .mz-3d{position:absolute;inset:0;z-index:0;display:block;pointer-events:none}
 .mz3d .mz-walls,.mz3d .mz-chest{display:none}
@@ -7935,9 +7936,16 @@ function gmHud(bump) {
 function gmRound() {
   const s = GM.st, q = s.qs[s.i], mis = gm$("#gmMis"), ar = gm$("#gmArena"), sh = gm$("#gmSheet");
   cancelAnimationFrame(GM.raf); s.busy = false; s.ready = false; sh.hidden = true; sh.innerHTML = "";
-  mis.innerHTML = `<span class="gm-task">${gt("games." + s.gid + ".task")}</span>${s.gid === "maze" ? `<span class="gm-how">${gt("games.maze.tip")}</span>` : ""}<div class="qtext">${q.q}</div>${q.f ? `<div class="qfig">${q.f}</div>` : ""}<div id="gmTr">${trHTML(q, null)}</div>`;
+  const canSkip = s.i + 1 < s.qs.length;
+  mis.innerHTML = `${canSkip ? `<button type="button" class="gm-skip" id="gmSkip" title="${LANGUI === "en" ? "Move this question to the end" : "انقل هذا السؤال إلى آخر اللعبة"}">${LANGUI === "en" ? "⏭ Skip for now" : "⏭ تخطَّ للآخر"}</button>` : ""}<span class="gm-task">${gt("games." + s.gid + ".task")}</span>${s.gid === "maze" ? `<span class="gm-how">${gt("games.maze.tip")}</span>` : ""}<div class="qtext">${q.q}</div>${q.f ? `<div class="qfig">${q.f}</div>` : ""}<div id="gmTr">${trHTML(q, null)}</div>`;
   mis.scrollTop = 0; gmLotKill(ar); ar.innerHTML = ""; ar.onclick = ar.onpointermove = ar.onpointerdown = ar.onpointerup = ar.onpointercancel = null;
+  const skb = gm$("#gmSkip"); if (skb) skb.onclick = gmSkip;
   s.G.round(ar, s, q); arabize(mis); arabize(ar); gmFit(ar); gmLots(ar); gmHud(); s.qT = Date.now();
+}
+/* skip: move the unanswered question to the end of the game (no score change, the streak stays) */
+function gmSkip() {
+  const s = GM.st; if (!s || s.over || s.busy || s.ans[s.i] != null || s.i + 1 >= s.qs.length) return;
+  gmSnd("tap"); s.qs.push(s.qs.splice(s.i, 1)[0]); s.ans.splice(s.i, 1); gmRound();
 }
 async function gmChoose(k) {
   const s = GM.st; if (!s || s.busy || s.ans[s.i] != null) return;
@@ -9648,6 +9656,7 @@ html.gm-open,html.gm-open body{overflow:hidden}
 /* 🗺️ maze */
 .g-maze{background:radial-gradient(800px 400px at 50% 0,#4c1d95 0,transparent 70%),#1e1b4b;--gc:#7c3aed}
 .gm-how{display:inline-block;margin-inline-start:8px;font:600 12px var(--f-body);color:#64748b}
+.gm-skip{float:inline-end;font:800 12px var(--f-display);color:#475569;background:#fff;border:1.5px solid #cbd5e1;border-radius:999px;padding:3px 12px;cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.08)}.gm-skip:hover{background:#f1f5f9;color:#1e293b;border-color:#94a3b8}.gm-skip:disabled{opacity:.45;cursor:default}
 .mz-walls{position:absolute;inset:0;pointer-events:none}
 .mz-3d{position:absolute;inset:0;z-index:0;display:block;pointer-events:none}
 .mz3d .mz-walls,.mz3d .mz-chest{display:none}
@@ -10925,9 +10934,16 @@ function gmHud(bump) {
 function gmRound() {
   const s = GM.st, q = s.qs[s.i], mis = gm$("#gmMis"), ar = gm$("#gmArena"), sh = gm$("#gmSheet");
   cancelAnimationFrame(GM.raf); s.busy = false; s.ready = false; sh.hidden = true; sh.innerHTML = "";
-  mis.innerHTML = `<span class="gm-task">${gt("games." + s.gid + ".task")}</span>${s.gid === "maze" ? `<span class="gm-how">${gt("games.maze.tip")}</span>` : ""}<div class="qtext">${q.q}</div>${q.f ? `<div class="qfig">${q.f}</div>` : ""}<div id="gmTr">${trHTML(q, null)}</div>`;
+  const canSkip = s.i + 1 < s.qs.length;
+  mis.innerHTML = `${canSkip ? `<button type="button" class="gm-skip" id="gmSkip" title="${LANGUI === "en" ? "Move this question to the end" : "انقل هذا السؤال إلى آخر اللعبة"}">${LANGUI === "en" ? "⏭ Skip for now" : "⏭ تخطَّ للآخر"}</button>` : ""}<span class="gm-task">${gt("games." + s.gid + ".task")}</span>${s.gid === "maze" ? `<span class="gm-how">${gt("games.maze.tip")}</span>` : ""}<div class="qtext">${q.q}</div>${q.f ? `<div class="qfig">${q.f}</div>` : ""}<div id="gmTr">${trHTML(q, null)}</div>`;
   mis.scrollTop = 0; gmLotKill(ar); ar.innerHTML = ""; ar.onclick = ar.onpointermove = ar.onpointerdown = ar.onpointerup = ar.onpointercancel = null;
+  const skb = gm$("#gmSkip"); if (skb) skb.onclick = gmSkip;
   s.G.round(ar, s, q); arabize(mis); arabize(ar); gmFit(ar); gmLots(ar); gmHud(); s.qT = Date.now();
+}
+/* skip: move the unanswered question to the end of the game (no score change, the streak stays) */
+function gmSkip() {
+  const s = GM.st; if (!s || s.over || s.busy || s.ans[s.i] != null || s.i + 1 >= s.qs.length) return;
+  gmSnd("tap"); s.qs.push(s.qs.splice(s.i, 1)[0]); s.ans.splice(s.i, 1); gmRound();
 }
 async function gmChoose(k) {
   const s = GM.st; if (!s || s.busy || s.ans[s.i] != null) return;
