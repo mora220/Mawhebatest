@@ -3658,7 +3658,7 @@
     function trkLabel(T) {
       const col = TEAMS[T.p.t] ? TEAMS[T.p.t].c : '#20e3ff', d = document.createElement('div');
       d.style.cssText = `position:absolute;left:50%;top:13%;transform:translateX(-50%) scale(.6);opacity:0;transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .25s;padding:8px 22px;border-radius:14px;background:rgba(8,12,28,.78);color:#fff;font:900 clamp(16px,3.2vw,26px)/1.15 system-ui,sans-serif;letter-spacing:2px;border:2px solid ${col};box-shadow:0 0 22px ${col};z-index:40;pointer-events:none;text-align:center;font-style:italic`;
-      d.innerHTML = `${T.tr.en}!` + (LANG === 'en' ? '' : `<small style="display:block;font-size:.55em;letter-spacing:0;font-style:normal;opacity:.9">${T.tr.ar}</small>`);
+      d.innerHTML = `<span dir="ltr" style="unicode-bidi:isolate">${T.tr.en}!</span>` + (LANG === 'en' ? '' : `<small style="display:block;font-size:.55em;letter-spacing:0;font-style:normal;opacity:.9">${T.tr.ar}</small>`);
       host.appendChild(d); requestAnimationFrame(() => { d.style.opacity = 1; d.style.transform = 'translateX(-50%) scale(1)' }); setTimeout(() => { d.style.opacity = 0 }, 2300); setTimeout(() => d.remove(), 2700);
     }
     function trkStart(p, scores) {
