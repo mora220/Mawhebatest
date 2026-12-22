@@ -5332,7 +5332,7 @@ window.FX=(function(){
     endAsk(){const s=F.secs[F.sec],bl=s.keys.filter(k=>F.ans[k]===undefined).length;
       modal(F.sec<3?X('إنهاء القسم؟','End this section?'):X('إنهاء الاختبار؟','End the test?'),(bl?X(`لديك <b>${bl}</b> سؤال بلا إجابة. `,`You have <b>${bl}</b> unanswered question(s). `):'')+X('لن تستطيع الرجوع لهذا القسم بعد إنهائه.','You cannot return to this section afterwards.'),[[X('نعم، إنهاء','Yes, end'),'red',()=>{clearInterval(tm);endSec();}],[X('رجوع','Go back'),'pri']]);},
     print(){let pc=document.getElementById('printcert');if(!pc){pc=document.createElement('div');pc.id='printcert';document.body.appendChild(pc);}pc.dir=t().dir;pc.innerHTML=cert();try{window.print()}catch(e){}},
-    answers(){drawAnswers();},result(){drawResult();},again(){open();},home(){close();}
+    answers(){drawAnswers();},mistakes(){drawAnswers(true);},result(){drawResult();},again(){open();},home(){close();}
   };
 
   /* ---------- scoring: 1000–2000 on the Mawhiba-style scale ---------- */
@@ -5393,20 +5393,20 @@ window.FX=(function(){
       ${aspTable(R)}
       <p style="color:#55607a;font-size:14px">${X(`الوقت المستغرق: <b dir="ltr">${mmss(F.used)}</b> · صحيحة ${R.right} · خاطئة ${R.wrong} · بلا إجابة ${R.blank}${F.exits?` · مرات الخروج من شاشة الاختبار ${F.exits}`:''}`,`Time used: <b dir="ltr">${mmss(F.used)}</b> · correct ${R.right} · wrong ${R.wrong} · blank ${R.blank}${F.exits?` · times the test screen was left ${F.exits}`:''}`)}</p>
       <p id="fxSync" style="font-size:14px;color:#146c43"></p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0 18px"><button type="button" class="fx-b gold" data-fx="print">${X('طباعة الشهادة / حفظ PDF','Print certificate / save PDF')}</button><button type="button" class="fx-b pri" data-fx="answers">${X('مراجعة الإجابات والشرح','Review answers & explanations')}</button><button type="button" class="fx-b" data-fx="again">${X('اختبار جديد','New test')}</button><button type="button" class="fx-b" data-fx="home">${X('الرئيسية','Home')}</button></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0 18px"><button type="button" class="fx-b gold" data-fx="print">${X('طباعة الشهادة / حفظ PDF','Print certificate / save PDF')}</button><button type="button" class="fx-b pri" data-fx="answers">${X('مراجعة الإجابات والشرح','Review answers & explanations')}</button>${R.wrong+R.blank?`<button type="button" class="fx-b" data-fx="mistakes" style="background:#dc3545;color:#fff">${X(`❌ أخطائي (${R.wrong+R.blank})`,`❌ My mistakes (${R.wrong+R.blank})`)}</button>`:''}<button type="button" class="fx-b" data-fx="again">${X('اختبار جديد','New test')}</button><button type="button" class="fx-b" data-fx="home">${X('الرئيسية','Home')}</button></div>
       ${cert()}
     </div></div>`;
     syncNote();
   }
-  function drawAnswers(){
-    let h='';
-    F.secs.forEach((s,si)=>{h+=`<h3>${sn(si)}</h3>`;
-      s.keys.forEach((k,i)=>{const q=item(k).q,Lq=L_(q),a=F.ans[k],ok=a===q.ans;
+  function drawAnswers(only){
+    let h='',cnt=0;
+    F.secs.forEach((s,si)=>{const ks=only?s.keys.filter(k=>F.ans[k]!==item(k).q.ans):s.keys;if(!ks.length)return;cnt+=ks.length;h+=`<h3>${sn(si)}</h3>`;
+      s.keys.forEach((k,i)=>{const q=item(k).q,Lq=L_(q),a=F.ans[k],ok=a===q.ans;if(only&&ok)return;
         h+=`<div class="fx-rev"><div class="h"><span>${X('السؤال','Question')} ${i+1}</span><span style="color:#55607a;font-weight:500">${an(item(k).asp)}</span><span class="${a===undefined?'blb':ok?'okb':'nob'}">${a===undefined?X('بلا إجابة','Blank'):ok?X('✓ صحيحة','✓ Correct'):X('✗ خاطئة','✗ Wrong')}</span></div>
           <div class="fx-stem">${Lq.pass?`<div class="passage">${Lq.pass}</div>`:''}<p>${q.html?Lq.q:esc(Lq.q)}</p>${Lq.fig?`<div class="fig">${Lq.fig}</div>`:''}</div>
           <div class="fx-opts ${q.figOpts?'grid':''}">${q.order.map((o,pos)=>`<div class="fx-opt ${pos===q.ans?'ok':a===pos?'no':''}"><span class="L">${t().let[pos]}</span><span class="c">${q.figOpts?Lq.o[o]:esc(Lq.o[o])}</span></div>`).join('')}</div>
           ${Lq.e?`<div class="ex"><b>${X('التوضيح','Explanation')}:</b> ${Lq.e}</div>`:''}</div>`;});});
-    el.innerHTML=top(`${lvName(F.lv)} · ${esc(F.name)}`)+`<div class="fx-body"><div class="fx-card"><h2>${X('مراجعة الإجابات','Answer review')}</h2>${h}</div></div><div class="fx-bot"><button type="button" class="fx-b pri" data-fx="result">${X('رجوع للنتيجة','Back to the result')}</button></div>`;
+    el.innerHTML=top(`${lvName(F.lv)} · ${esc(F.name)}`)+`<div class="fx-body"><div class="fx-card"><h2>${only?X(`❌ أخطائي (${cnt})`,`❌ My mistakes (${cnt})`):X('مراجعة الإجابات','Answer review')}</h2>${only&&!cnt?`<p>${X('لا توجد أخطاء 🎉','No mistakes 🎉')}</p>`:''}${h}</div></div><div class="fx-bot"><button type="button" class="fx-b pri" data-fx="result">${X('رجوع للنتيجة','Back to the result')}</button></div>`;
   }
 
   /* ---------- leaving the test screen: the open question is replaced and the exits are counted (no penalty) ---------- */
