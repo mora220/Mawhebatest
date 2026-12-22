@@ -5477,7 +5477,20 @@ A.onAuthStateChanged(auth,async user=>{
     b.textContent = en ? '🔄 A newer version is available · Update' : '🔄 نسخة أحدث متاحة · تحديث';
     b.style.cssText = 'position:fixed;left:14px;bottom:14px;z-index:2147483000;border:0;border-radius:99px;padding:10px 16px;background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;font:800 14px Tahoma,Arial,sans-serif;box-shadow:0 8px 22px -8px rgba(0,0,0,.6);cursor:pointer;animation:updIn .4s ease-out';
     var st = document.createElement('style'); st.textContent = '@keyframes updIn{from{transform:translateY(30px);opacity:0}}'; document.head.appendChild(st);
-    b.onclick = function () { location.reload(); }; document.body.appendChild(b);
+    b.title = en ? 'Drag to move · tap to update' : 'اسحبه لتحريكه · اضغط للتحديث';
+    b.style.touchAction = 'none'; b.style.userSelect = 'none'; b.style.webkitUserSelect = 'none';
+    b.insertAdjacentHTML('afterbegin', '<span aria-hidden="true" style="opacity:.7;margin-inline-end:8px;letter-spacing:-2px;cursor:grab">⋮⋮</span>');
+    document.body.appendChild(b);
+    /* floating: drag it anywhere (the spot is remembered); a tap without moving refreshes */
+    function put(x, y) { var w = b.offsetWidth, h = b.offsetHeight; x = Math.max(6, Math.min(innerWidth - w - 6, x)); y = Math.max(6, Math.min(innerHeight - h - 6, y)); b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.bottom = 'auto'; b.style.right = 'auto'; return [x, y]; }
+    try { var sv = JSON.parse(localStorage.getItem('updPillPos') || 'null'); if (sv) put(sv[0] * innerWidth, sv[1] * innerHeight); } catch (e) { }
+    var dn = null, moved = false;
+    b.addEventListener('pointerdown', function (e) { var r = b.getBoundingClientRect(); dn = { x: e.clientX, y: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top }; moved = false; try { b.setPointerCapture(e.pointerId); } catch (er) { } });
+    b.addEventListener('pointermove', function (e) { if (!dn) return; if (!moved && Math.hypot(e.clientX - dn.x, e.clientY - dn.y) < 6) return; moved = true; b.style.cursor = 'grabbing'; b.style.animation = 'none'; put(e.clientX - dn.ox, e.clientY - dn.oy); });
+    function up() { if (!dn) return; dn = null; b.style.cursor = 'pointer'; if (moved) { var r = b.getBoundingClientRect(); try { localStorage.setItem('updPillPos', JSON.stringify([r.left / innerWidth, r.top / innerHeight])); } catch (e) { } } }
+    b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+    b.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; return; } location.reload(); });
+    addEventListener('resize', function () { if (b.style.top) { var r = b.getBoundingClientRect(); put(r.left, r.top); } });
   }
   function check() {
     sig().then(function (s) {
