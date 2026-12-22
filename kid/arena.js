@@ -1904,7 +1904,7 @@
     const muteHook = { re() { Object.keys(loops).forEach(n => lset(n, loops[n].want, .2)) } }; BEDS.add(muteHook);
     const play = (n, v = 1, o) => { try { return sndPlay(n, v * VL, o) } catch (e) { return null } };
     const water = (dur, v) => { if (!A) return; try { const t0 = A.currentTime, len = Math.ceil(A.sampleRate * dur), b = A.createBuffer(1, len, A.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (.6 + .4 * Math.sin(i / 900)); const s = A.createBufferSource(); s.buffer = b; const f = A.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600; f.Q.value = .6; const g = A.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v * VL, t0 + .25); g.gain.setValueAtTime(v * VL, t0 + dur - .4); g.gain.linearRampToValueAtTime(0, t0 + dur); s.connect(f).connect(g).connect(sndOut(A)); s.start(t0); s.stop(t0 + dur) } catch (e) {} };
-    ['ft_shot', 'ft_zap', 'ft_splat', 'ft_pop', 'ft_win'].forEach(n => { try { sndLoad(n) } catch (e) {} });
+    ['ft_shot', 'ft_zap', 'ft_splat', 'ft_pop', 'ft_win', 'ft_laugh1', 'ft_laugh2', 'ft_laugh3'].forEach(n => { try { sndLoad(n) } catch (e) {} });
     loop('ft_music', .22 * VL); loop('ft_wind', .08 * VL);
 
     /* ---------- game state ---------- */
@@ -1950,7 +1950,7 @@
       paintTo(tg, team, info.lvl); if (G.mark[team] && G.mark[team].p === tg) ringLvl(team);
       if (info.done) {
         spray(tg.x, 1.4, tg.z, dropM[team], lite ? 16 : 30, 4, 4.5); decal(tg.x, tg.z, team, 1.8); decal(tg.x + rnd(-1, 1), tg.z + rnd(-1, 1), team, 1.1); play('ft_pop', .7);
-        { const lt = performance.now(); if (!G.lLaugh || lt - G.lLaugh > 1500) { G.lLaugh = lt; setTimeout(() => { if (alive) try { FX.laugh(lite ? .16 : .22, rnd(.92, 1.12)) } catch (e) {} }, 300) } }
+        { const lt = performance.now(); if (!G.lLaugh || lt - G.lLaugh > 1500) { G.lLaugh = lt; setTimeout(() => { if (alive) try { play('ft_laugh' + (1 + Math.floor(Math.random() * 3)), .85, { rate: rnd(.95, 1.08) }) || FX.laugh(lite ? .16 : .22, rnd(.92, 1.12)) } catch (e) {} }, 300) } }
         G.slow = { t: tNow, p: tg }; tg.state = 'hit'; tg.st = tNow; G.sc[team]++; if (opt.onScore) try { opt.onScore(team, tg === MEP, G.sc) } catch (e) {}
         banner(info.streak > 1 ? `🔥 سلسلة ×${info.streak}` : '🎨 تلوين كامل!', info.name ? `${esc(info.name)} كمّل تلوين لاعب من ${TM[other(team)].n}` : `${TM[team].n} لوّن لاعب بالكامل`, TM[team].c);
       }
