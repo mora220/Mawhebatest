@@ -5169,7 +5169,7 @@ window.FX=(function(){
       o.MODELS.forEach(m=>{const lv=/X/.test(m.p)?1:/Y/.test(m.p)?2:/Z/.test(m.p)?3:0;
         (o.B[m.n]||[]).forEach((r,i)=>{const ex=r[4]||{},e=(o.BE[m.n]||[])[i]||[],ee=e[4]||{},qid=id++,rr=(((qid*2654435761)>>>0)>>>7)%4,order=[0,1,2,3].map(k=>(k+rr)%4);
           if(!lv||!r[2]||r[2].length!==4)return;
-          out.push({key:'x'+qid,lv,q:{p:m.p,figOpts:!!ex.figOpts,html:!!ex.html,ar:{skill:r[0],q:r[1],o:r[2],e:r[3],fig:ex.fig,pass:ex.pass},en:{skill:e[0]||r[0],q:e[1]||r[1],o:e[2]||r[2],e:e[3]||r[3],fig:ee.fig||o.enFig(ex.fig),pass:ee.pass||ex.pass},order,ans:order.indexOf(0)}});});});
+          out.push({key:'x'+qid,lv,m:m.n,q:{p:m.p,figOpts:!!ex.figOpts,html:!!ex.html,ar:{skill:r[0],q:r[1],o:r[2],e:r[3],fig:ex.fig,pass:ex.pass},en:{skill:e[0]||r[0],q:e[1]||r[1],o:e[2]||r[2],e:e[3]||r[3],fig:ee.fig||o.enFig(ex.fig),pass:ee.pass||ex.pass},order,ans:order.indexOf(0)}});});});
       extraOK=true;return out;
     }catch(e){console.warn('FX: extra bank not loaded',e);return [];}
   }
@@ -5181,8 +5181,11 @@ window.FX=(function(){
       BANK={all,by:Object.fromEntries(all.map(it=>[it.key,it]))};return BANK;});
     return bankP;
   }
-  const L_=(q,l)=>q[l||lang||'ar'];
-  const pool=lv=>BANK.all.filter(it=>it.lv===lv);
+  /* one-day special (30 Dec 2026, Riyadh time): student code 11, level 1 → only «التجميعات» questions, shown in English, never one he already met */
+  const SPEC=lv=>who()==='11'&&(lv||(F&&F.lv)||st.level)===1&&(()=>{try{return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Riyadh'})==='2026-12-30'}catch(e){return false}})();
+  const xmKey=()=>`mr_fx_xm_${who()}`;
+  const L_=(q,l)=>q[l||(SPEC()?'en':lang)||'ar'];
+  const pool=lv=>{const xm=SPEC(lv)?new Set(LS.get(xmKey(),[])):null;return BANK.all.filter(it=>it.lv===lv&&(!xm||(it.key[0]==='x'&&!xm.has(it.m))));};
 
   /* ---------- no repeats until the whole bank is done ---------- */
   const seenKey=lv=>`mr_fx_seen_${who()}_${lv}`;
@@ -5190,7 +5193,7 @@ window.FX=(function(){
     if(!st.kid||!st.user||st.user.role==='admin'||!window.RG||!window.RG.exResults)return;
     try{const rs=await Promise.race([window.RG.exResults(String(st.kid.code)),new Promise((_,j)=>setTimeout(()=>j(new Error('slow')),6000))]);
       const s=new Set(LS.get(seenKey(lv),[]));let best=0,n=0;
-      rs.forEach(r=>{if(r&&r.fx&&r.level===lv){n++;best=Math.max(best,r.score||0);(r.fxKeys||[]).forEach(k=>s.add(k));}});
+      const xm=new Set();rs.forEach(r=>{if(r&&!r.fx&&+r.model>=100)xm.add(+r.model);if(r&&r.fx&&r.level===lv){n++;best=Math.max(best,r.score||0);(r.fxKeys||[]).forEach(k=>s.add(k));}});LS.set(xmKey(),[...xm]);
       LS.set(seenKey(lv),[...s]);const h=LS.get(histKey(lv),{n:0,best:0});LS.set(histKey(lv),{n:Math.max(h.n,n),best:Math.max(h.best,best)});
     }catch(e){console.warn('FX seen',e);}
   }
@@ -5199,7 +5202,8 @@ window.FX=(function(){
     const per=CFG[lv].n/4;let seen=new Set(LS.get(seenKey(lv),[]));const P=pool(lv),secs=[0,1,2,3].map(()=>({keys:[]}));
     ASP.forEach((a,ai)=>{
       const all=P.filter(it=>it.asp===a);let fresh=shuf(all.filter(it=>!seen.has(it.key))),take=fresh.slice(0,per);
-      if(take.length<per){all.forEach(it=>seen.delete(it.key));const got=new Set(take.map(it=>it.key));take=take.concat(shuf(all.filter(it=>!got.has(it.key))).slice(0,per-take.length));}
+      if(take.length<per&&SPEC(lv)){const got=new Set([...take.map(it=>it.key),...secs.flatMap(x=>x.keys)]);take=take.concat(shuf(P.filter(it=>!seen.has(it.key)&&!got.has(it.key))).slice(0,per-take.length));}   /* special day: fill from other parts, never repeat */
+      if(take.length<per&&!SPEC(lv)){all.forEach(it=>seen.delete(it.key));const got=new Set(take.map(it=>it.key));take=take.concat(shuf(all.filter(it=>!got.has(it.key))).slice(0,per-take.length));}
       take.forEach(it=>seen.add(it.key));
       /* spread this aspect evenly over the four sections (extra ones rotate so every section has the same size) */
       const base=Math.floor(take.length/4),extra=take.length-base*4;let p=0;
@@ -5300,8 +5304,8 @@ window.FX=(function(){
       <div class="fx-bar"><i style="width:${(F.cur+1)/n*100}%"></i></div>
       <div class="fx-body" id="fxBody"><div class="fx-card fx-q">${wm()}
         <div class="fx-qh"><b>${X('السؤال','Question')} ${F.cur+1}</b><button type="button" class="fx-flag" data-fx="flag" aria-pressed="${!!F.flag[key]}">⚑ ${F.flag[key]?X('مميّز للمراجعة','Flagged for review'):X('تمييز للمراجعة','Flag for review')}</button></div>
-        <div class="fx-stem">${Lq.pass?`<div class="passage"><b>${t().readLbl}</b>${Lq.pass}</div>`:''}<p>${q.html?Lq.q:esc(Lq.q)}</p>${Lq.fig?`<div class="fig">${Lq.fig}</div>`:''}${typeof trBoxHTML==='function'?trBoxHTML(q,key):''}</div>
-        <div class="fx-opts ${q.figOpts?'grid':''}" role="radiogroup">${q.order.map((k,pos)=>`<button type="button" class="fx-opt" role="radio" data-fx="pick" data-p="${pos}" aria-checked="${a===pos}"><span class="r"></span><span class="L">${t().let[pos]}</span><span class="c">${q.figOpts?Lq.o[k]:esc(Lq.o[k])}</span></button>`).join('')}</div>
+        <div class="fx-stem"${SPEC()?' dir="ltr"':''}>${Lq.pass?`<div class="passage"><b>${t().readLbl}</b>${Lq.pass}</div>`:''}<p>${q.html?Lq.q:esc(Lq.q)}</p>${Lq.fig?`<div class="fig">${Lq.fig}</div>`:''}${typeof trBoxHTML==='function'?trBoxHTML(q,key):''}</div>
+        <div class="fx-opts ${q.figOpts?'grid':''}" role="radiogroup"${SPEC()?' dir="ltr"':''}>${q.order.map((k,pos)=>`<button type="button" class="fx-opt" role="radio" data-fx="pick" data-p="${pos}" aria-checked="${a===pos}"><span class="r"></span><span class="L">${(SPEC()?'ABCD':t().let)[pos]}</span><span class="c">${q.figOpts?Lq.o[k]:esc(Lq.o[k])}</span></button>`).join('')}</div>
       </div></div>
       <div class="fx-bot"><button type="button" class="fx-b" data-fx="prev" ${F.cur===0?'disabled':''}>${X('السابق','Previous')}</button><button type="button" class="fx-b pri" data-fx="next">${F.cur<n-1?X('التالي','Next'):X('مراجعة القسم','Review section')}</button><span class="fx-sp"></span><button type="button" class="fx-b" data-fx="rev">${X('مراجعة','Review')}</button><button type="button" class="fx-b red" data-fx="endAsk">${F.sec<3?X('إنهاء القسم','End section'):X('إنهاء الاختبار','End test')}</button></div>`;
   }
@@ -5403,8 +5407,8 @@ window.FX=(function(){
     F.secs.forEach((s,si)=>{const ks=only?s.keys.filter(k=>F.ans[k]!==item(k).q.ans):s.keys;if(!ks.length)return;cnt+=ks.length;h+=`<h3>${sn(si)}</h3>`;
       s.keys.forEach((k,i)=>{const q=item(k).q,Lq=L_(q),a=F.ans[k],ok=a===q.ans;if(only&&ok)return;
         h+=`<div class="fx-rev"><div class="h"><span>${X('السؤال','Question')} ${i+1}</span><span style="color:#55607a;font-weight:500">${an(item(k).asp)}</span><span class="${a===undefined?'blb':ok?'okb':'nob'}">${a===undefined?X('بلا إجابة','Blank'):ok?X('✓ صحيحة','✓ Correct'):X('✗ خاطئة','✗ Wrong')}</span></div>
-          <div class="fx-stem">${Lq.pass?`<div class="passage">${Lq.pass}</div>`:''}<p>${q.html?Lq.q:esc(Lq.q)}</p>${Lq.fig?`<div class="fig">${Lq.fig}</div>`:''}</div>
-          <div class="fx-opts ${q.figOpts?'grid':''}">${q.order.map((o,pos)=>`<div class="fx-opt ${pos===q.ans?'ok':a===pos?'no':''}"><span class="L">${t().let[pos]}</span><span class="c">${q.figOpts?Lq.o[o]:esc(Lq.o[o])}</span></div>`).join('')}</div>
+          <div class="fx-stem"${SPEC()?' dir="ltr"':''}>${Lq.pass?`<div class="passage">${Lq.pass}</div>`:''}<p>${q.html?Lq.q:esc(Lq.q)}</p>${Lq.fig?`<div class="fig">${Lq.fig}</div>`:''}</div>
+          <div class="fx-opts ${q.figOpts?'grid':''}"${SPEC()?' dir="ltr"':''}>${q.order.map((o,pos)=>`<div class="fx-opt ${pos===q.ans?'ok':a===pos?'no':''}"><span class="L">${(SPEC()?'ABCD':t().let)[pos]}</span><span class="c">${q.figOpts?Lq.o[o]:esc(Lq.o[o])}</span></div>`).join('')}</div>
           ${Lq.e?`<div class="ex"><b>${X('التوضيح','Explanation')}:</b> ${Lq.e}</div>`:''}</div>`;});});
     el.innerHTML=top(`${lvName(F.lv)} · ${esc(F.name)}`)+`<div class="fx-body"><div class="fx-card"><h2>${only?X(`❌ أخطائي (${cnt})`,`❌ My mistakes (${cnt})`):X('مراجعة الإجابات','Answer review')}</h2>${only&&!cnt?`<p>${X('لا توجد أخطاء 🎉','No mistakes 🎉')}</p>`:''}${h}</div></div><div class="fx-bot"><button type="button" class="fx-b pri" data-fx="result">${X('رجوع للنتيجة','Back to the result')}</button></div>`;
   }
@@ -5415,7 +5419,7 @@ window.FX=(function(){
   function swapQ(){
     const s=F.secs[F.sec];if(!s)return false;const old=s.keys[F.cur],it=item(old);if(!it)return false;
     const used=new Set(F.secs.flatMap(x=>x.keys)),seen=new Set(LS.get(seenKey(F.lv),[]));
-    const P=pool(F.lv).filter(x=>x.asp===it.asp&&!used.has(x.key)),fresh=P.filter(x=>!seen.has(x.key)),from=fresh.length?fresh:P;
+    const P=pool(F.lv).filter(x=>x.asp===it.asp&&!used.has(x.key)),fresh=P.filter(x=>!seen.has(x.key)),from=fresh.length||SPEC(F.lv)?fresh:P;
     if(!from.length)return false;const nw=from[(Math.random()*from.length)|0];
     s.keys[F.cur]=nw.key;delete F.ans[old];delete F.flag[old];seen.add(nw.key);LS.set(seenKey(F.lv),[...seen]);return true;
   }
