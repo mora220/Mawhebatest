@@ -5181,11 +5181,11 @@ window.FX=(function(){
       BANK={all,by:Object.fromEntries(all.map(it=>[it.key,it]))};return BANK;});
     return bankP;
   }
-  /* one-day special (30 Dec 2026, Riyadh time): student code 11, level 1 → only «التجميعات» questions, shown in English, never one he already met */
+  /* one-day special (30 Dec 2026, Riyadh time): student code 11, level 1 → only this site's «تجميعات» questions (the level's models, «تجميعات جديدة», «تجميعات 27» — not Extra/Plus), shown in English, never one he already met */
   const SPEC=lv=>who()==='11'&&(lv||(F&&F.lv)||st.level)===1&&(()=>{try{return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Riyadh'})==='2026-12-30'}catch(e){return false}})();
   const xmKey=()=>`mr_fx_xm_${who()}`;
   const L_=(q,l)=>q[l||(SPEC()?'en':lang)||'ar'];
-  const pool=lv=>{const xm=SPEC(lv)?new Set(LS.get(xmKey(),[])):null;return BANK.all.filter(it=>it.lv===lv&&(!xm||(it.key[0]==='x'&&!xm.has(it.m))));};
+  const pool=lv=>{const xm=SPEC(lv)?new Set(LS.get(xmKey(),[])):null;return BANK.all.filter(it=>it.lv===lv&&(!xm||(it.key[0]==='i'&&!xm.has(+it.q.m))));};
 
   /* ---------- no repeats until the whole bank is done ---------- */
   const seenKey=lv=>`mr_fx_seen_${who()}_${lv}`;
@@ -5193,7 +5193,7 @@ window.FX=(function(){
     if(!st.kid||!st.user||st.user.role==='admin'||!window.RG||!window.RG.exResults)return;
     try{const rs=await Promise.race([window.RG.exResults(String(st.kid.code)),new Promise((_,j)=>setTimeout(()=>j(new Error('slow')),6000))]);
       const s=new Set(LS.get(seenKey(lv),[]));let best=0,n=0;
-      const xm=new Set();rs.forEach(r=>{if(r&&!r.fx&&+r.model>=100)xm.add(+r.model);if(r&&r.fx&&r.level===lv){n++;best=Math.max(best,r.score||0);(r.fxKeys||[]).forEach(k=>s.add(k));}});LS.set(xmKey(),[...xm]);
+      const xm=new Set();rs.forEach(r=>{if(r&&!r.fx&&+r.model>0)xm.add(+r.model);if(r&&r.fx&&r.level===lv){n++;best=Math.max(best,r.score||0);(r.fxKeys||[]).forEach(k=>s.add(k));}});LS.set(xmKey(),[...xm]);
       LS.set(seenKey(lv),[...s]);const h=LS.get(histKey(lv),{n:0,best:0});LS.set(histKey(lv),{n:Math.max(h.n,n),best:Math.max(h.best,best)});
     }catch(e){console.warn('FX seen',e);}
   }
